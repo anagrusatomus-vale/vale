@@ -1,0 +1,11 @@
+{
+  "name": "Vale!",
+  "short_name": "Vale!",
+  "description": "Puntos entre dos: se ganan echando una mano y se gastan en lo que os gusta.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1F6EF",
+  "theme_color": "#F1F6EF",
+  "lang": "es"
+}
