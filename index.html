@@ -357,7 +357,7 @@ const PALS=[
 {id:'chicle',n:'Chicle y menta',c:['#FFF1F6','#C81E64','#2EC4A6','#2B0F1E']},
 {id:'lavanda',n:'Lavanda y coral',c:['#F3F0FF','#5B3FD9','#FF8A65','#1E1838']}
 ];
-const DEF={names:['Anjela','Iván'],
+const DEF={names:['Persona 1','Persona 2'],
 gana:[
 {id:'lavadora',n:'Poner una lavadora',p:2,i:'lavadora'},
 {id:'cocinar',n:'Hacer la cena',p:4,i:'cocina'},
@@ -500,7 +500,7 @@ function renderSet(){
   :ui.buy?`<div class="card"><p><b>Quitar publicidad · 2,99 €</b><br><span class="muted">Pago único. En este entorno de pruebas el pago es simulado y no se cobra nada.</span></p><div class="acts"><button class="yes" data-a="buy">Pagar 2,99 € (simulado)</button><button data-a="buyx">Cancelar</button></div></div>`
   :`<button class="go" data-a="buyask" style="margin-top:0">Quitar publicidad · 2,99 €</button>`}
   <h3 class="lbl">Sala</h3>
-  ${sb&&sala?`<p style="margin:0 0 10px">Código: <b>${esc(sala)}</b></p><button class="go" data-a="copyInv" style="margin-top:0">Copiar enlace para invitar</button><button class="danger" data-a="leave" style="margin-top:10px">Salir de esta sala</button>`:`<p class="muted" style="margin:0">Estás en modo local. <button class="danger" data-a="gReset" style="margin-top:10px">Conectar con Supabase</button></p>`}
+  ${sb&&sala?`<p style="margin:0 0 10px">Código: <b>${esc(sala)}</b></p><button class="go" data-a="copyInv" style="margin-top:0">Invitar a esta sala</button><p class="muted">Para alguien que juega con vosotros.</p><button class="danger" data-a="copyApp">Invitar a otra persona a crear su sala</button><p class="muted">Empieza de cero, con su propia sala. No entra en la vuestra.</p><button class="danger" data-a="leave" style="margin-top:10px">Salir de esta sala</button>`:`<p class="muted" style="margin:0">Estás en modo local. <button class="danger" data-a="gReset" style="margin-top:10px">Conectar con Supabase</button></p>`}
   <h3 class="lbl">Avisos</h3>
   ${{on:`<p style="margin:0 0 10px">Avisos activados en este móvil.</p><button class="danger" data-a="pushOff">Desactivar avisos</button>`,off:`<button class="go" data-a="pushOn" style="margin-top:0">Activar avisos</button><p class="muted">Te avisamos cuando te manden un vale y cuando tu ruleta del día esté lista.</p>`,denied:`<p class="muted" style="margin:0">Los avisos están bloqueados. Actívalos en Ajustes del móvil › Notificaciones › Vale!.</p>`,install:`<p class="muted" style="margin:0">En iPhone los avisos solo funcionan si añades Vale! a la pantalla de inicio (Compartir › Añadir a pantalla de inicio) y la abres desde el icono.</p>`,no:`<p class="muted" style="margin:0">Este navegador no admite avisos.</p>`}[pushState()]}
   <h3 class="lbl">Probar como</h3>
@@ -743,6 +743,8 @@ function renderGate(msg){
   <div class="foot"><button class="go" data-a="gConf">Conectar</button><button class="sec" data-a="gLocal">Probar solo en este móvil</button></div>`
   :`<div class="top"><h2 id="gateT">Vuestra sala</h2></div>
   <p class="muted" style="margin-top:0">Una sala es el espacio que compartís los dos. Créala en un móvil e invita al otro con el enlace, o únete con su código.</p>
+  <label class="field"><span>Tu nombre</span><input id="nmA" placeholder="Por ejemplo, Ana" autocomplete="given-name" maxlength="20"></label>
+  <label class="field"><span>Con quién vas a jugar</span><input id="nmB" placeholder="Por ejemplo, Leo" maxlength="20"></label>
   <button class="go" data-a="gNew">Crear una sala nueva</button>
   <label class="field"><span>¿Ya tenéis una? Escribe el código</span><input id="salaIn" placeholder="p. ej. k7m2xq9prt" autocomplete="off" autocapitalize="off" maxlength="20"></label>
   <div class="foot"><button class="go" data-a="gJoin">Unirme a la sala</button><button class="sec" data-a="gReset">Cambiar de proyecto de Supabase</button></div>`;
@@ -789,11 +791,12 @@ document.addEventListener('click',async e=>{
   if(a==='gConf'){const u=$('#sbu').value.trim(),k=$('#sbk').value.trim();if(!/^https:\/\/.+/.test(u)||k.length<20)return renderGate('Revisa la dirección (empieza por https://) y la clave.');ls.set('sbu',u);ls.set('sbk',k);ls.set('localOnly',false);connect();return}
   if(a==='gLocal'){ls.set('localOnly',true);$('#gateSheet').hidden=true;loadLocal();return}
   if(a==='gReset'){ls.set('sbu','');ls.set('sbk','');ls.set('sala',null);renderGate();return}
-  if(a==='gNew'){const code=roomCode();const {error}=await sb.from('salas').insert({sala:code,config:structuredClone(DEF)});if(error)return renderGate(/relation|does not exist|schema cache/i.test(error.message)?'Falta crear las tablas: ejecuta supabase.sql en el SQL Editor de Supabase.':'No se pudo crear la sala: '+error.message);ls.set('sala',code);cfg=fixCfg(DEF);connect();return}
+  if(a==='gNew'){const code=roomCode(),nA=($('#nmA')?.value||'').trim(),nB=($('#nmB')?.value||'').trim(),conf0={...structuredClone(DEF),names:[nA||'Persona 1',nB||'Persona 2']};const {error}=await sb.from('salas').insert({sala:code,config:conf0});if(error)return renderGate(/relation|does not exist|schema cache/i.test(error.message)?'Falta crear las tablas: ejecuta supabase.sql en el SQL Editor de Supabase.':'No se pudo crear la sala: '+error.message);ls.set('sala',code);cfg=fixCfg(conf0);me=0;ls.set('yo',0);connect();return}
   if(a==='gJoin'){const code=$('#salaIn').value.trim().toLowerCase();if(!code)return;ls.set('sala',code);connect();return}
   if(a==='celeOk'){$('#cele').hidden=true;return}
   if(a==='pushOn'){pushOn();return}
   if(a==='pushOff'){pushOff();return}
+  if(a==='copyApp'){const c=conf(),q=new URLSearchParams();if(!SB_URL)q.set('u',c.url);if(!SB_KEY)q.set('k',c.key);const u=location.origin+location.pathname+(q.toString()?'?'+q:'');try{await navigator.clipboard.writeText(u);b.textContent='¡Enlace copiado!'}catch(err){b.textContent='Cópialo a mano: '+u}return}
   if(a==='copyInv'){try{await navigator.clipboard.writeText(invite());b.textContent='¡Enlace copiado!'}catch(err){b.textContent='Cópialo a mano: '+invite()}return}
   if(a==='leave'){ls.set('sala',null);sala=null;vales=[];if(chan)sb.removeChannel(chan);ui.set=false;show();renderData();renderGate();return}
 });
