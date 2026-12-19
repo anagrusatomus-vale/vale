@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" id="touchIcon">
 <link rel="icon" type="image/png" id="favIcon">
-<meta name="theme-color" content="#F1F6EF">
+<meta name="theme-color" content="#FCFDFC">
 <link rel="manifest" href="manifest.json">
 <meta name="claude:search" content="Prototipo de app móvil para dos personas, ya sean pareja, amigos o compañeros de piso: se ganan puntos echando una mano, como poner lavadoras o hacer la compra, y se gastan en ocio. Cada vale lo valida la otra persona. Incluye una ruleta de planes para dos, saldo de cada uno, historial y paletas y tipografías para personalizar. Es como un banco de favores o contador de puntos compartido.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,10 +20,10 @@
   main.wrap{display:flex;flex-direction:column}.how{order:1}#status{order:2}
   :root{color-scheme:light dark}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root,:root[data-pal=pinar]{--bg:light-dark(#F1F6EF,#0D1913);--card:light-dark(#FFFFFF,#15251C);--ink:light-dark(#0F2A1F,#E6F2E9);--mute:light-dark(#4A5E53,#A9C2B2);--acc:light-dark(#1E7A4C,#45BD80);--on:light-dark(#FFFFFF,#08170F);--pop:#F5C542;--soft:light-dark(#DCEBDD,#1F3528);--line:light-dark(#D3E0D5,#2A4033)}
-:root[data-pal=cielo]{--bg:light-dark(#EEF3FF,#0B1222);--card:light-dark(#FFFFFF,#141D33);--ink:light-dark(#0B1B3A,#E6EDFF);--mute:light-dark(#45557A,#A8B6DA);--acc:light-dark(#2453E6,#7C9CFF);--on:light-dark(#FFFFFF,#0A1226);--pop:#FFD84D;--soft:light-dark(#DCE6FF,#1C2A4A);--line:light-dark(#D2DCF3,#26345A)}
-:root[data-pal=chicle]{--bg:light-dark(#FFF1F6,#1A0C13);--card:light-dark(#FFFFFF,#27131D);--ink:light-dark(#2B0F1E,#FFE8F1);--mute:light-dark(#6E4558,#D9AFC2);--acc:light-dark(#C81E64,#FF77A8);--on:light-dark(#FFFFFF,#22070F);--pop:#2EC4A6;--soft:light-dark(#FFDCEA,#3A1A29);--line:light-dark(#F3D2DF,#432232)}
-:root[data-pal=lavanda]{--bg:light-dark(#F3F0FF,#120F22);--card:light-dark(#FFFFFF,#1C1833);--ink:light-dark(#1E1838,#EEEAFF);--mute:light-dark(#55507A,#B7B0DC);--acc:light-dark(#5B3FD9,#A08CFF);--on:light-dark(#FFFFFF,#120D2A);--pop:#FF8A65;--soft:light-dark(#E4DDFF,#2A2350);--line:light-dark(#DCD5F7,#342C5E)}
+:root,:root[data-pal=pinar]{--bg:light-dark(#FCFDFC,#0D1913);--card:light-dark(#FFFFFF,#15251C);--ink:light-dark(#0F2A1F,#E6F2E9);--mute:light-dark(#4A5E53,#A9C2B2);--acc:light-dark(#1E7A4C,#45BD80);--on:light-dark(#FFFFFF,#08170F);--pop:#F5C542;--soft:light-dark(#DCEBDD,#1F3528);--line:light-dark(#D3E0D5,#2A4033)}
+:root[data-pal=cielo]{--bg:light-dark(#FCFCFF,#0B1222);--card:light-dark(#FFFFFF,#141D33);--ink:light-dark(#0B1B3A,#E6EDFF);--mute:light-dark(#45557A,#A8B6DA);--acc:light-dark(#2453E6,#7C9CFF);--on:light-dark(#FFFFFF,#0A1226);--pop:#FFD84D;--soft:light-dark(#DCE6FF,#1C2A4A);--line:light-dark(#D2DCF3,#26345A)}
+:root[data-pal=chicle]{--bg:light-dark(#FFFCFD,#1A0C13);--card:light-dark(#FFFFFF,#27131D);--ink:light-dark(#2B0F1E,#FFE8F1);--mute:light-dark(#6E4558,#D9AFC2);--acc:light-dark(#C81E64,#FF77A8);--on:light-dark(#FFFFFF,#22070F);--pop:#2EC4A6;--soft:light-dark(#FFDCEA,#3A1A29);--line:light-dark(#F3D2DF,#432232)}
+:root[data-pal=lavanda]{--bg:light-dark(#FCFBFF,#120F22);--card:light-dark(#FFFFFF,#1C1833);--ink:light-dark(#1E1838,#EEEAFF);--mute:light-dark(#55507A,#B7B0DC);--acc:light-dark(#5B3FD9,#A08CFF);--on:light-dark(#FFFFFF,#120D2A);--pop:#FF8A65;--soft:light-dark(#E4DDFF,#2A2350);--line:light-dark(#DCD5F7,#342C5E)}
 :root,:root[data-font=moderna]{--fh:Sora,Inter,sans-serif;--fb:Inter,system-ui,sans-serif}
 :root[data-font=geometrica]{--fh:Outfit,sans-serif;--fb:Outfit,system-ui,sans-serif}
 :root[data-font=tecnica]{--fh:"Space Grotesk",sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif}
@@ -47,18 +47,26 @@ header{padding-top:6px}
 header h1{flex:1;display:flex}
 .logo{font-family:"Barlow Condensed",var(--fh);font-style:italic;font-weight:900;font-size:58px;line-height:.9;letter-spacing:-.01em;text-transform:uppercase;color:var(--acc);text-shadow:3px 3px 0 var(--pop),6px 6px 0 var(--ink);transform:rotate(-4deg);transform-origin:left bottom;padding:0 10px 8px 2px}
 .ico{width:44px;height:44px;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--line)}
-.row .sub{display:block;font-size:13px;font-weight:400;opacity:.85;margin-top:2px}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px;background:var(--card)}
 .tag.gana,.hist b.gana{color:var(--acc)}
 .lead{margin:6px 0 0;color:var(--mute);font-size:15px}
-.rank{display:grid;gap:10px;margin-top:14px}
-.row{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:22px;background:var(--card);border:1.5px solid var(--line)}
-.row.top{background:var(--acc);color:var(--on);border-color:var(--acc)}
-.row .pos{font-family:var(--fh);font-size:26px;font-weight:600;opacity:.8}
-.row .who{flex:1;font-size:20px;font-weight:700}
-.row .num{font-size:38px}
-.row .crown{color:var(--pop)}
-.diff{margin-top:8px;font-size:14px;color:var(--mute);text-align:center}
+.rank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.sc{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;padding:22px 10px 18px;min-height:244px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--card);border:1.5px solid var(--line);color:var(--ink);--d1:var(--acc);--d2:color-mix(in srgb,var(--pop) 30%,transparent);--d3:var(--pop)}
+.sc.top{background:var(--acc);border-color:var(--acc);color:var(--on);--d1:color-mix(in srgb,var(--ink) 55%,transparent);--d2:rgb(0 0 0 / .1);--d3:var(--pop)}
+.sc .deco{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.sc .tw{transform-box:fill-box;transform-origin:center;animation:hTw 2.8s ease-in-out infinite}
+.sc .tw.b{animation-delay:-1.4s}.sc .tw.c{animation-delay:-.7s}
+@keyframes hTw{0%,100%{transform:scale(.6);opacity:.55}50%{transform:scale(1.1);opacity:1}}
+.sc .pos{position:absolute;top:12px;left:12px;width:40px;height:40px}
+.sc .who{font-size:19px;font-weight:700;line-height:1.15;margin-top:14px;max-width:100%;overflow-wrap:anywhere}
+.sc .who small{font-weight:400;font-size:13px;opacity:.85}
+.sc .n{font-family:var(--fh);font-weight:800;font-size:68px;line-height:1;letter-spacing:-.04em;margin:8px 0 2px;text-shadow:4px 4px 0 var(--acc)}
+.sc.top .n{text-shadow:4px 4px 0 var(--pop)}
+.sc .n.l3{font-size:54px}.sc .n.l4{font-size:42px}
+.sc .pts{font-family:var(--fh);font-weight:700;font-size:17px}
+.sc .sub{font-size:13px;opacity:.85;margin-top:6px;line-height:1.3;padding:0 8px}
+.diff{margin-top:12px;font-size:14px;color:var(--mute);text-align:center;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px}
+.diff svg{flex:none}
 .how{margin-top:18px;background:var(--soft);border-radius:24px;padding:16px 16px 18px;overflow:hidden}
 .how .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
 .how b{display:block;font-family:var(--fh);font-size:18px;line-height:1.15}
@@ -192,8 +200,15 @@ body.ads .wrap{padding-bottom:180px}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 .cele{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:24px;background:rgb(0 0 0 / .5)}
 .cele[hidden]{display:none}
-.cbox{width:min(360px,100%);background:var(--bg);border-radius:32px;padding:28px 22px 20px;text-align:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
-.cbox .coin{width:120px;height:120px;margin:-70px auto 6px;animation:bounce 1.2s ease-in-out .5s infinite}
+.cbox{width:min(360px,100%);background:var(--bg);border-radius:32px;padding:20px 22px 20px;text-align:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.cbox .coin{display:block;width:200px;height:200px;margin:-4px auto 0;overflow:visible}
+.cbox .ring{transform-box:fill-box;transform-origin:center;animation:cRing 1s cubic-bezier(.2,1.5,.4,1) both,cSpin 40s linear 1s infinite}
+.cbox .vv{transform-box:fill-box;transform-origin:center;animation:cV .7s cubic-bezier(.2,1.8,.4,1) .15s both,cBob 2.4s ease-in-out 1s infinite}
+.cbox .spk{transform-box:fill-box;transform-origin:center;animation:hTw 1.8s ease-in-out infinite}.cbox .spk.b{animation-delay:-.6s}.cbox .spk.c{animation-delay:-1.2s}
+@keyframes cRing{0%{transform:scale(.4) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes cSpin{to{transform:rotate(360deg)}}
+@keyframes cV{0%{transform:scale(.2) rotate(-12deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes cBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
 .cbox h2{font-size:26px;margin:4px 0 2px}
 .cbox .amt{font-family:var(--fh);font-weight:700;font-size:76px;line-height:1;letter-spacing:-.03em;margin:6px 0;color:var(--acc)}
 .cbox.loss .amt{color:var(--ink)}
@@ -301,7 +316,7 @@ const kind=v=>v.t==='gasta'?'gasta':v.t==='pareja'?'pareja':'gana';
 const signed=v=>(kind(v)==='gasta'?-1:1)*(Number(v.pts)||0);
 
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
-const THEME={pinar:'#F1F6EF',cielo:'#EEF3FF',chicle:'#FFF1F6',lavanda:'#F3F0FF'};
+const THEME={pinar:'#FCFDFC',cielo:'#FCFCFF',chicle:'#FFFCFD',lavanda:'#FCFBFF'};
 const ICOL={pinar:['#F1F6EF','#1E7A4C','#F5C542','#0F2A1F'],cielo:['#EEF3FF','#2453E6','#FFD84D','#0B1B3A'],chicle:['#FFF1F6','#C81E64','#2EC4A6','#2B0F1E'],lavanda:['#F3F0FF','#5B3FD9','#FF8A65','#1E1838']};
 function drawIcon(){try{const S=180,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),[bg,a,p,ink]=ICOL[pal]||ICOL.pinar;g.fillStyle=bg;g.fillRect(0,0,S,S);
   const sc=S*0.72/108,ox=(S-108*sc)/2-4*sc,oy=(S-78*sc)/2-2*sc,V=[[11.2,3.8],[32.2,3.8],[33.8,48.6],[54.2,3.8],[75.2,3.8],[38.8,72.2],[18.8,72.2]],B=[[84.2,3.8],[103.2,3.8],[86.1,51.7],[72.1,51.7]];
@@ -315,10 +330,13 @@ function renderRank(){
   const ws=weekStart(),t=[saldo(0),saldo(1)],w=[0,0];
   for(const v of vales)if(v.st==='ok'&&kind(v)==='gana'&&(v.dec||v.at)>=ws)w[v.who]+=Number(v.pts)||0;
   const ord=t[1]>t[0]?[1,0]:[0,1];
-  $('#rank').innerHTML=ord.map((i,k)=>`<div class="row${k===0&&t[i]>t[ord[1]]?' top':''}"><span class="pos">${k+1}</span><span class="who">${esc(name(i))}${i===me?' <span style="font-weight:400;font-size:14px">(tú)</span>':''}<span class="sub">+${w[i]} ganados esta semana</span></span><span class="num">${t[i]}</span></div>`).join('');
+  $('#rank').innerHTML=ord.map((i,k)=>{const top=k===0&&t[i]>t[ord[1]],L=String(t[i]).length;return `<div class="sc${top?' top':''}">${DECO}${badge(k+1,top)}<span class="who">${esc(name(i))}${i===me?' <small>(tú)</small>':''}</span><span class="n${L>3?' l4':L>2?' l3':''}">${t[i]}</span><span class="pts">punto${Math.abs(t[i])===1?'':'s'}</span><span class="sub">+${w[i]} ganados esta semana</span></div>`}).join('');
   const d=Math.abs(t[0]-t[1]);
-  $('#diff').textContent=d===0?(t[0]?'Empate. Alguien tendrá que sacar la basura.':'Aún no hay puntos. Las lavadoras no se ponen solas.'):`${name(ord[0])} tiene ${d} punto${d===1?'':'s'} más para gastar`;
+  $('#diff').innerHTML=SPK+'<span>'+esc(d===0?(t[0]?'Empate. Alguien tendrá que sacar la basura.':'Aún no hay puntos. Las lavadoras no se ponen solas.'):`${name(ord[0])} tiene ${d} punto${d===1?'':'s'} más para gastar`)+'</span>'+SPK;
 }
+const DECO='<svg class="deco" viewBox="0 0 180 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M180 0v62c-26 2-44-12-46-34S146 0 158 0z" fill="var(--d2)"/><g fill="none" stroke="var(--d1)" stroke-width="1.6" stroke-linecap="round"><path d="M122 0c4 26 20 34 34 46s16 30 24 40"/><path d="M134 0c4 20 18 28 30 38s12 24 16 32"/><path d="M146 0c4 14 14 20 24 28"/></g><path d="M0 250v-60c26-2 44 12 46 34s-12 26-24 26z" fill="var(--d2)"/><g fill="none" stroke="var(--d1)" stroke-width="1.6" stroke-linecap="round"><path d="M0 172c18 6 26 26 32 42s14 30 26 36"/><path d="M0 186c14 6 20 22 24 36s10 24 18 28"/></g><g fill="var(--d1)" opacity=".7"><circle cx="62" cy="12" r="1.3"/><circle cx="70" cy="9" r="1.3"/><circle cx="78" cy="6" r="1.3"/><circle cx="58" cy="20" r="1.3"/><circle cx="66" cy="17" r="1.3"/><circle cx="74" cy="14" r="1.3"/><circle cx="82" cy="11" r="1.3"/><circle cx="62" cy="25" r="1.3"/><circle cx="70" cy="22" r="1.3"/><circle cx="78" cy="19" r="1.3"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M12 98c6-2 4-10 10-12s6-8 10-10" stroke="var(--d3)"/><path d="M152 128l5-6 5 6 5-6 5 6" stroke="var(--d1)"/><path d="M4 148c4-4 8 4 12 0s8 4 12 0" stroke="var(--d3)"/><path d="M152 226c0-10 4-18 10-24M156 214c-4 0-8-2-9-6M158 208c4-1 7-4 8-8M161 220c4 0 7-2 9-5" stroke="var(--d1)"/></g><g fill="var(--d3)"><path class="tw" d="M30 88l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/><path class="tw b" d="M150 46l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path class="tw c" d="M150 168l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".6"/></g><g fill="var(--d1)"><circle cx="54" cy="44" r="2.6"/><circle cx="18" cy="208" r="1.8"/><circle cx="160" cy="98" r="2"/><circle cx="168" cy="196" r="1.8"/><path class="tw b" d="M22 128l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/></g></svg>';
+const SPK='<svg width="34" height="18" viewBox="0 0 34 18" aria-hidden="true"><path d="M8 3l1.5 4 4 1.5-4 1.5L8 14l-1.5-4-4-1.5 4-1.5z" fill="var(--pop)"/><path d="M24 9l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="var(--acc)" opacity=".5"/><circle cx="31" cy="4" r="1.4" fill="var(--acc)" opacity=".6"/></svg>';
+function badge(n,top){let p='';for(let i=0;i<24;i++){const a=i/24*Math.PI*2,r=i%2?17:19.5;p+=(i?'L':'M')+(20+r*Math.cos(a)).toFixed(1)+' '+(20+r*Math.sin(a)).toFixed(1)}return `<svg class="pos" viewBox="0 0 40 40" aria-label="Puesto ${n}"><path d="${p}Z" fill="${top?'none':'color-mix(in srgb,var(--pop) 45%,transparent)'}" stroke="${top?'var(--pop)':'none'}" stroke-width="1.6" stroke-linejoin="round"/><text x="20" y="25.5" text-anchor="middle" font-family="var(--fh)" font-weight="700" font-size="14" fill="${top?'var(--pop)':'var(--ink)'}">${n}º</text></svg>`}
 
 function renderPend(){
   const {forMe,mine}=pendLists();
@@ -465,7 +483,7 @@ function celeCheck(list){
   ls.set('cele',[...seen].slice(-500));
   if(fresh.length)celebrate(fresh);
 }
-const COIN='<svg class="coin" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="58" fill="var(--ink)"/><circle r="52" fill="var(--pop)"/><circle r="40" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 8" opacity=".35"/><g transform="translate(-30 -22) scale(.55)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2" fill="#1a1a1a"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7" fill="#1a1a1a"/><circle cx="75.2" cy="65.4" r="7.6" fill="#1a1a1a"/></g></svg>';
+const COIN='<svg class="coin" viewBox="-100 -100 200 200" aria-hidden="true"><g class="ring"><circle r="92" fill="none" stroke="var(--pop)" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-84-30c6-24 26-16 24-36s18-30 34-22" stroke="var(--acc)" stroke-width="7"/><path d="M-6-92c18-10 34 4 26 22s-14 18-8 30" stroke="var(--pop)" stroke-width="8"/><path d="M-42-62l8-8 8 8M-42-52l8-8 8 8" stroke="var(--acc)" stroke-width="4"/><path d="M22-78l5-6 5 6 5-6 5 6" stroke="var(--acc)" stroke-width="2.5"/><path d="M54-62c6 4 10 10 12 18M60-70c8 6 12 14 14 24" stroke="var(--acc)" stroke-width="2"/><path d="M-50 4a16 16 0 0 1 32 0M-44 4a10 10 0 0 1 20 0" stroke="var(--acc)" stroke-width="2"/><path d="M-44 70c10-8 20 8 30 0s20-8 30 0 20 8 30 0" stroke="var(--acc)" stroke-width="3"/><path d="M-40 80c10-8 20 8 30 0s20-8 30 0" stroke="var(--pop)" stroke-width="3"/><path d="M60-12c0-12 6-22 14-28M64-24c-5 0-9-3-10-8M68-32c5-1 8-5 9-10M70-18c5 1 9-1 11-5" stroke="var(--acc)" stroke-width="2.5"/><path d="M-78 28c0-10 5-18 12-24M-75 18c-4 0-8-3-9-7M-72 12c4-1 7-4 8-8" stroke="var(--acc)" stroke-width="2.5"/><path d="M70 30l5-6 5 6 5-6" stroke="var(--pop)" stroke-width="2.5"/></g><path d="M-62-30l6 10 10-6-4 12 12 2-12 4 4 12-10-6-6 10-2-12-12-2 10-6-6-10 12 2z" fill="var(--pop)"/><path d="M-66 44l10-4-2-10 8 6 8-6-2 10 10 4-10 4 2 10-8-6-8 6 2-10z" fill="var(--acc)"/><path d="M62 56l8-12 2 12 12-4-8 10 10 6-12 2 2 12-8-8-8 8 2-12-12-2 10-6z" fill="var(--pop)"/><path d="M-56 92h12v-10h12v-10h12v20z" fill="var(--ink)"/><path d="M14 94l10-12 10 12" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/><g fill="var(--pop)"><circle cx="-88" cy="58" r="3"/><circle cx="84" cy="-4" r="3"/><circle cx="40" cy="88" r="3.5"/></g><g fill="var(--acc)"><circle cx="-30" cy="-88" r="3"/><circle cx="86" cy="-46" r="2.5"/><circle cx="-90" cy="-4" r="2.5"/></g></g><g fill="var(--pop)"><path class="spk" d="M-20-50l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="spk b" d="M78 12l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g><g fill="var(--acc)"><path class="spk c" d="M44-50l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g><circle r="52" fill="var(--bg)"/><g transform="translate(-60 -38)"><g class="vv"><g transform="translate(7 7)" fill="var(--acc)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g><g transform="translate(3.5 3.5)" fill="var(--pop)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g><g fill="var(--ink)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g></g></g></svg>';
 function celebrate(list){
   const d=list.reduce((s,v)=>s+delta(v),0),v=list[list.length-1],gain=d>=0,one=list.length===1;
   const title=gain?'¡Puntos ganados!':kind(v)==='pareja'&&one?'¡Plan para dos!':'¡Vale canjeado!';
