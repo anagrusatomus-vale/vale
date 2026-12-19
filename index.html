@@ -482,19 +482,19 @@ function actList(k,title){
 
 function renderSet(){
   $('#setPane').innerHTML=`<div class="top"><h2 id="setT">Ajustes</h2><button class="ico" data-a="closeSet" aria-label="Cerrar">${X}</button></div>
-  <h3 class="lbl" style="margin-top:0">Paleta de colores</h3>
+  <h3 class="lbl" style="margin-top:0">Participantes</h3>
+  <div class="plist">${ids().map(i=>`<div class="prow"><input class="inp" id="nm_${i}" value="${esc(name(i))}" aria-label="Nombre de la persona ${i+1}" maxlength="20">${i===N()-1&&N()>2&&!vales.some(v=>v.who===i)?`<button class="del" data-a="delP" aria-label="Quitar a ${esc(name(i))}">✕</button>`:''}</div>`).join('')}</div>
+  ${N()<8?`<div class="addrow"><button data-a="addP" style="flex:1">+ Añadir participante</button></div>`:''}
+  <p class="muted">Todos compiten a la vez. Cualquier otro participante puede validar un vale.</p>
+  ${actList('gana','Ganas puntos con… (echar una mano)')}
+  ${actList('gasta','Gastas puntos en… (ocio)')}
+  <h3 class="lbl">Paleta de colores</h3>
   <div class="pals">${PALS.map(p=>`<button class="pal" data-a="pal" data-id="${p.id}" aria-pressed="${pal===p.id}">${p.n}<div class="sw">${p.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div></button>`).join('')}</div>
   <h3 class="lbl">Tipografía</h3>
   <div class="pals">${FONTS.map(f=>`<button class="pal fnt" data-a="font" data-id="${f.id}" aria-pressed="${font===f.id}"><span style="font-family:${f.f.replace(/"/g,'&quot;')},sans-serif;font-size:26px;font-weight:600;display:block;line-height:1.1">Vale 42</span>${f.n}</button>`).join('')}</div>
   <h3 class="lbl">Estilo gráfico</h3>
   <div class="stys">${STYLES.map(s=>`<button class="sty" data-a="sty" data-id="${s.id}" aria-pressed="${sty===s.id}"><i class="${s.id}">V!</i><span><b>${s.n}</b><small>${s.d}</small></span></button>`).join('')}</div>
   <p class="muted">La paleta, la tipografía y el estilo son de cada uno: personaliza tu Vale! sin cambiar el de los demás.</p>
-  <h3 class="lbl">Participantes</h3>
-  <div class="plist">${ids().map(i=>`<div class="prow"><input class="inp" id="nm_${i}" value="${esc(name(i))}" aria-label="Nombre de la persona ${i+1}" maxlength="20">${i===N()-1&&N()>2&&!vales.some(v=>v.who===i)?`<button class="del" data-a="delP" aria-label="Quitar a ${esc(name(i))}">✕</button>`:''}</div>`).join('')}</div>
-  ${N()<8?`<div class="addrow"><button data-a="addP" style="flex:1">+ Añadir participante</button></div>`:''}
-  <p class="muted">Todos compiten a la vez. Cualquier otro participante puede validar un vale.</p>
-  ${actList('gana','Ganas puntos con… (echar una mano)')}
-  ${actList('gasta','Gastas puntos en… (ocio)')}
   <h3 class="lbl">Publicidad</h3>
   ${noAds?`<p style="margin:0 0 10px">Sin publicidad. ¡Gracias por apoyar Vale!</p><button class="danger" data-a="ads">Volver a mostrarla (solo pruebas)</button>`
   :ui.buy?`<div class="card"><p><b>Quitar publicidad · 2,99 €</b><br><span class="muted">Pago único. En este entorno de pruebas el pago es simulado y no se cobra nada.</span></p><div class="acts"><button class="yes" data-a="buy">Pagar 2,99 € (simulado)</button><button data-a="buyx">Cancelar</button></div></div>`
