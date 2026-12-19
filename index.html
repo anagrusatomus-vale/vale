@@ -296,7 +296,7 @@ body.ads .wrap{padding-bottom:180px}
 <button id="openGana"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ganar</button>
 <button id="openGasta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>Gastar</button>
 <button class="home" id="goHome" aria-label="Inicio" aria-current="page"><svg viewBox="0 0 108 78" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ink)"><use href="#vShape"/></g><g transform="translate(2 2)" fill="var(--pop)"><use href="#vShape"/></g><g fill="var(--acc)"><use href="#vShape"/></g><defs><g id="vShape"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g></defs></svg></button>
-<button id="openRul"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>Ruleta</button>
+<button id="openRul"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>Ruleta<span class="badge" id="rulN" hidden></span></button>
 <button id="openBag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Bolsa<span class="badge" id="bagN" hidden></span></button>
 </div></nav>
 
@@ -391,7 +391,7 @@ const N=()=>Math.max(2,cfg.names.length);
 const ids=()=>[...Array(N()).keys()];
 const others=()=>N()===2?esc(name(me===0?1:0)):'otra persona';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const kind=v=>v.t==='gasta'?'gasta':v.t==='pareja'?'pareja':'gana';
+const kind=v=>v.t==='gasta'?'gasta':v.t==='pareja'?'pareja':v.t==='ruleta'?'ruleta':'gana';
 const signed=v=>(kind(v)==='gasta'?-1:1)*(Number(v.pts)||0);
 
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
@@ -453,10 +453,10 @@ function pendHTML(){
 function renderHist(){
   const h=vales.filter(v=>v.st!=='pend').sort((a,b)=>(b.dec||b.at)-(a.dec||a.at)).slice(0,100);
   if(!ui.histOpen)return;
-  $('#histPane').innerHTML=`<div class="top"><h2 id="histT">Histórico</h2><button class="ico" data-a="closeHist" aria-label="Cerrar">${X}</button></div><ul class="hist">`+(h.length?h.map(v=>`<li><span${v.st==='no'?' class="no"':''}>${kind(v)==='pareja'?'Juntos':esc(name(v.who))} · ${esc(v.act)}</span><b class="${kind(v)}">${v.st==='ok'?(kind(v)==='gana'?'+':'−')+esc(v.pts)+(kind(v)==='pareja'?' c/u':'')+(v.used?' ✓':''):'<span class="muted">No coló</span>'}</b></li>`).join(''):'<li class="muted">Todavía nada. La primera lavadora vale puntos.</li>')+'</ul>';
+  $('#histPane').innerHTML=`<div class="top"><h2 id="histT">Histórico</h2><button class="ico" data-a="closeHist" aria-label="Cerrar">${X}</button></div><ul class="hist">`+(h.length?h.map(v=>`<li><span${v.st==='no'?' class="no"':''}>${kind(v)==='pareja'?'Juntos':esc(name(v.who))} · ${esc(v.act)}</span><b class="${kind(v)}">${v.st==='ok'?(kind(v)==='ruleta'?(v.pts>=0?'+':'−')+Math.abs(v.pts):(kind(v)==='gana'?'+':'−')+esc(v.pts))+(kind(v)==='pareja'?' c/u':'')+(v.used?' ✓':''):'<span class="muted">No coló</span>'}</b></li>`).join(''):'<li class="muted">Todavía nada. La primera lavadora vale puntos.</li>')+'</ul>';
 }
 
-function renderData(){renderRank();renderPend();renderHist();renderBagN();if(ui.bagOpen)renderBag();if(ui.rankOpen)renderRankModal()}
+function renderData(){renderRank();renderPend();renderHist();renderBagN();renderRulN();if(ui.bagOpen)renderBag();if(ui.rankOpen)renderRankModal()}
 
 function renderAdd(){
   $('#addPane').className='pane hasfoot';
@@ -494,7 +494,6 @@ function renderSet(){
   <p class="muted">Todos compiten a la vez. Cualquier otro participante puede validar un vale.</p>
   ${actList('gana','Ganas puntos con… (echar una mano)')}
   ${actList('gasta','Gastas puntos en… (ocio)')}
-  ${actList('pareja','Planes de la ruleta (puntos por persona)')}
   <h3 class="lbl">Publicidad</h3>
   ${noAds?`<p style="margin:0 0 10px">Sin publicidad. ¡Gracias por apoyar Vale!</p><button class="danger" data-a="ads">Volver a mostrarla (solo pruebas)</button>`
   :ui.buy?`<div class="card"><p><b>Quitar publicidad · 2,99 €</b><br><span class="muted">Pago único. En este entorno de pruebas el pago es simulado y no se cobra nada.</span></p><div class="acts"><button class="yes" data-a="buy">Pagar 2,99 € (simulado)</button><button data-a="buyx">Cancelar</button></div></div>`
@@ -502,7 +501,7 @@ function renderSet(){
   <h3 class="lbl">Sala</h3>
   ${sb&&sala?`<p style="margin:0 0 10px">Código: <b>${esc(sala)}</b></p><button class="go" data-a="copyInv" style="margin-top:0">Copiar enlace para invitar</button><button class="danger" data-a="leave" style="margin-top:10px">Salir de esta sala</button>`:`<p class="muted" style="margin:0">Estás en modo local. <button class="danger" data-a="gReset" style="margin-top:10px">Conectar con Supabase</button></p>`}
   <h3 class="lbl">Avisos</h3>
-  ${{on:`<p style="margin:0 0 10px">Avisos activados en este móvil.</p><button class="danger" data-a="pushOff">Desactivar avisos</button>`,off:`<button class="go" data-a="pushOn" style="margin-top:0">Activar avisos</button><p class="muted">Te avisamos cuando el otro te mande un vale.</p>`,denied:`<p class="muted" style="margin:0">Los avisos están bloqueados. Actívalos en Ajustes del móvil › Notificaciones › Vale!.</p>`,install:`<p class="muted" style="margin:0">En iPhone los avisos solo funcionan si añades Vale! a la pantalla de inicio (Compartir › Añadir a pantalla de inicio) y la abres desde el icono.</p>`,no:`<p class="muted" style="margin:0">Este navegador no admite avisos.</p>`}[pushState()]}
+  ${{on:`<p style="margin:0 0 10px">Avisos activados en este móvil.</p><button class="danger" data-a="pushOff">Desactivar avisos</button>`,off:`<button class="go" data-a="pushOn" style="margin-top:0">Activar avisos</button><p class="muted">Te avisamos cuando te manden un vale y cuando tu ruleta del día esté lista.</p>`,denied:`<p class="muted" style="margin:0">Los avisos están bloqueados. Actívalos en Ajustes del móvil › Notificaciones › Vale!.</p>`,install:`<p class="muted" style="margin:0">En iPhone los avisos solo funcionan si añades Vale! a la pantalla de inicio (Compartir › Añadir a pantalla de inicio) y la abres desde el icono.</p>`,no:`<p class="muted" style="margin:0">Este navegador no admite avisos.</p>`}[pushState()]}
   <h3 class="lbl">Probar como</h3>
   <div class="two">${ids().map(i=>`<button data-a="me" data-id="${i}" aria-pressed="${me===i}">${esc(name(i))}</button>`).join('')}</div>
   <p class="muted">En pruebas puedes cambiar de persona para pedir un vale y aprobarlo tú.</p>
@@ -517,26 +516,28 @@ function renderWho(){
   $('#whoPane').innerHTML=`<div class="top"><h2 id="whoT">¿Quién eres?</h2></div><p class="muted" style="margin-top:0">Así sabremos quién pide el vale y quién lo valida.</p><div class="two" style="margin-top:14px">${ids().map(i=>`<button data-a="me" data-id="${i}" style="min-height:64px;font-size:18px">${esc(name(i))}</button>`).join('')}</div>`;
 }
 
+const RSEG=[5,-2,1,-5,3,-1,10,-3];
+function dayStart(){const d=new Date();d.setHours(0,0,0,0);return d.getTime()}
+function rulToday(){return me==null?null:vales.find(v=>kind(v)==='ruleta'&&v.who===me&&(v.at||0)>=dayStart())}
+function rulLeft(){const m=dayStart()+864e5-Date.now(),h=Math.floor(m/36e5),mi=Math.floor(m%36e5/6e4);return h?`${h} h ${mi} min`:`${mi} min`}
 function canPay(){return me==null?[]:cfg.pareja.filter(x=>(Number(x.p)||0)<=Math.min(...ids().map(libre)))}
-function wheelSVG(list){
-  const n=list.length,seg=360/n,F=['var(--acc)','var(--pop)','var(--soft)','var(--card)'],T=['var(--on)','#1a1a1a','var(--ink)','var(--ink)'];
+function wheelSVG(){
+  const n=RSEG.length,seg=360/n,FP=['var(--acc)','var(--pop)'],FN=['var(--soft)','var(--card)'],TP=['var(--on)','#1a1a1a'];
   const pt=a=>{const r=(a-90)*Math.PI/180;return[150+146*Math.cos(r),150+146*Math.sin(r)]};
-  const ic=Math.max(12,Math.min(19,0.55*Math.PI*92/n));
-  return `<svg id="wheelSvg" viewBox="0 0 300 300" role="img" aria-label="Ruleta con ${n} planes" style="transform:rotate(${ui.rul.rot}deg)"><circle cx="150" cy="150" r="150" fill="var(--ink)"/>${list.map((x,i)=>{const c=(n>4&&n%4===1&&i===n-1)?1:i%4,[x1,y1]=pt(i*seg),[x2,y2]=pt((i+1)*seg);
-  return `<path d="M150 150L${x1.toFixed(1)} ${y1.toFixed(1)}A146 146 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${F[c]}" stroke="var(--ink)" stroke-width="1.5"/><g transform="rotate(${(i+.5)*seg} 150 150)"><circle cx="150" cy="${150-92}" r="${ic+4}" fill="var(--bg)"/><g transform="translate(${150-ic*.6} ${150-92-ic*.6}) scale(${(ic*1.2/24).toFixed(3)})" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[pic(x)]||ICONS.otra}</g></g>`}).join('')}${[...Array(24)].map((_,k)=>{const a=k*15*Math.PI/180;return `<circle cx="${(150+146*Math.cos(a)).toFixed(1)}" cy="${(150+146*Math.sin(a)).toFixed(1)}" r="2.2" fill="var(--pop)"/>`}).join('')}<circle cx="150" cy="150" r="22" fill="var(--ink)"/><circle cx="150" cy="150" r="9" fill="var(--pop)"/></svg>`;
+  let p=0,q=0;
+  return `<svg id="wheelSvg" viewBox="0 0 300 300" role="img" aria-label="Ruleta del día con premios entre −5 y +10 puntos" style="transform:rotate(${ui.rul.rot}deg)"><circle cx="150" cy="150" r="150" fill="var(--ink)"/>${RSEG.map((v,i)=>{const pos=v>0,f=pos?FP[p++%2]:FN[q++%2],tc=pos?TP[(p-1)%2]:'var(--ink)',[x1,y1]=pt(i*seg),[x2,y2]=pt((i+1)*seg);
+  return `<path d="M150 150L${x1.toFixed(1)} ${y1.toFixed(1)}A146 146 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${f}" stroke="var(--ink)" stroke-width="1.5"/><g transform="rotate(${(i+.5)*seg} 150 150)"><text x="150" y="70" text-anchor="middle" dominant-baseline="middle" font-family="var(--fh)" font-weight="800" font-size="30" fill="${tc}">${v>0?'+':'−'}${Math.abs(v)}</text></g>`}).join('')}${[...Array(24)].map((_,k)=>{const a=k*15*Math.PI/180;return `<circle cx="${(150+146*Math.cos(a)).toFixed(1)}" cy="${(150+146*Math.sin(a)).toFixed(1)}" r="2.2" fill="var(--pop)"/>`}).join('')}<circle cx="150" cy="150" r="24" fill="var(--ink)"/><circle cx="150" cy="150" r="10" fill="var(--pop)"/></svg>`;
 }
 function renderRul(){
-  const r=ui.rul,list=r.list,few=list.length<2;
+  const r=ui.rul,done=rulToday(),sv=r.res!=null?r.res:done?done.pts:null;
   $('#rulPane').className='pane hasfoot';
-  $('#rulPane').innerHTML=`<div class="top"><h2 id="rulT">Ruleta para todos</h2><button class="ico" data-a="closeRul" aria-label="Cerrar" ${r.spin?'disabled':''}>${X}</button></div>
-  <p class="muted" style="margin-top:0">${ids().map(i=>esc(name(i))+': '+libre(i)+' pts').join(' · ')} disponibles. Cada uno paga los puntos del plan.</p>
-  ${few?`<div class="card" style="margin-top:14px"><p style="margin:0">Os faltan puntos para la ruleta: con lo que tenéis no llegáis a dos planes. ¡A poner lavadoras!</p></div>`
-  :`<div class="wheel"><span class="ptr" aria-hidden="true"></span>${wheelSVG(list)}</div>
-  <div class="res" aria-live="polite">${r.res?`${icon(pic(r.res),40)}<p class="big">${esc(r.res.n)}</p><span class="muted">${esc(r.res.p)} pts cada uno${r.sent?` · enviado. Cuando ${N()===2?esc(name(me===0?1:0))+' diga':'alguien diga'} ¡Vale!, entra en la bolsa.`:''}</span>`:''}</div>
-  ${r.res?'':`<div class="legend">${list.map(x=>`<span>${icon(pic(x),16)}${esc(x.n)} · ${esc(x.p)}</span>`).join('')}</div>`}`}
-  <div class="foot">${few?`<button class="go" data-a="closeRul">Entendido</button>`:r.sent?`<button class="go" data-a="closeRul">Hecho</button>`:r.res?`<button class="go" data-a="bagAdd">Añadir a la bolsa</button><button class="sec" data-a="closeRul">Ahora no</button>`:`<button class="go" data-a="spin" ${r.spin?'disabled':''}>${r.spin?'Girando…':'¡Girar!'}</button>`}</div>`;
+  $('#rulPane').innerHTML=`<div class="top"><h2 id="rulT">Ruleta del día</h2><button class="ico" data-a="closeRul" aria-label="Cerrar" ${r.spin?'disabled':''}>${X}</button></div>
+  <p class="muted" style="margin-top:0">Una tirada al día para cada uno. Puedes ganar hasta 10 puntos… o perder hasta 5.</p>
+  <div class="wheel"><span class="ptr" aria-hidden="true"></span>${wheelSVG()}</div>
+  <div class="res" aria-live="polite">${sv!=null&&!r.spin?`<p class="big">${sv>0?'+':sv<0?'−':''}${Math.abs(sv)} punto${Math.abs(sv)===1?'':'s'}</p><span class="muted">${sv>0?'¡La suerte está de tu lado!':sv<0?'Hoy no ha habido suerte.':'Ni ganas ni pierdes.'} Vuelve en ${rulLeft()}.</span>`:''}</div>
+  <div class="foot">${done&&!r.spin?`<button class="go" data-a="closeRul">Hecho</button>`:`<button class="go" data-a="spin" ${r.spin?'disabled':''}>${r.spin?'Girando…':'¡Girar!'}</button>`}</div>`;
 }
-function bagList(){return vales.filter(v=>v.st==='ok'&&kind(v)!=='gana'&&!v.used).sort((a,b)=>(b.dec||b.at)-(a.dec||a.at))}
+function bagList(){return vales.filter(v=>v.st==='ok'&&(kind(v)==='gasta'||kind(v)==='pareja')&&!v.used).sort((a,b)=>(b.dec||b.at)-(a.dec||a.at))}
 function renderBagN(){const n=me==null?0:pendLists().forMe.length+bagList().filter(v=>kind(v)==='pareja'||v.who===me).length,b=$('#bagN');b.hidden=!n;b.textContent=n}
 function renderBag(){
   const L=bagList(),j=L.filter(v=>kind(v)==='pareja'),m=L.filter(v=>kind(v)==='gasta'&&v.who===me),o=L.filter(v=>kind(v)==='gasta'&&v.who!==me);
@@ -544,7 +545,7 @@ function renderBag(){
   const P=pendHTML();
   $('#bagPane').innerHTML=`<div class="top"><h2 id="bagT">Bolsa de vales</h2><button class="ico" data-a="closeBag" aria-label="Cerrar">${X}</button></div>
   <p class="muted" style="margin-top:0">Lo que hay que validar y los vales ganados, listos para usar.</p>
-  ${!L.length&&!P?`<div class="card"><p style="margin:0">La bolsa está vacía. Gana puntos, gástalos o tira de la ruleta para llenarla.</p></div>`:''}
+  ${!L.length&&!P?`<div class="card"><p style="margin:0">La bolsa está vacía. Gana puntos y gástalos en tu ocio para llenarla.</p></div>`:''}
   ${P}
   ${L.length?`<h2 class="lbl" style="font-size:20px;color:var(--ink);margin-top:30px">Vales ganados</h2>`:''}
   ${j.length?`<h3 class="lbl">Juntos</h3>${j.map(v=>item(v,true)).join('')}`:''}
@@ -556,7 +557,7 @@ function clearHash(){if(location.hash)try{history.replaceState(null,'',location.
 let routed=false;
 function applyHash(){if(me==null)return;const h=(location.hash||'').slice(1);if(!['ganar','gastar','ruleta','bolsa'].includes(h))return;routed=true;ui.add=false;ui.rulOpen=false;ui.bagOpen=false;ui.set=false;
   if(h==='ganar'||h==='gastar'){openAdd(h==='ganar'?'gana':'gasta');return}
-  if(h==='ruleta'){ui.rulOpen=true;ui.rul={rot:0,spin:false,res:null,sent:false,list:canPay()}}
+  if(h==='ruleta'){ui.rulOpen=true;ui.rul={rot:0,spin:false,res:null}}
   if(h==='bolsa')ui.bagOpen=true;
   show()}
 addEventListener('hashchange',applyHash);
@@ -583,11 +584,11 @@ function celeCheck(list){
 const COIN='<svg class="coin" viewBox="-100 -100 200 200" aria-hidden="true"><g class="ring"><circle r="92" fill="none" stroke="var(--pop)" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-84-30c6-24 26-16 24-36s18-30 34-22" stroke="var(--acc)" stroke-width="7"/><path d="M-6-92c18-10 34 4 26 22s-14 18-8 30" stroke="var(--pop)" stroke-width="8"/><path d="M-42-62l8-8 8 8M-42-52l8-8 8 8" stroke="var(--acc)" stroke-width="4"/><path d="M22-78l5-6 5 6 5-6 5 6" stroke="var(--acc)" stroke-width="2.5"/><path d="M54-62c6 4 10 10 12 18M60-70c8 6 12 14 14 24" stroke="var(--acc)" stroke-width="2"/><path d="M-50 4a16 16 0 0 1 32 0M-44 4a10 10 0 0 1 20 0" stroke="var(--acc)" stroke-width="2"/><path d="M-44 70c10-8 20 8 30 0s20-8 30 0 20 8 30 0" stroke="var(--acc)" stroke-width="3"/><path d="M-40 80c10-8 20 8 30 0s20-8 30 0" stroke="var(--pop)" stroke-width="3"/><path d="M60-12c0-12 6-22 14-28M64-24c-5 0-9-3-10-8M68-32c5-1 8-5 9-10M70-18c5 1 9-1 11-5" stroke="var(--acc)" stroke-width="2.5"/><path d="M-78 28c0-10 5-18 12-24M-75 18c-4 0-8-3-9-7M-72 12c4-1 7-4 8-8" stroke="var(--acc)" stroke-width="2.5"/><path d="M70 30l5-6 5 6 5-6" stroke="var(--pop)" stroke-width="2.5"/></g><path d="M-62-30l6 10 10-6-4 12 12 2-12 4 4 12-10-6-6 10-2-12-12-2 10-6-6-10 12 2z" fill="var(--pop)"/><path d="M-66 44l10-4-2-10 8 6 8-6-2 10 10 4-10 4 2 10-8-6-8 6 2-10z" fill="var(--acc)"/><path d="M62 56l8-12 2 12 12-4-8 10 10 6-12 2 2 12-8-8-8 8 2-12-12-2 10-6z" fill="var(--pop)"/><path d="M-56 92h12v-10h12v-10h12v20z" fill="var(--ink)"/><path d="M14 94l10-12 10 12" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linejoin="round"/><g fill="var(--pop)"><circle cx="-88" cy="58" r="3"/><circle cx="84" cy="-4" r="3"/><circle cx="40" cy="88" r="3.5"/></g><g fill="var(--acc)"><circle cx="-30" cy="-88" r="3"/><circle cx="86" cy="-46" r="2.5"/><circle cx="-90" cy="-4" r="2.5"/></g></g><g fill="var(--pop)"><path class="spk" d="M-20-50l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="spk b" d="M78 12l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g><g fill="var(--acc)"><path class="spk c" d="M44-50l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g><circle r="52" fill="var(--bg)"/><g transform="translate(-60 -38)"><g class="vv"><g transform="translate(7 7)" fill="var(--acc)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g><g transform="translate(3.5 3.5)" fill="var(--pop)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g><g fill="var(--ink)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g></g></g></svg>';
 function celebrate(list){
   const d=list.reduce((s,v)=>s+delta(v),0),v=list[list.length-1],gain=d>=0,one=list.length===1;
-  const title=gain?'¡Puntos ganados!':kind(v)==='pareja'&&one?'¡Plan para dos!':'¡Vale canjeado!';
+  const rl=one&&kind(v)==='ruleta',title=rl?(gain?'¡La ruleta te sonríe!':'¡La ruleta no perdona!'):gain?'¡Puntos ganados!':kind(v)==='pareja'&&one?'¡Plan para dos!':'¡Vale canjeado!';
   const by=v.by!=null&&v.by!==me?` · ¡Vale! de ${esc(name(v.by))}`:'';
   const sub=one?`${esc(v.act)}${by}`:`${list.length} vales validados mientras no estabas`;
   const box=$('#celeBox');box.className='cbox'+(gain?'':' loss');
-  box.innerHTML=`${COIN}<h2 id="celeT">${title}</h2><div class="amt" id="celeN" aria-live="polite">${gain?'+':'−'}0</div><p>${sub}${gain?'':' · ¡A disfrutarlo!'}</p><button class="go" data-a="celeOk">${gain?'¡Genial!':'¡A disfrutar!'}</button>`;
+  box.innerHTML=`${COIN}<h2 id="celeT">${title}</h2><div class="amt" id="celeN" aria-live="polite">${gain?'+':'−'}0</div><p>${sub}${rl?(gain?'':' · Mañana, revancha'):gain?'':' · ¡A disfrutarlo!'}</p><button class="go" data-a="celeOk">${rl&&!gain?'Vale…':gain?'¡Genial!':'¡A disfrutar!'}</button>`;
   $('#cele').hidden=false;
   const n=Math.abs(d),t0=performance.now(),el=$('#celeN');
   const step=t=>{const k=Math.min(1,(t-t0)/800);el.textContent=(gain?'+':'−')+Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
@@ -618,14 +619,15 @@ let cfgT;
 function saveCfg(){clearTimeout(cfgT);cfgT=setTimeout(async()=>{if(sb){const {error}=await sb.from('salas').upsert({sala,config:structuredClone(cfg),updated_at:new Date().toISOString()});if(error)flash('No se pudieron guardar los ajustes: '+error.message)}else ls.set('cfg',cfg)},300);renderData()}
 function flash(t){$('#status').textContent=t}
 function spin(){
-  const r=ui.rul,n=r.list.length;if(r.spin||r.res||n<2)return;
+  const r=ui.rul,n=RSEG.length;if(r.spin||rulToday()||me==null)return;
   const idx=Math.floor(Math.random()*n),seg=360/n,cur=r.rot;
   r.rot=cur+360*5+(((-(idx+.5)*seg-cur)%360)+360)%360;r.spin=true;
   const svg=$('#wheelSvg');if(svg)svg.style.transform=`rotate(${r.rot}deg)`;
   const b=$('[data-a=spin]');if(b){b.disabled=true;b.textContent='Girando…'}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(()=>{r.spin=false;r.res=r.list[idx];renderRul()},reduce?60:4200);
+  setTimeout(async()=>{r.spin=false;r.res=RSEG[idx];const now=Date.now();renderRul();await put({id:uid(),t:'ruleta',who:me,act:'Ruleta del día',i:'dado',pts:RSEG[idx],note:'',st:'ok',at:now,dec:now});renderRul();renderRulN()},reduce?60:4200);
 }
+function renderRulN(){const b=$('#rulN');if(!b)return;const on=me!=null&&!rulToday();b.hidden=!on;b.textContent='1'}
 function openAdd(mode){if(me==null)return;ui={...ui,add:true,mode,sel:null,pts:0,note:'',other:''};show()}
 
 document.addEventListener('click',async e=>{
@@ -641,7 +643,7 @@ document.addEventListener('click',async e=>{
     await put({id:uid(),t:ui.mode,who:me,act,i:x?.i||'otra',pts:ui.pts,note:ui.note.trim(),st:'pend',at:Date.now()});
     ui={...ui,add:false,sel:null,pts:0,note:'',other:''};show();return}
   if(a==='spin'){spin();return}
-  if(a==='bagAdd'){const r=ui.rul,x=r.res;if(!x||r.sent)return;r.sent=true;renderRul();await put({id:uid(),t:'pareja',who:me,act:x.n,i:pic(x),pts:Number(x.p)||0,note:'',st:'pend',at:Date.now()});return}
+  if(a==='bagAdd'&&false){const r=ui.rul,x=r.res;if(!x||r.sent)return;r.sent=true;renderRul();await put({id:uid(),t:'pareja',who:me,act:x.n,i:pic(x),pts:Number(x.p)||0,note:'',st:'pend',at:Date.now()});return}
   if(a==='openBagBtn'){ui.bagOpen=true;show();return}
   if(a==='closeBag'){ui.bagOpen=false;show();return}
   if(a==='openHist'){ui.histOpen=true;show();return}
@@ -682,7 +684,7 @@ document.addEventListener('change',e=>{
 });
 $('#openGana').onclick=()=>openAdd('gana');
 $('#openGasta').onclick=()=>openAdd('gasta');
-$('#openRul').onclick=()=>{if(me==null)return;ui.rulOpen=true;ui.rul={rot:0,spin:false,res:null,list:canPay()};show()};
+$('#openRul').onclick=()=>{if(me==null)return;ui.rulOpen=true;ui.rul={rot:0,spin:false,res:null};show()};
 $('#goHome').onclick=()=>{ui.add=false;ui.rulOpen=false;ui.bagOpen=false;ui.set=false;ui.histOpen=false;ui.rankOpen=false;show();scrollTo({top:0,behavior:'smooth'})};
 $('#openBag').onclick=()=>{if(me==null)return;ui.bagOpen=true;show()};
 $('#openSet').onclick=()=>{ui.set=true;show()};
@@ -828,7 +830,7 @@ function renderUses(){const b=$('#ouses');if(!b)return;const L=USES.filter(u=>us
 const ONB=[
   {t:'¡Bienvenido a Vale!',p:'Pareja, amigos o compis de piso: aquí todos compiten a la vez por ver quién echa más una mano.',a:'<div id="figBox" style="height:90%;display:grid;place-items:center"></div>'},
   {t:'Ganas puntos',p:'Pon una lavadora, haz la cena o un recado y pide tu vale. Otro participante lo valida con un ¡Vale!',a:()=>`<div class="otiles">${[['lavadora',2],['cocina',4],['compra',4],['corazon',5]].map(([k,n])=>`<div class="otile">${icon(k,44)}<b>+${n}</b></div>`).join('')}</div>`},
-  {t:'Y los gastas',p:'Canjéalos en tu ocio (monte, bici, amigos…) o tirad de la ruleta para un plan todos juntos.',a:()=>COIN},
+  {t:'Y los gastas',p:'Canjéalos en tu ocio (monte, bici, amigos…). Y cada día, la ruleta te da o te quita puntos.',a:()=>COIN},
   {t:'¿Para qué vas a usar Vale!?',p:'Elige uno o varios y cargamos las tareas habituales. Luego puedes cambiarlas en Ajustes.',u:1}];
 function onbOpen(){
   const tr=$('#otrack');tr.innerHTML=ONB.map(s=>s.u?`<section class="oslide ouse-s"><h2>${s.t}</h2><p>${s.p}</p><div class="ouses" id="ouses"></div></section>`:`<section class="oslide"><div class="oart">${typeof s.a==='function'?s.a():s.a}</div><h2>${s.t}</h2><p>${s.p}</p></section>`).join('');renderUses();
