@@ -403,7 +403,7 @@ function drawIcon(){try{const S=180,c=document.createElement('canvas');c.width=c
   const u=c.toDataURL('image/png');$('#touchIcon').href=u;$('#favIcon').href=u}catch(e){}}
 function applyPal(){document.documentElement.dataset.pal=pal;document.documentElement.dataset.font=font;document.documentElement.dataset.sty=sty;drawIcon();const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEME[pal]||THEME.pinar}
 function saldo(i){let s=0;for(const v of vales)if(v.st==='ok'){if(kind(v)==='pareja')s-=Number(v.pts)||0;else if(v.who===i)s+=signed(v)}return s}
-function libre(i){let s=saldo(i);for(const v of vales)if(v.st==='pend'&&((v.who===i&&kind(v)==='gasta')||kind(v)==='pareja'))s-=Number(v.pts)||0;return s}
+function libre(i){let s=saldo(i);for(const v of vales)if((v.st==='pend'||v.st==='oferta')&&((v.who===i&&kind(v)==='gasta')||kind(v)==='pareja'))s-=Number(v.pts)||0;return s}
 
 function stats(){const ws=weekStart();return ids().map(i=>{let w=0;for(const v of vales)if(v.st==='ok'&&kind(v)==='gana'&&v.who===i&&(v.dec||v.at)>=ws)w+=Number(v.pts)||0;return{i,t:saldo(i),w}}).sort((a,b)=>b.t-a.t||b.w-a.w)}
 function renderRank(){
@@ -431,29 +431,30 @@ function badge(n,top){if(sty==='minimal')return `<svg class="pos" viewBox="0 0 4
 function renderPend(){
   const {forMe,mine}=pendLists();
   $('#mine').innerHTML='';
-  $('#pend').innerHTML=forMe.length?`<button class="alert" data-a="openBagBtn"><span class="badge2">${forMe.length}</span><span>${forMe.length===1?'Tienes un vale por validar':'Tienes '+forMe.length+' vales por validar'}<small>Ábrelo en la bolsa</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`:'';
+  $('#pend').innerHTML=forMe.length?`<button class="alert" data-a="openBagBtn"><span class="badge2">${forMe.length}</span><span>${forMe.length===1?'Tienes un vale pendiente':'Tienes '+forMe.length+' vales pendientes'}<small>Ábrelo en la bolsa</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`:'';
   if(ui.bagOpen)renderBag();
 }
 function pendLists(){
   if(me==null)return{forMe:[],mine:[]};
-  return{forMe:vales.filter(v=>v.st==='pend'&&v.who!==me).sort((a,b)=>a.at-b.at),mine:vales.filter(v=>v.st==='pend'&&v.who===me).sort((a,b)=>a.at-b.at)};
+  return{forMe:vales.filter(v=>(v.st==='pend'&&v.who!==me)||(v.st==='oferta'&&v.who===me)).sort((a,b)=>a.at-b.at),mine:vales.filter(v=>(v.st==='pend'&&v.who===me)||(v.st==='oferta'&&v.offBy===me)).sort((a,b)=>a.at-b.at)};
 }
 function pendHTML(){
   const {forMe,mine}=pendLists();
-  return (forMe.length?`<h3 class="lbl">Por validar</h3>`+forMe.map(v=>{
+  return (forMe.length?`<h3 class="lbl">Por resolver</h3>`+forMe.map(v=>{
     const neg=ui.neg===v.id,m=MODE[kind(v)]||MODE.gasta;
+    if(v.st==='oferta')return `<div class="card ask"><span class="tag ${kind(v)}">Contraoferta</span><p><b>${esc(name(v.offBy))}</b> te ofrece <b>${esc(v.offer)} pts</b> ${m.pre} <b>${esc(v.act)}</b><br><span class="muted">Tú pedías ${esc(v.pts)} pts</span></p><div class="acts"><button class="yes" data-a="accOffer" data-id="${esc(v.id)}">Acepto, ${esc(v.offer)} pts</button><button data-a="rejOffer" data-id="${esc(v.id)}">${kind(v)==='gana'?'Así no lo hago':'Así no lo gasto'}</button></div></div>`;
     return `<div class="card ask"><span class="tag ${kind(v)}">${{gana:'Gana',gasta:'Gasta',pareja:'Juntos'}[kind(v)]}</span><p>${kind(v)==='pareja'?`La ruleta de <b>${esc(name(v.who))}</b> ha elegido <b>${esc(v.act)}</b>: <b>${esc(v.pts)} pts</b> cada uno`:`<b>${esc(name(v.who))}</b> ${m.ask} <b>${esc(v.pts)} pts</b> ${m.pre} <b>${esc(v.act)}</b>`}${v.note?`<br><span class="muted">${esc(v.note)}</span>`:''}</p>
     ${neg?`<div class="step" style="justify-content:space-between;margin-bottom:10px"><span class="muted">Tu oferta</span><span style="display:flex;gap:12px;align-items:center"><button data-a="nm" aria-label="Restar un punto">−</button><span class="num">${ui.negPts}</span><button data-a="np" aria-label="Sumar un punto">+</button></span></div>
-    <div class="acts"><button class="yes" data-a="ok" data-id="${esc(v.id)}">Vale, con ${ui.negPts} pts</button><button data-a="negx">Cancelar</button></div>`
+    <div class="acts"><button class="yes" data-a="ok" data-id="${esc(v.id)}">${ui.negPts===Number(v.pts)?'¡Vale!':'Proponer '+ui.negPts+' pts'}</button><button data-a="negx">Cancelar</button></div>`
     :`<div class="acts"><button class="yes" data-a="ok" data-id="${esc(v.id)}">¡Vale!</button><button data-a="neg" data-id="${esc(v.id)}">Negociar</button><button data-a="no" data-id="${esc(v.id)}">No cuela</button></div>`}
     </div>`}).join(''):'')+
-  (mine.length?`<h3 class="lbl">Esperando a ${others()}</h3>`+mine.map(v=>`<div class="card wait"><span>${esc(v.act)} · <b>${kind(v)==='gana'?'+':'−'}${esc(v.pts)} pts${kind(v)==='pareja'?' cada uno':''}</b></span><button data-a="cancel" data-id="${esc(v.id)}">Retirar</button></div>`).join(''):'');
+  (mine.length?`<h3 class="lbl">Esperando respuesta</h3>`+mine.map(v=>v.st==='oferta'?`<div class="card wait"><span>${esc(v.act)} · ofreces <b>${esc(v.offer)} pts</b><br><span class="muted">Esperando a ${esc(name(v.who))}</span></span><button data-a="undoOffer" data-id="${esc(v.id)}">Retirar</button></div>`:`<div class="card wait"><span>${esc(v.act)} · <b>${kind(v)==='gana'?'+':'−'}${esc(v.pts)} pts${kind(v)==='pareja'?' cada uno':''}</b></span><button data-a="cancel" data-id="${esc(v.id)}">Retirar</button></div>`).join(''):'');
 }
 
 function renderHist(){
-  const h=vales.filter(v=>v.st!=='pend').sort((a,b)=>(b.dec||b.at)-(a.dec||a.at)).slice(0,100);
+  const h=vales.filter(v=>v.st!=='pend'&&v.st!=='oferta').sort((a,b)=>(b.dec||b.at)-(a.dec||a.at)).slice(0,100);
   if(!ui.histOpen)return;
-  $('#histPane').innerHTML=`<div class="top"><h2 id="histT">Histórico</h2><button class="ico" data-a="closeHist" aria-label="Cerrar">${X}</button></div><ul class="hist">`+(h.length?h.map(v=>`<li><span${v.st==='no'?' class="no"':''}>${kind(v)==='pareja'?'Juntos':esc(name(v.who))} · ${esc(v.act)}</span><b class="${kind(v)}">${v.st==='ok'?(kind(v)==='ruleta'?(v.pts>=0?'+':'−')+Math.abs(v.pts):(kind(v)==='gana'?'+':'−')+esc(v.pts))+(kind(v)==='pareja'?' c/u':'')+(v.used?' ✓':''):'<span class="muted">No coló</span>'}</b></li>`).join(''):'<li class="muted">Todavía nada. La primera lavadora vale puntos.</li>')+'</ul>';
+  $('#histPane').innerHTML=`<div class="top"><h2 id="histT">Histórico</h2><button class="ico" data-a="closeHist" aria-label="Cerrar">${X}</button></div><ul class="hist">`+(h.length?h.map(v=>`<li><span${v.st==='no'?' class="no"':''}>${kind(v)==='pareja'?'Juntos':esc(name(v.who))} · ${esc(v.act)}</span><b class="${kind(v)}">${v.st==='ok'?(kind(v)==='ruleta'?(v.pts>=0?'+':'−')+Math.abs(v.pts):(kind(v)==='gana'?'+':'−')+esc(v.pts))+(kind(v)==='pareja'?' c/u':'')+(v.used?' ✓':''):(v.rej?'<span class="muted">No aceptó</span>':'<span class="muted">No coló</span>')}</b></li>`).join(''):'<li class="muted">Todavía nada. La primera lavadora vale puntos.</li>')+'</ul>';
 }
 
 function renderData(){renderRank();renderPend();renderHist();renderBagN();renderRulN();if(ui.bagOpen)renderBag();if(ui.rankOpen)renderRankModal()}
@@ -660,7 +661,10 @@ document.addEventListener('click',async e=>{
   if(a==='ads'){noAds=false;ls.set('noads',false);show();return}
   if(a==='closeAdd'){ui.add=false;show();return}
   if(a==='closeSet'){ui.set=false;ui.wipe=false;show();return}
-  if(a==='ok'&&v){const pts=ui.neg===id?ui.negPts:v.pts;ui.neg=null;await put({...v,pts,st:'ok',dec:Date.now(),by:me});return}
+  if(a==='ok'&&v){if(ui.neg===id&&ui.negPts!==Number(v.pts)){const o=ui.negPts;ui.neg=null;await put({...v,st:'oferta',offer:o,offBy:me,offAt:Date.now()});return}ui.neg=null;await put({...v,st:'ok',dec:Date.now(),by:me});return}
+  if(a==='accOffer'&&v&&v.st==='oferta'){await put({...v,pts:v.offer,st:'ok',dec:Date.now(),by:v.offBy});return}
+  if(a==='rejOffer'&&v&&v.st==='oferta'){await put({...v,st:'no',rej:1,dec:Date.now(),by:me});return}
+  if(a==='undoOffer'&&v&&v.st==='oferta'){const {offer,offBy,offAt,...rest}=v;await put({...rest,st:'pend'});return}
   if(a==='no'&&v){await put({...v,st:'no',dec:Date.now(),by:me});return}
   if(a==='neg'&&v){ui.neg=id;ui.negPts=Math.max(0,(Number(v.pts)||0)+(kind(v)==='gana'?-1:kind(v)==='gasta'?2:-1));renderPend();return}
   if(a==='negx'){ui.neg=null;renderPend();return}
