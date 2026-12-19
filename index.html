@@ -64,6 +64,17 @@ header h1{flex:1;display:flex}
 .how span{font-size:14px;color:var(--mute)}
 .how .plus{color:var(--acc)}
 .how p{margin:12px 0 0;font-size:14px;text-align:center;color:var(--ink)}
+.how .float,.how .tw,.how .spin{transform-box:fill-box;transform-origin:center}
+.how .float{animation:hFloat 3.6s ease-in-out infinite}
+.how .float.slow{animation-duration:5.5s}
+.how .d1{animation-delay:-1.2s}.how .d2{animation-delay:-2.4s}.how .d3{animation-delay:-.6s}
+.how .flow{animation:hFlow 1.4s linear infinite}
+.how .tw{animation:hTw 2.6s ease-in-out infinite}
+.how .spin{animation:hSpin 16s linear infinite}
+@keyframes hFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes hFlow{to{stroke-dashoffset:-18}}
+@keyframes hTw{0%,100%{transform:scale(.55) rotate(0);opacity:.5}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+@keyframes hSpin{to{transform:rotate(360deg)}}
 .push{margin-top:12px;width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:10px 14px;min-height:56px;font-weight:700}
 .push span{flex:1}.push small{display:block;font-weight:400;color:var(--mute);font-size:13px}
 .push svg{color:var(--acc);flex:none}
@@ -78,15 +89,26 @@ header h1{flex:1;display:flex}
 <p class="diff" id="diff"></p>
 <button class="push" id="pushHome" data-a="pushOn" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Activa los avisos<small>Te avisamos cuando te pidan un vale</small></span></button>
 <section class="how" aria-label="Cómo funciona">
-<svg viewBox="0 0 320 150" role="img" aria-label="Echas una mano en casa y ganas puntos; luego los gastas en tu ocio">
-<path d="M0 132h320" stroke="var(--line)" stroke-width="2"/>
-<g><rect x="22" y="62" width="70" height="70" rx="6" fill="var(--acc)"/><path d="M12 68L57 28l45 40z" fill="var(--ink)"/><rect x="48" y="96" width="18" height="36" rx="3" fill="var(--bg)"/><rect x="32" y="76" width="14" height="14" rx="3" fill="var(--pop)"/><rect x="70" y="76" width="14" height="14" rx="3" fill="var(--pop)"/></g>
-<g><path d="M232 132l30-52 18 28 12-18 26 42z" fill="var(--ink)"/><path d="M262 80l9 15-9-4-8 5z" fill="var(--bg)"/><circle cx="292" cy="44" r="13" fill="var(--pop)"/></g>
-<path d="M100 54C120 18 140 14 150 22" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
-<path d="M190 22C204 14 222 22 238 52" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
-<path d="M232 44l7 10 4-12" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<g transform="translate(170 52)"><circle r="34" fill="var(--ink)"/><circle r="30" fill="var(--pop)"/><g transform="translate(-17 -12) scale(.31)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2" fill="var(--ink)"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7" fill="var(--ink)"/><circle cx="75.2" cy="65.4" r="7.6" fill="var(--ink)"/></g></g>
-<g font-family="var(--fh)" font-weight="700" font-size="17"><rect x="104" y="64" width="34" height="24" rx="12" fill="var(--acc)"/><text x="121" y="81" text-anchor="middle" fill="var(--on)">+3</text><rect x="204" y="64" width="34" height="24" rx="12" fill="var(--ink)"/><text x="221" y="81" text-anchor="middle" fill="var(--bg)">−5</text></g>
+<svg viewBox="0 0 320 160" role="img" aria-label="Echas una mano en casa y ganas puntos; luego los gastas en tu ocio">
+<defs><pattern id="hDots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="var(--line)"/></pattern></defs>
+<rect width="320" height="160" fill="url(#hDots)"/>
+<path d="M0 140h320" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" opacity=".18"/>
+<path class="flow" d="M204 148C240 136 268 152 314 140" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
+<g class="float slow"><path d="M26 82c-2-28 20-48 46-46s42 22 40 48-22 48-48 46-36-20-38-48z" fill="var(--acc)"/></g>
+<g fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M36 84L70 54l34 30"/><path d="M44 77v51h52V77"/><path d="M63 128v-22h14v22"/></g>
+<rect x="50" y="86" width="12" height="12" rx="3" fill="var(--pop)"/><rect x="80" y="86" width="12" height="12" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+<path class="flow" d="M108 56C120 30 134 24 144 30" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
+<path class="flow" d="M194 30C210 22 226 32 236 58" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
+<path d="M229 50l7 9 5-10" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(168 66)"><g class="spin"><circle r="42" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round" opacity=".5"/></g></g>
+<g class="float"><g transform="translate(168 66)"><circle r="30" fill="var(--pop)"/><circle cx="5" cy="5" r="30" fill="none" stroke="var(--ink)" stroke-width="3"/><g transform="translate(-18 -13) scale(.33)" fill="#1a1a1a"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g></g></g>
+<path d="M214 140l36-62 22 32 14-20 30 50z" fill="var(--ink)"/><path d="M250 78l10 15-10-5-9 6z" fill="var(--bg)"/>
+<g class="float slow"><circle cx="290" cy="40" r="14" fill="var(--pop)"/><circle cx="296" cy="46" r="14" fill="none" stroke="var(--ink)" stroke-width="3"/></g>
+<g font-family="var(--fh)" font-weight="700" font-size="17"><g class="float d1"><rect x="102" y="98" width="38" height="26" rx="13" fill="var(--acc)"/><text x="121" y="116" text-anchor="middle" fill="var(--on)">+3</text></g><g class="float d2"><rect x="196" y="98" width="38" height="26" rx="13" fill="var(--ink)"/><text x="215" y="116" text-anchor="middle" fill="var(--bg)">−5</text></g></g>
+<g transform="translate(130 140)"><path class="tw" d="M0-8C1-1 1-1 8 0 1 1 1 1 0 8-1 1-1 1-8 0-1-1-1-1 0-8z" fill="var(--pop)"/></g>
+<g transform="translate(206 14)"><path class="tw d1" d="M0-7C1-1 1-1 7 0 1 1 1 1 0 7-1 1-1 1-7 0-1-1-1-1 0-7z" fill="var(--acc)"/></g>
+<g transform="translate(20 30)"><path class="tw d2" d="M0-6C1-1 1-1 6 0 1 1 1 1 0 6-1 1-1 1-6 0-1-1-1-1 0-6z" fill="var(--ink)"/></g>
+<g transform="translate(260 22)"><path class="tw d3" d="M0-5C1-1 1-1 5 0 1 1 1 1 0 5-1 1-1 1-5 0-1-1-1-1 0-5z" fill="var(--pop)"/></g>
 </svg>
 <div class="cols"><div><b class="plus">Ganas puntos</b><span>echando una mano: lavadoras, cenas, recados…</span></div><div><b>Los gastas</b><span>en tu ocio: monte, bici, amigos… o juntos en la ruleta.</span></div></div>
 <p>Cada vale lo valida el otro con un <b style="display:inline;font-size:inherit">¡Vale!</b></p>
@@ -119,19 +141,19 @@ header h1{flex:1;display:flex}
 </main>
 
 <style>
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
-.bar>div{width:min(456px,100%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:end}
-.bar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:var(--fh);font-size:13px;font-weight:600;min-height:58px;border-radius:16px;background:none;color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:0 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.bar>div{pointer-events:auto;width:min(440px,100%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);box-shadow:0 10px 30px rgb(0 0 0 / .14),0 2px 6px rgb(0 0 0 / .06)}
+.bar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:var(--fh);font-size:13px;font-weight:600;min-height:56px;border-radius:999px;background:none;color:var(--ink)}
 .bar button svg{color:var(--acc)}
-.badge{position:absolute;top:4px;right:calc(50% - 22px);min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pop);color:#1a1a1a;font:700 12px/20px var(--fb)}
+.badge{position:absolute;top:2px;right:calc(50% - 22px);min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pop);color:#1a1a1a;font:700 12px/20px var(--fb)}
 .bar button[aria-current=page]{background:var(--soft);font-weight:700}
-.bar .home{min-height:64px}
-.bar .home svg{color:inherit;width:46px;height:34px}
+.bar .home{min-height:56px}
+.bar .home svg{color:inherit;width:48px;height:35px}
 .avail{margin:-6px 0 14px;font-size:15px}
 .ad{position:fixed;left:0;right:0;bottom:0;padding:6px 16px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:3}
 .ad[hidden]{display:none}
 .ad div{width:min(448px,100%);height:50px;border:1.5px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px}
-body.ads .bar{bottom:calc(62px + env(safe-area-inset-bottom));padding-bottom:8px}
+body.ads .bar{bottom:calc(62px + env(safe-area-inset-bottom));padding-bottom:10px}
 .ad{z-index:4}
 body.ads .wrap{padding-bottom:180px}
 .legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
@@ -209,7 +231,7 @@ body.ads .wrap{padding-bottom:180px}
 <nav class="bar" aria-label="Acciones"><div>
 <button id="openGana"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ganar</button>
 <button id="openGasta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>Gastar</button>
-<button class="home" id="goHome" aria-label="Inicio" aria-current="page"><svg viewBox="0 0 108 78" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ink)"><use href="#vShape"/></g><g transform="translate(2 2)" fill="var(--pop)"><use href="#vShape"/></g><g fill="var(--acc)"><use href="#vShape"/></g><defs><g id="vShape"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g></defs></svg>Inicio</button>
+<button class="home" id="goHome" aria-label="Inicio" aria-current="page"><svg viewBox="0 0 108 78" aria-hidden="true"><g transform="translate(4 4)" fill="var(--ink)"><use href="#vShape"/></g><g transform="translate(2 2)" fill="var(--pop)"><use href="#vShape"/></g><g fill="var(--acc)"><use href="#vShape"/></g><defs><g id="vShape"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g></defs></svg></button>
 <button id="openRul"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>Ruleta</button>
 <button id="openBag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Bolsa<span class="badge" id="bagN" hidden></span></button>
 </div></nav>
@@ -468,7 +490,7 @@ function celeCheck(list){
   ls.set('cele',[...seen].slice(-500));
   if(fresh.length)celebrate(fresh);
 }
-const COIN='<svg class="coin" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="58" fill="var(--ink)"/><circle r="52" fill="var(--pop)"/><circle r="40" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 8" opacity=".35"/><g transform="translate(-30 -22) scale(.55)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2" fill="var(--ink)"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7" fill="var(--ink)"/><circle cx="75.2" cy="65.4" r="7.6" fill="var(--ink)"/></g></svg>';
+const COIN='<svg class="coin" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="58" fill="var(--ink)"/><circle r="52" fill="var(--pop)"/><circle r="40" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 8" opacity=".35"/><g transform="translate(-30 -22) scale(.55)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2" fill="#1a1a1a"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7" fill="#1a1a1a"/><circle cx="75.2" cy="65.4" r="7.6" fill="#1a1a1a"/></g></svg>';
 function celebrate(list){
   const d=list.reduce((s,v)=>s+delta(v),0),v=list[list.length-1],gain=d>=0,one=list.length===1;
   const title=gain?'¡Puntos ganados!':kind(v)==='pareja'&&one?'¡Plan para dos!':'¡Vale canjeado!';
