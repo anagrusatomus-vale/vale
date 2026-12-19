@@ -792,22 +792,58 @@ document.addEventListener('click',async e=>{
   if(a==='leave'){ls.set('sala',null);sala=null;vales=[];if(chan)sb.removeChannel(chan);ui.set=false;show();renderData();renderGate();return}
 });
 
+Object.assign(ICONS,{
+cama:'<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.8"/>',
+perro:'<path d="M5 9l1-5 3 3h6l3-3 1 5v4a7 7 0 0 1-14 0z"/><path d="M10 13h.01M14 13h.01M11 16.5h2"/>',
+libro:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 1h13v-3"/>',
+dinero:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',
+telefono:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+mensaje:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+regalo:'<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8c-2-4-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-3-6 1"/>',
+musica:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+calendario:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+coche:'<path d="M5 16l1.5-6A2 2 0 0 1 8.4 8.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><rect x="3" y="14" width="18" height="5" rx="2"/><circle cx="7.5" cy="16.5" r=".8"/><circle cx="16.5" cy="16.5" r=".8"/>'
+});
+const T=(id,n,p,i)=>({id,n,p,i});
+const USES=[
+{id:'pareja',n:'En pareja: la casa',i:'corazon',gana:DEF.gana.slice(0,6),gasta:DEF.gasta,pareja:DEF.pareja},
+{id:'peques',n:'En pareja: con peques',i:'cole',gana:[T('banio_peq','Bañar a los peques',3,'bano'),T('cena_peq','Dar la cena',3,'cocina'),T('cole','Llevar o recoger del cole',3,'cole'),T('acostar','Acostar a los peques',3,'luna'),T('madrugon','Madrugar para que el otro duerma',6,'sol'),T('medico','Llevar al médico',4,'corazon')],gasta:[T('siesta','Siesta sin interrupciones',4,'cama'),T('dormir','Dormir hasta tarde',6,'luna'),T('tarde_libre','Tarde libre',10,'sol'),T('amigos','Quedar con amigos',8,'amigos')],pareja:[T('cena','Cena fuera',8,'cubiertos'),T('cine','Cine',5,'cine'),T('desayuno','Desayuno sin prisas',3,'taza'),T('paseo','Paseo juntos',3,'arbol')]},
+{id:'piso',n:'Piso compartido',i:'amigos',gana:[T('banio_piso','Limpiar el baño',4,'bano'),T('cocina_piso','Limpiar la cocina',3,'limpiar'),T('comunes','Limpiar zonas comunes',3,'limpiar'),T('compra_com','Compra común',3,'compra'),T('basura','Sacar la basura',1,'basura'),T('reponer','Reponer papel y básicos',2,'compra')],gasta:[T('peli','Elegir la peli',2,'tele'),T('salon','Salón para ti una noche',6,'tele'),T('ducha','Primera ducha del día',2,'bano'),T('skip_turno','Saltarse un turno',5,'dado')],pareja:[T('cena_piso','Cena de piso',6,'cubiertos'),T('juegos','Noche de juegos',2,'dado'),T('peli_salon','Peli en el salón',2,'tele')]},
+{id:'familia',n:'Familia con hijos',i:'arbol',gana:[T('mesa','Poner y quitar la mesa',2,'cubiertos'),T('cuarto','Ordenar el cuarto',2,'limpiar'),T('perro','Sacar al perro',2,'perro'),T('deberes','Hacer los deberes',3,'libro'),T('ayudar_cocina','Ayudar en la cocina',3,'cocina')],gasta:[T('pantallas','30 minutos de pantallas',3,'tele'),T('elegir_cena','Elegir la cena',4,'cubiertos'),T('paga','Paga extra',10,'dinero'),T('tarde_amigos','Tarde con amigos',6,'amigos')],pareja:[T('excursion','Excursión',6,'arbol'),T('juego','Juego de mesa',2,'dado'),T('cine','Cine',5,'cine')]},
+{id:'evento',n:'Organizar un evento',i:'regalo',gana:[T('reserva','Hacer una reserva',4,'telefono'),T('material','Comprar material',3,'compra'),T('invitaciones','Mandar invitaciones',3,'mensaje'),T('montaje','Montar o decorar',5,'regalo'),T('presupuestos','Pedir presupuestos',3,'dinero')],gasta:[T('menu','Elegir el menú',5,'cubiertos'),T('musica','Elegir la música',3,'musica'),T('sitio','Elegir el sitio',8,'arbol')],pareja:[T('celebracion','Celebración',6,'regalo'),T('brindis','Brindis del equipo',2,'taza')]},
+{id:'cuidado',n:'Cuidar de un familiar',i:'corazon',more:1,gana:[T('turno','Hacer un turno',5,'corazon'),T('visita','Hacer una visita',3,'corazon'),T('cita','Acompañar a una cita',4,'calendario'),T('farmacia','Recado o farmacia',2,'compra'),T('llamada','Llamada diaria',1,'telefono')],gasta:[T('dia_libre','Día libre sin turno',12,'sol'),T('finde','Fin de semana libre',20,'maleta')],pareja:[T('comida','Comida todos juntos',5,'cubiertos'),T('paseo','Paseo juntos',3,'arbol')]},
+{id:'mascotas',n:'Mascotas',i:'perro',more:1,gana:[T('paseo_m','Pasear al perro',2,'perro'),T('comida_m','Dar de comer',1,'perro'),T('vet','Ir al veterinario',5,'corazon'),T('arena','Limpiar el arenero',2,'limpiar'),T('banio_m','Bañar a la mascota',3,'bano')],gasta:[T('skip_paseo','Saltarse el paseo de la mañana',4,'luna')],pareja:[T('excursion_m','Excursión con la mascota',4,'arbol')]},
+{id:'amigos',n:'Grupo de amigos',i:'coche',more:1,gana:[T('conducir','Conducir',4,'coche'),T('reserva','Hacer una reserva',4,'telefono'),T('organizar','Organizar el plan',4,'calendario'),T('bote','Llevar el bote',2,'dinero')],gasta:[T('elegir_plan','Elegir el próximo plan',6,'dado'),T('ronda','Que otro pague la ronda',5,'taza'),T('copiloto','Ir de copiloto',3,'coche')],pareja:[T('cena','Cena fuera',8,'cubiertos'),T('escapada','Escapada de un día',12,'maleta'),T('concierto','Concierto',8,'musica')]},
+{id:'retos',n:'Retos personales',i:'gym',more:1,gana:[T('entrenar','Ir a entrenar',3,'gym'),T('leer','Leer 30 minutos',2,'libro'),T('sin_pedir','Día sin pedir comida a domicilio',2,'cocina'),T('madrugar','Madrugar',2,'sol'),T('correr_r','Salir a correr',3,'correr')],gasta:[T('capricho','Un capricho',5,'otra'),T('ronda','Que otro pague la ronda',5,'taza')],pareja:[T('cena_celebra','Cena de celebración',8,'cubiertos')]},
+{id:'otro',n:'Otro: lo creo yo',i:'otra',gana:[],gasta:[],pareja:[]}];
+let uses=new Set(ls.get('uso',[])),usesMore=false,loaded=false;
+function useLists(sel){const out={gana:[],gasta:[],pareja:[]};for(const u of USES)if(sel.includes(u.id))for(const k in out)for(const x of u[k])if(!out[k].some(y=>y.id===x.id))out[k].push({...x});return out}
+function applyUse(){const sel=ls.get('usoPend',null);if(!sel||!sel.length||!loaded)return;const P=useLists(sel),fresh=!vales.length;
+  for(const k of ['gana','gasta','pareja']){if(fresh&&(P[k].length||sel.includes('otro'))&&!(k==='pareja'&&!P[k].length))cfg[k]=P[k];else for(const x of P[k])if(!cfg[k].some(y=>y.id===x.id))cfg[k].push(x)}
+  ls.set('usoPend',null);saveCfg();if(ui.set)renderSet()}
+function renderUses(){const b=$('#ouses');if(!b)return;const L=USES.filter(u=>usesMore||!u.more||uses.has(u.id));
+  b.innerHTML=L.map(u=>`<button class="ouse" data-a="pickUse" data-id="${u.id}" aria-pressed="${uses.has(u.id)}">${icon(u.i,24)}<span>${u.n}</span></button>`).join('')+(usesMore?'':`<button class="ouse more" data-a="moreUse"><span>Ver más</span></button>`)}
+{const _l=loadLocal;loadLocal=function(){_l();loaded=true;setTimeout(applyUse)}}
+{const _p=pull;pull=async function(){const r=await _p();if(r){loaded=true;applyUse()}return r}}
 const ONB=[
   {t:'¡Bienvenido a Vale!',p:'Pareja, amigos o compis de piso: aquí todos compiten a la vez por ver quién echa más una mano.',a:'<div id="figBox" style="height:90%;display:grid;place-items:center"></div>'},
   {t:'Ganas puntos',p:'Pon una lavadora, haz la cena o un recado y pide tu vale. Otro participante lo valida con un ¡Vale!',a:()=>`<div class="otiles">${[['lavadora',2],['cocina',4],['compra',4],['corazon',5]].map(([k,n])=>`<div class="otile">${icon(k,44)}<b>+${n}</b></div>`).join('')}</div>`},
-  {t:'Y los gastas',p:'Canjéalos en tu ocio (monte, bici, amigos…) o tirad de la ruleta para un plan todos juntos.',a:()=>COIN}];
+  {t:'Y los gastas',p:'Canjéalos en tu ocio (monte, bici, amigos…) o tirad de la ruleta para un plan todos juntos.',a:()=>COIN},
+  {t:'¿Para qué vas a usar Vale!?',p:'Elige uno o varios y cargamos las tareas habituales. Luego puedes cambiarlas en Ajustes.',u:1}];
 function onbOpen(){
-  const tr=$('#otrack');tr.innerHTML=ONB.map(s=>`<section class="oslide"><div class="oart">${typeof s.a==='function'?s.a():s.a}</div><h2>${s.t}</h2><p>${s.p}</p></section>`).join('');
+  const tr=$('#otrack');tr.innerHTML=ONB.map(s=>s.u?`<section class="oslide ouse-s"><h2>${s.t}</h2><p>${s.p}</p><div class="ouses" id="ouses"></div></section>`:`<section class="oslide"><div class="oart">${typeof s.a==='function'?s.a():s.a}</div><h2>${s.t}</h2><p>${s.p}</p></section>`).join('');renderUses();
   $('#odots').innerHTML=ONB.map(()=>'<i></i>').join('');
   fetch('fig.svg').then(r=>r.ok?r.text():'').then(s=>{const b=$('#figBox');if(b&&s.startsWith('<svg'))b.innerHTML=s}).catch(()=>{});
   $('#onb').hidden=false;document.body.style.overflow='hidden';tr.scrollLeft=0;onbSync();
 }
 function onbIdx(){const tr=$('#otrack');return Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth))}
 function onbSync(){const i=onbIdx();[...$('#odots').children].forEach((d,k)=>d.classList.toggle('on',k===i));$('#onbNext').textContent=i>=ONB.length-1?'¡Empezar!':'Siguiente'}
-function onbEnd(){ls.set('onb',true);$('#onb').hidden=true;show()}
+function onbEnd(){ls.set('onb',true);$('#onb').hidden=true;const sel=[...uses];ls.set('uso',sel);if(sel.length){ls.set('usoPend',sel);applyUse()}show()}
 $('#otrack').addEventListener('scroll',()=>{clearTimeout(onbSync.t);onbSync.t=setTimeout(onbSync,60)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='onbEnd')onbEnd();
+  if(a==='pickUse'){const id=b.dataset.id;uses.has(id)?uses.delete(id):uses.add(id);renderUses()}
+  if(a==='moreUse'){usesMore=true;renderUses()}
   if(a==='onbNext'){const i=onbIdx();if(i>=ONB.length-1)onbEnd();else{const tr=$('#otrack');tr.scrollTo({left:(i+1)*tr.clientWidth,behavior:'smooth'})}}
   if(a==='onbOpen'){ui.set=false;show();onbOpen()}});
 
@@ -819,5 +855,17 @@ function start(){
 start();
 }
 </script>
+<style>
+.ouse-s{justify-content:flex-start;padding-top:8px;overflow-y:auto}
+.ouse-s h2{margin-top:8px}
+.ouses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin-top:20px;padding-bottom:8px}
+.ouse{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px;min-height:64px;font-weight:700;font-size:15px;line-height:1.2}
+.ouse svg{color:var(--acc);flex:none}
+.ouse[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}.ouse[aria-pressed=true] svg{color:var(--pop)}
+.ouse.more{justify-content:center;background:none;border-style:dashed;color:var(--mute)}
+:root[data-sty=comic] .ouse,:root[data-sty=retro] .ouse{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+:root[data-sty=soft] .ouse{border-color:transparent;box-shadow:0 8px 20px rgb(0 0 0 / .07),inset 0 1px 0 rgb(255 255 255 / .5),inset 0 -3px 0 rgb(0 0 0 / .05)}
+:root[data-sty=minimal] .ouse{border-width:1px}
+</style>
 </body>
 </html>
