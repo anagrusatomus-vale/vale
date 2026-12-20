@@ -252,6 +252,12 @@ body.ads .wrap{padding-bottom:180px}
 .field{display:block;margin-top:14px}
 .field span{display:block;font-size:14px;font-weight:700;color:var(--mute);margin-bottom:6px}
 .field input,.inp{width:100%;font-size:16px;padding:12px 14px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
+.racha{font-size:13px;font-weight:700;margin-top:6px}
+.bonus{background:color-mix(in srgb,var(--pop) 30%,var(--card));border-radius:14px;padding:10px 14px;margin:0 0 6px;font-size:15px}
+.juntos{margin-top:14px}.juntos>.muted{display:block;font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:700}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 .adj{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:8px 10px 8px 16px;margin-top:14px}
 .go{width:100%;margin-top:18px;background:var(--acc);color:var(--on);font-family:var(--fh);font-size:22px;font-weight:600;min-height:60px;border-radius:999px}
 .go:disabled{opacity:.45;cursor:default}
@@ -392,6 +398,8 @@ const ids=()=>[...Array(N()).keys()];
 const others=()=>N()===2?esc(name(me===0?1:0)):'otra persona';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const kind=v=>v.t==='gasta'?'gasta':v.t==='pareja'?'pareja':v.t==='ruleta'?'ruleta':'gana';
+const inV=(v,i)=>v.who===i||(Array.isArray(v.with)&&v.with.includes(i));
+const whoTxt=v=>[v.who,...(v.with||[])].map(i=>esc(name(i))).join(' y ');
 const signed=v=>(kind(v)==='gasta'?-1:1)*(Number(v.pts)||0);
 
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()}
@@ -402,14 +410,14 @@ function drawIcon(){try{const S=180,c=document.createElement('canvas');c.width=c
   for(const [col,o] of [[ink,4],[p,2],[a,0]]){g.fillStyle=col;for(const P of [V,B]){g.beginPath();P.forEach(([x,y],k)=>g[k?'lineTo':'moveTo'](ox+(x+o)*sc,oy+(y+o)*sc));g.closePath();g.fill()}g.beginPath();g.arc(ox+(75.2+o)*sc,oy+(65.4+o)*sc,7.6*sc,0,Math.PI*2);g.fill()}
   const u=c.toDataURL('image/png');$('#touchIcon').href=u;$('#favIcon').href=u}catch(e){}}
 function applyPal(){document.documentElement.dataset.pal=pal;document.documentElement.dataset.font=font;document.documentElement.dataset.sty=sty;drawIcon();const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEME[pal]||THEME.pinar}
-function saldo(i){let s=0;for(const v of vales)if(v.st==='ok'){if(kind(v)==='pareja')s-=Number(v.pts)||0;else if(v.who===i)s+=signed(v)}return s}
-function libre(i){let s=saldo(i);for(const v of vales)if((v.st==='pend'||v.st==='oferta')&&((v.who===i&&kind(v)==='gasta')||kind(v)==='pareja'))s-=Number(v.pts)||0;return s}
+function saldo(i){let s=0;for(const v of vales)if(v.st==='ok'){if(kind(v)==='pareja')s-=Number(v.pts)||0;else if(inV(v,i))s+=signed(v)}return s}
+function libre(i){let s=saldo(i);for(const v of vales)if((v.st==='pend'||v.st==='oferta')&&((inV(v,i)&&kind(v)==='gasta')||kind(v)==='pareja'))s-=Number(v.pts)||0;return s}
 
-function stats(){const ws=weekStart();return ids().map(i=>{let w=0;for(const v of vales)if(v.st==='ok'&&kind(v)==='gana'&&v.who===i&&(v.dec||v.at)>=ws)w+=Number(v.pts)||0;return{i,t:saldo(i),w}}).sort((a,b)=>b.t-a.t||b.w-a.w)}
+function stats(){const ws=weekStart();return ids().map(i=>{let w=0;for(const v of vales)if(v.st==='ok'&&kind(v)==='gana'&&inV(v,i)&&(v.dec||v.at)>=ws)w+=Number(v.pts)||0;return{i,t:saldo(i),w}}).sort((a,b)=>b.t-a.t||b.w-a.w)}
 function renderRank(){
   const S=stats(),lead=S.length>1&&S[0].t>S[1].t;
   $('#rank').className='rank'+(S.length>2?' many':'');
-  $('#rank').innerHTML=S.map((s,k)=>{const top=k===0&&lead,L=String(s.t).length;return `<div class="sc${top?' top':''}">${deco()}${badge(k+1,top)}<span class="who">${esc(name(s.i))}${s.i===me?' <small>(tú)</small>':''}</span><span class="n${L>3?' l4':L>2?' l3':''}">${s.t}</span><span class="pts">punto${Math.abs(s.t)===1?'':'s'}</span><span class="sub">+${s.w} ganados esta semana</span></div>`}).join('');
+  $('#rank').innerHTML=S.map((s,k)=>{const top=k===0&&lead,L=String(s.t).length;return `<div class="sc${top?' top':''}">${deco()}${badge(k+1,top)}<span class="who">${esc(name(s.i))}${s.i===me?' <small>(tú)</small>':''}</span><span class="n${L>3?' l4':L>2?' l3':''}">${s.t}</span><span class="pts">punto${Math.abs(s.t)===1?'':'s'}</span><span class="sub">+${s.w} ganados esta semana</span>${(()=>{const r=racha(s.i);return r>=2?`<span class="racha">🔥 ${r} días seguidos</span>`:''})()}</div>`}).join('');
   const d=S[0].t-S[1].t;
   $('#diff').innerHTML=SPK+'<span>'+esc(d===0?(S[0].t?'Empate en cabeza. Alguien tendrá que sacar la basura.':'Aún no hay puntos. Las lavadoras no se ponen solas.'):`${name(S[0].i)} va primero con ${d} punto${d===1?'':'s'} de ventaja`)+'</span>'+SPK;
 }
@@ -443,18 +451,18 @@ function pendHTML(){
   return (forMe.length?`<h3 class="lbl">Por resolver</h3>`+forMe.map(v=>{
     const neg=ui.neg===v.id,m=MODE[kind(v)]||MODE.gasta;
     if(v.st==='oferta')return `<div class="card ask"><span class="tag ${kind(v)}">Contraoferta</span><p><b>${esc(name(v.offBy))}</b> te ofrece <b>${esc(v.offer)} pts</b> ${m.pre} <b>${esc(v.act)}</b><br><span class="muted">Tú pedías ${esc(v.pts)} pts</span></p><div class="acts"><button class="yes" data-a="accOffer" data-id="${esc(v.id)}">Acepto, ${esc(v.offer)} pts</button><button data-a="rejOffer" data-id="${esc(v.id)}">${kind(v)==='gana'?'Así no lo hago':'Así no lo gasto'}</button></div></div>`;
-    return `<div class="card ask"><span class="tag ${kind(v)}">${{gana:'Gana',gasta:'Gasta',pareja:'Juntos'}[kind(v)]}</span><p>${kind(v)==='pareja'?`La ruleta de <b>${esc(name(v.who))}</b> ha elegido <b>${esc(v.act)}</b>: <b>${esc(v.pts)} pts</b> cada uno`:`<b>${esc(name(v.who))}</b> ${m.ask} <b>${esc(v.pts)} pts</b> ${m.pre} <b>${esc(v.act)}</b>`}${v.note?`<br><span class="muted">${esc(v.note)}</span>`:''}</p>
+    return `<div class="card ask"><span class="tag ${kind(v)}">${{gana:'Gana',gasta:'Gasta',pareja:'Juntos'}[kind(v)]}</span><p>${kind(v)==='pareja'?`La ruleta de <b>${esc(name(v.who))}</b> ha elegido <b>${esc(v.act)}</b>: <b>${esc(v.pts)} pts</b> cada uno`:v.with?.length?`<b>${whoTxt(v)}</b> ${m.ask.replace('quiere','quieren')} <b>${esc(v.pts)} pts</b> cada uno ${m.pre} <b>${esc(v.act)}</b>`:`<b>${esc(name(v.who))}</b> ${m.ask} <b>${esc(v.pts)} pts</b> ${m.pre} <b>${esc(v.act)}</b>`}${v.note?`<br><span class="muted">${esc(v.note)}</span>`:''}</p>
     ${neg?`<div class="step" style="justify-content:space-between;margin-bottom:10px"><span class="muted">Tu oferta</span><span style="display:flex;gap:12px;align-items:center"><button data-a="nm" aria-label="Restar un punto">−</button><span class="num">${ui.negPts}</span><button data-a="np" aria-label="Sumar un punto">+</button></span></div>
     <div class="acts"><button class="yes" data-a="ok" data-id="${esc(v.id)}">${ui.negPts===Number(v.pts)?'¡Vale!':'Proponer '+ui.negPts+' pts'}</button><button data-a="negx">Cancelar</button></div>`
     :`<div class="acts"><button class="yes" data-a="ok" data-id="${esc(v.id)}">¡Vale!</button><button data-a="neg" data-id="${esc(v.id)}">Negociar</button><button data-a="no" data-id="${esc(v.id)}">No cuela</button></div>`}
     </div>`}).join(''):'')+
-  (mine.length?`<h3 class="lbl">Esperando respuesta</h3>`+mine.map(v=>v.st==='oferta'?`<div class="card wait"><span>${esc(v.act)} · ofreces <b>${esc(v.offer)} pts</b><br><span class="muted">Esperando a ${esc(name(v.who))}</span></span><button data-a="undoOffer" data-id="${esc(v.id)}">Retirar</button></div>`:`<div class="card wait"><span>${esc(v.act)} · <b>${kind(v)==='gana'?'+':'−'}${esc(v.pts)} pts${kind(v)==='pareja'?' cada uno':''}</b></span><button data-a="cancel" data-id="${esc(v.id)}">Retirar</button></div>`).join(''):'');
+  (mine.length?`<h3 class="lbl">Esperando respuesta</h3>`+mine.map(v=>v.st==='oferta'?`<div class="card wait"><span>${esc(v.act)} · ofreces <b>${esc(v.offer)} pts</b><br><span class="muted">Esperando a ${esc(name(v.who))}</span></span><button data-a="undoOffer" data-id="${esc(v.id)}">Retirar</button></div>`:`<div class="card wait"><span>${esc(v.act)} · <b>${kind(v)==='gana'?'+':'−'}${esc(v.pts)} pts${kind(v)==='pareja'||v.with?.length?' cada uno':''}</b></span><button data-a="cancel" data-id="${esc(v.id)}">Retirar</button></div>`).join(''):'');
 }
 
 function renderHist(){
   const h=vales.filter(v=>v.st!=='pend'&&v.st!=='oferta').sort((a,b)=>(b.dec||b.at)-(a.dec||a.at)).slice(0,100);
   if(!ui.histOpen)return;
-  $('#histPane').innerHTML=`<div class="top"><h2 id="histT">Histórico</h2><button class="ico" data-a="closeHist" aria-label="Cerrar">${X}</button></div><ul class="hist">`+(h.length?h.map(v=>`<li><span${v.st==='no'?' class="no"':''}>${kind(v)==='pareja'?'Juntos':esc(name(v.who))} · ${esc(v.act)}</span><b class="${kind(v)}">${v.st==='ok'?(kind(v)==='ruleta'?(v.pts>=0?'+':'−')+Math.abs(v.pts):(kind(v)==='gana'?'+':'−')+esc(v.pts))+(kind(v)==='pareja'?' c/u':'')+(v.used?' ✓':''):(v.rej?'<span class="muted">No aceptó</span>':'<span class="muted">No coló</span>')}</b></li>`).join(''):'<li class="muted">Todavía nada. La primera lavadora vale puntos.</li>')+'</ul>';
+  $('#histPane').innerHTML=`<div class="top"><h2 id="histT">Histórico</h2><button class="ico" data-a="closeHist" aria-label="Cerrar">${X}</button></div><ul class="hist">`+(h.length?h.map(v=>`<li><span${v.st==='no'?' class="no"':''}>${kind(v)==='pareja'?'Juntos':whoTxt(v)} · ${esc(v.act)}</span><b class="${kind(v)}">${v.st==='ok'?(kind(v)==='ruleta'?(v.pts>=0?'+':'−')+Math.abs(v.pts):(kind(v)==='gana'?'+':'−')+esc(v.pts))+(kind(v)==='pareja'||v.with?.length?' c/u':'')+(v.used?' ✓':''):(v.rej?'<span class="muted">No aceptó</span>':'<span class="muted">No coló</span>')}</b></li>`).join(''):'<li class="muted">Todavía nada. La primera lavadora vale puntos.</li>')+'</ul>';
 }
 
 function renderData(){renderRank();renderPend();renderHist();renderBagN();renderRulN();if(ui.bagOpen)renderBag();if(ui.rankOpen)renderRankModal()}
@@ -462,17 +470,18 @@ function renderData(){renderRank();renderPend();renderHist();renderBagN();render
 function renderAdd(){
   $('#addPane').className='pane hasfoot';
   const m=MODE[ui.mode],a=cfg[ui.mode],gasta=ui.mode==='gasta';
-  const disp=me==null?0:libre(me),short=gasta&&ui.pts>disp;
+  const W=(ui.with||[]).filter(i=>i!==me&&i<N()),disp=me==null?0:Math.min(libre(me),...W.map(libre)),short=gasta&&ui.pts>disp;
   const ok=ui.sel&&(ui.sel!=='otra'||ui.other.trim())&&!short;
   $('#addPane').innerHTML=`<div class="top"><h2 id="addT">${m.t}</h2><button class="ico" data-a="closeAdd" aria-label="Cerrar">${X}</button></div>
-  ${gasta?`<p class="avail">Tienes <b>${disp} pts</b> para gastar</p>`:''}
+  ${gasta?`<p class="avail">${W.length?`Podéis gastar hasta <b>${disp} pts</b> cada uno`:`Tienes <b>${disp} pts</b> para gastar`}</p>`:''}
   <div class="grid">${a.map(x=>`<button class="tile" data-a="sel" data-id="${esc(x.id)}" aria-pressed="${ui.sel===x.id}">${icon(x.i)}<b>${esc(x.n)}</b><span class="num">${esc(x.p)} pts</span></button>`).join('')}
   <button class="tile" data-a="sel" data-id="otra" aria-pressed="${ui.sel==='otra'}">${icon('otra')}<b>Otra</b><span class="muted" style="color:inherit">Tú decides</span></button></div>
   ${ui.sel==='otra'?`<label class="field"><span>¿Qué ${gasta?'quieres hacer':'has hecho'}?</span><input id="otherIn" value="${esc(ui.other)}" placeholder="${gasta?'Por ejemplo, clase de escalada':'Por ejemplo, ordenar el armario'}" maxlength="40"></label>`:''}
+  <div class="juntos"><span class="muted">${gasta?'¿Lo hacéis juntos?':'¿Lo habéis hecho juntos?'}</span><div class="chips">${ids().filter(i=>i!==me).map(i=>`<button class="chip" data-a="withT" data-id="${i}" aria-pressed="${W.includes(i)}">${W.includes(i)?'✓ ':'+ '}${esc(name(i))}</button>`).join('')}</div>${W.length?`<p class="muted" style="margin:6px 0 0">${gasta?'Restamos los puntos a cada uno.':'Sumamos los puntos a cada uno y ganáis una tirada extra de ruleta.'}</p>`:''}</div>
   <div class="adj"><span class="muted">Ajustar puntos</span><div class="step"><button data-a="pm" aria-label="Restar un punto">−</button><span class="num" id="ptsN">${ui.pts}</span><button data-a="pp" aria-label="Sumar un punto">+</button></div></div>
   <label class="field"><span>Detalle (opcional)</span><input id="noteIn" value="${esc(ui.note)}" placeholder="${gasta?'Por ejemplo, sábado por la mañana':'Por ejemplo, con baño de espuma incluido'}" maxlength="80"></label>
   <div class="foot"><button class="go" data-a="send" ${ok?'':'disabled'}>${m.go}</button>
-  <p class="muted" style="text-align:center;margin:0" id="addHint">${short?`Te falta${ui.pts-disp===1?" 1 punto":"n "+(ui.pts-disp)+" puntos"}. Toca poner alguna lavadora.`:`Lo tendrá que validar ${others()}`}</p></div>`;
+  <p class="muted" style="text-align:center;margin:0" id="addHint">${short?`${W.length?'Falta':'Te falta'}${ui.pts-disp===1?" 1 punto":"n "+(ui.pts-disp)+" puntos"}. Toca poner alguna lavadora.`:W.length?'Lo valida cualquiera de los demás':`Lo tendrá que validar ${others()}`}</p></div>`;
 }
 
 function actList(k,title){
@@ -519,7 +528,13 @@ function renderWho(){
 
 const RSEG=[5,-2,1,-5,3,-1,10,-3];
 function dayStart(){const d=new Date();d.setHours(0,0,0,0);return d.getTime()}
-function rulToday(){return me==null?null:vales.find(v=>kind(v)==='ruleta'&&v.who===me&&(v.at||0)>=dayStart())}
+const dkey=t=>{const d=new Date(t);return d.getFullYear()*10000+d.getMonth()*100+d.getDate()};
+function racha(i){const days=new Set(vales.filter(v=>v.st==='ok'&&kind(v)==='gana'&&inV(v,i)).map(v=>dkey(v.dec||v.at)));const d=new Date();d.setHours(12,0,0,0);if(!days.has(dkey(d)))d.setDate(d.getDate()-1);let n=0;while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function hoyHecho(i){const t=dayStart();return vales.some(v=>v.st==='ok'&&kind(v)==='gana'&&inV(v,i)&&(v.dec||v.at)>=t)}
+function extras(i){const t=dayStart();let e=0,j=vales.filter(v=>v.st==='ok'&&kind(v)==='gana'&&v.with?.length&&inV(v,i)&&(v.dec||v.at)>=t).length;e+=Math.min(2,j);const r=racha(i);if(hoyHecho(i)&&r>=3&&r%3===0)e++;return{e,j:Math.min(2,j),r}}
+function rulUsed(){return me==null?[]:vales.filter(v=>kind(v)==='ruleta'&&v.who===me&&(v.at||0)>=dayStart())}
+function rulLeftN(){return me==null?0:Math.max(0,1+extras(me).e-rulUsed().length)}
+function rulToday(){const u=rulUsed();return rulLeftN()>0?null:u.sort((a,b)=>b.at-a.at)[0]||null}
 function rulLeft(){const m=dayStart()+864e5-Date.now(),h=Math.floor(m/36e5),mi=Math.floor(m%36e5/6e4);return h?`${h} h ${mi} min`:`${mi} min`}
 function canPay(){return me==null?[]:cfg.pareja.filter(x=>(Number(x.p)||0)<=Math.min(...ids().map(libre)))}
 function wheelSVG(){
@@ -530,19 +545,19 @@ function wheelSVG(){
   return `<path d="M150 150L${x1.toFixed(1)} ${y1.toFixed(1)}A146 146 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${f}" stroke="var(--ink)" stroke-width="1.5"/><g transform="rotate(${(i+.5)*seg} 150 150)"><text x="150" y="70" text-anchor="middle" dominant-baseline="middle" font-family="var(--fh)" font-weight="800" font-size="30" fill="${tc}">${v>0?'+':'−'}${Math.abs(v)}</text></g>`}).join('')}${[...Array(24)].map((_,k)=>{const a=k*15*Math.PI/180;return `<circle cx="${(150+146*Math.cos(a)).toFixed(1)}" cy="${(150+146*Math.sin(a)).toFixed(1)}" r="2.2" fill="var(--pop)"/>`}).join('')}<circle cx="150" cy="150" r="24" fill="var(--ink)"/><circle cx="150" cy="150" r="10" fill="var(--pop)"/></svg>`;
 }
 function renderRul(){
-  const r=ui.rul,done=rulToday(),sv=r.res!=null?r.res:done?done.pts:null;
+  const r=ui.rul,done=rulToday(),sv=r.res!=null?r.res:done?done.pts:null,more=r.res!=null&&!done;
   $('#rulPane').className='pane hasfoot';
   $('#rulPane').innerHTML=`<div class="top"><h2 id="rulT">Ruleta del día</h2><button class="ico" data-a="closeRul" aria-label="Cerrar" ${r.spin?'disabled':''}>${X}</button></div>
-  <p class="muted" style="margin-top:0">Una tirada al día para cada uno. Puedes ganar hasta 10 puntos… o perder hasta 5.</p>
+  <p class="muted" style="margin-top:0">Una tirada al día para cada uno. Puedes ganar hasta 10 puntos… o perder hasta 5.</p>${(()=>{const x=me==null?{e:0}:extras(me),L=rulLeftN();return x.e?`<p class="bonus">🎁 Hoy tienes <b>${x.e} tirada${x.e>1?'s':''} extra</b>${x.j?' por hacer tareas juntos':''}${x.j&&x.e>x.j?' y':''}${x.e>x.j?` por tu racha de ${x.r} días`:''}.${L?` Te queda${L>1?'n':''} ${L}.`:''}</p>`:''})()}
   <div class="wheel"><span class="ptr" aria-hidden="true"></span>${wheelSVG()}</div>
-  <div class="res" aria-live="polite">${sv!=null&&!r.spin?`<p class="big">${sv>0?'+':sv<0?'−':''}${Math.abs(sv)} punto${Math.abs(sv)===1?'':'s'}</p><span class="muted">${sv>0?'¡La suerte está de tu lado!':sv<0?'Hoy no ha habido suerte.':'Ni ganas ni pierdes.'} Vuelve en ${rulLeft()}.</span>`:''}</div>
-  <div class="foot">${done&&!r.spin?`<button class="go" data-a="closeRul">Hecho</button>`:`<button class="go" data-a="spin" ${r.spin?'disabled':''}>${r.spin?'Girando…':'¡Girar!'}</button>`}</div>`;
+  <div class="res" aria-live="polite">${sv!=null&&!r.spin?`<p class="big">${sv>0?'+':sv<0?'−':''}${Math.abs(sv)} punto${Math.abs(sv)===1?'':'s'}</p><span class="muted">${sv>0?'¡La suerte está de tu lado!':sv<0?'Hoy no ha habido suerte.':'Ni ganas ni pierdes.'} ${done?`Vuelve en ${rulLeft()}.`:''}</span>`:''}</div>
+  <div class="foot">${done&&!r.spin?`<button class="go" data-a="closeRul">Hecho</button>`:`<button class="go" data-a="spin" ${r.spin?'disabled':''}>${r.spin?'Girando…':more?'¡Tirada extra!':'¡Girar!'}</button>`}</div>`;
 }
 function bagList(){return vales.filter(v=>v.st==='ok'&&(kind(v)==='gasta'||kind(v)==='pareja')&&!v.used).sort((a,b)=>(b.dec||b.at)-(a.dec||a.at))}
-function renderBagN(){const n=me==null?0:pendLists().forMe.length+bagList().filter(v=>kind(v)==='pareja'||v.who===me).length,b=$('#bagN');b.hidden=!n;b.textContent=n}
+function renderBagN(){const n=me==null?0:pendLists().forMe.length+bagList().filter(v=>kind(v)==='pareja'||inV(v,me)).length,b=$('#bagN');b.hidden=!n;b.textContent=n}
 function renderBag(){
-  const L=bagList(),j=L.filter(v=>kind(v)==='pareja'),m=L.filter(v=>kind(v)==='gasta'&&v.who===me),o=L.filter(v=>kind(v)==='gasta'&&v.who!==me);
-  const item=(v,can)=>`<div class="bitem">${icon(v.i||'otra',26)}<span><b>${esc(v.act)}</b><small>${kind(v)==='pareja'?esc(v.pts)+' pts cada uno':esc(v.pts)+' pts'}${v.note?' · '+esc(v.note):''}</small></span>${can?`<button data-a="use" data-id="${esc(v.id)}">Usar</button>`:''}</div>`;
+  const L=bagList(),j=L.filter(v=>kind(v)==='pareja'),m=L.filter(v=>kind(v)==='gasta'&&inV(v,me)),o=L.filter(v=>kind(v)==='gasta'&&!inV(v,me));
+  const item=(v,can)=>`<div class="bitem">${icon(v.i||'otra',26)}<span><b>${esc(v.act)}</b><small>${kind(v)==='pareja'||v.with?.length?esc(v.pts)+' pts cada uno':esc(v.pts)+' pts'}${v.note?' · '+esc(v.note):''}</small></span>${can?`<button data-a="use" data-id="${esc(v.id)}">Usar</button>`:''}</div>`;
   const P=pendHTML();
   $('#bagPane').innerHTML=`<div class="top"><h2 id="bagT">Bolsa de vales</h2><button class="ico" data-a="closeBag" aria-label="Cerrar">${X}</button></div>
   <p class="muted" style="margin-top:0">Lo que hay que validar y los vales ganados, listos para usar.</p>
@@ -573,7 +588,7 @@ function upLocal(v){const i=vales.findIndex(x=>x.id===v.id),prev=i<0?null:vales[
 
 // ===== Celebraciones =====
 let seen=new Set(ls.get('cele',null)||[]),celeInit=ls.get('cele',null)!=null;
-const delta=v=>v.st!=='ok'?0:kind(v)==='pareja'?-(Number(v.pts)||0):v.who===me?signed(v):0;
+const delta=v=>v.st!=='ok'?0:kind(v)==='pareja'?-(Number(v.pts)||0):inV(v,me)?signed(v):0;
 function celeCheck(list){
   if(me==null)return;
   if(!celeInit){celeInit=true;for(const v of vales)if(v.st==='ok')seen.add(v.id);ls.set('cele',[...seen]);return}
@@ -628,21 +643,23 @@ function spin(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(async()=>{r.spin=false;r.res=RSEG[idx];const now=Date.now();renderRul();await put({id:uid(),t:'ruleta',who:me,act:'Ruleta del día',i:'dado',pts:RSEG[idx],note:'',st:'ok',at:now,dec:now});renderRul();renderRulN()},reduce?60:4200);
 }
-function renderRulN(){const b=$('#rulN');if(!b)return;const on=me!=null&&!rulToday();b.hidden=!on;b.textContent='1'}
-function openAdd(mode){if(me==null)return;ui={...ui,add:true,mode,sel:null,pts:0,note:'',other:''};show()}
+function renderRulN(){const b=$('#rulN');if(!b)return;const n=rulLeftN();b.hidden=!n;b.textContent=n}
+function openAdd(mode){if(me==null)return;ui={...ui,add:true,mode,sel:null,pts:0,note:'',other:'',with:[]};show()}
 
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,k=b.dataset.k;
   const v=vales.find(x=>x.id===id);
   if(a==='sel'){ui.sel=id;const x=cfg[ui.mode].find(x=>x.id===id);ui.pts=x?x.p:5;renderAdd();if(id==='otra')$('#otherIn')?.focus();return}
+  if(a==='withT'){const i=Number(id),w=new Set(ui.with||[]);w.has(i)?w.delete(i):w.add(i);ui.with=[...w];renderAdd();return}
   if(a==='pm'||a==='pp'){ui.pts=Math.max(0,Math.min(99,ui.pts+(a==='pp'?1:-1)));renderAdd();return}
   if(a==='send'){
     const x=cfg[ui.mode].find(x=>x.id===ui.sel);
     const act=ui.sel==='otra'?ui.other.trim():x?.n;if(!act||me==null)return;
-    if(ui.mode==='gasta'&&ui.pts>libre(me))return;
-    await put({id:uid(),t:ui.mode,who:me,act,i:x?.i||'otra',pts:ui.pts,note:ui.note.trim(),st:'pend',at:Date.now()});
-    ui={...ui,add:false,sel:null,pts:0,note:'',other:''};show();return}
+    const W=(ui.with||[]).filter(i=>i!==me&&i<N());
+    if(ui.mode==='gasta'&&ui.pts>Math.min(libre(me),...W.map(libre)))return;
+    await put({id:uid(),t:ui.mode,who:me,act,i:x?.i||'otra',pts:ui.pts,note:ui.note.trim(),st:'pend',at:Date.now(),...(W.length?{with:W}:{})});
+    ui={...ui,add:false,sel:null,pts:0,note:'',other:'',with:[]};show();return}
   if(a==='spin'){spin();return}
   if(a==='bagAdd'&&false){const r=ui.rul,x=r.res;if(!x||r.sent)return;r.sent=true;renderRul();await put({id:uid(),t:'pareja',who:me,act:x.n,i:pic(x),pts:Number(x.p)||0,note:'',st:'pend',at:Date.now()});return}
   if(a==='openBagBtn'){ui.bagOpen=true;show();return}
@@ -681,7 +698,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='noteIn')ui.note=e.target.value;
-  if(e.target.id==='otherIn'){ui.other=e.target.value;const short=ui.mode==='gasta'&&ui.pts>libre(me);$('[data-a=send]').disabled=!ui.other.trim()||short}
+  if(e.target.id==='otherIn'){ui.other=e.target.value;const W=(ui.with||[]).filter(i=>i!==me&&i<N()),short=ui.mode==='gasta'&&ui.pts>Math.min(libre(me),...W.map(libre));$('[data-a=send]').disabled=!ui.other.trim()||short}
 });
 document.addEventListener('change',e=>{
   if(/^nm_\d+$/.test(e.target.id)){const i=Number(e.target.id.slice(3));cfg.names=[...cfg.names];cfg.names[i]=e.target.value.trim()||DEF.names[i]||('Persona '+(i+1));saveCfg()}
