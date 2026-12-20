@@ -3,7 +3,7 @@ self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('push',e=>{
   let d={};try{d=e.data?e.data.json():{}}catch(err){d={body:e.data&&e.data.text()}}
-  e.waitUntil(self.registration.showNotification(d.title||'Vale!',{body:d.body||'Tienes un vale nuevo',tag:d.tag||'vale',data:{url:d.url||'./#bolsa'}}));
+  e.waitUntil(self.registration.showNotification(d.title||'Vale!',{body:d.body||({en:'You have a new voucher',fr:'Tu as un nouveau bon'}[(self.navigator.language||'').slice(0,2)]||'Tienes un vale nuevo'),tag:d.tag||'vale',data:{url:d.url||'./#bolsa'}}));
 });
 self.addEventListener('notificationclick',e=>{
   e.notification.close();
