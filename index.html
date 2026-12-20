@@ -732,13 +732,13 @@ async function pushOn(){
     const reg=swReg||await navigator.serviceWorker.ready;
     const c=conf(),r=await fetch(FN(),{headers:{apikey:c.key,Authorization:'Bearer '+c.key}});const {publicKey}=await r.json();
     const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(publicKey)});
-    const {error}=await sb.from('push_subs').upsert({endpoint:sub.endpoint,sala,who:me,sub:sub.toJSON(),updated_at:new Date().toISOString()});
+    const {error}=await sb.from('push_subs').upsert({endpoint:sub.endpoint,sala,who:me,sub:{...sub.toJSON(),lang:window.valeLang?window.valeLang():'es'},updated_at:new Date().toISOString()});
     if(error)throw error;
     ls.set('pushOn',true);flash('Avisos activados en este móvil.');
   }catch(e){flash('No se pudieron activar los avisos: '+(e.message||e))}
   pushUI();
 }
-async function pushSync(){if(pushState()!=='on'||!sb||!sala||me==null)return;try{const reg=swReg||await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub)await sb.from('push_subs').upsert({endpoint:sub.endpoint,sala,who:me,sub:sub.toJSON(),updated_at:new Date().toISOString()})}catch(e){}}
+async function pushSync(){if(pushState()!=='on'||!sb||!sala||me==null)return;try{const reg=swReg||await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub)await sb.from('push_subs').upsert({endpoint:sub.endpoint,sala,who:me,sub:{...sub.toJSON(),lang:window.valeLang?window.valeLang():'es'},updated_at:new Date().toISOString()})}catch(e){}}
 async function pushOff(){try{const reg=swReg||await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){if(sb)await sb.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}ls.set('pushOn',false);flash('Avisos desactivados en este móvil.');pushUI()}
 
 function loadLocal(){local=true;sb=null;vales=ls.get('vales',[]);const c=ls.get('cfg',null);if(c)cfg=fixCfg(c);flash('Modo local: los datos se guardan solo en este móvil.');renderData();show()}
