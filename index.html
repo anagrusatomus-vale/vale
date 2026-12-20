@@ -514,6 +514,8 @@ function renderSet(){
   <h3 class="lbl">Probar como</h3>
   <div class="two">${ids().map(i=>`<button data-a="me" data-id="${i}" aria-pressed="${me===i}">${esc(name(i))}</button>`).join('')}</div>
   <p class="muted">En pruebas puedes cambiar de persona para pedir un vale y aprobarlo tú.</p>
+  <h3 class="lbl">Idioma</h3>
+  <div class="pals">${[['auto','Automático'],['es','Español'],['en','English'],['fr','Français']].map(([k,n])=>`<button class="pal" data-a="lang" data-id="${k}" aria-pressed="${(ls.get('lang','auto'))===k}">${n}</button>`).join('')}</div>
   <h3 class="lbl">Qué es Vale!</h3>
   <p style="margin:0 0 10px">Ganas puntos echando una mano. Los gastas en lo que te gusta. Para parejas, amigos o quien comparta casa.</p>
   <button class="danger" data-a="onbOpen">Ver otra vez la introducción</button>
@@ -881,6 +883,7 @@ function start(){
 start();
 }
 </script>
+<script src="i18n.js"></script>
 <style>
 .ouse-s{justify-content:flex-start;padding-top:8px;overflow-y:auto}
 .ouse-s h2{margin-top:8px}
