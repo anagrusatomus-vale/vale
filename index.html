@@ -571,7 +571,7 @@ function renderHist(){
   $('#histPane').innerHTML=`<div class="top"><h2 id="histT">Histórico</h2><button class="ico" data-a="closeHist" aria-label="Cerrar">${X}</button></div><ul class="hist">`+(h.length?h.map(v=>`<li><span${v.st==='no'?' class="no"':''}>${kind(v)==='pareja'?'Juntos':whoTxt(v)} · ${esc(v.act)}</span><b class="${kind(v)}">${v.st==='ok'?(kind(v)==='ruleta'?(v.pts>=0?'+':'−')+Math.abs(v.pts):(kind(v)==='gana'?'+':'−')+esc(v.pts))+(kind(v)==='pareja'||v.with?.length?' c/u':'')+(v.used?' ✓':''):(v.rej?'<span class="muted">No aceptó</span>':'<span class="muted">No coló</span>')}</b></li>`).join(''):'<li class="muted">Todavía nada. La primera lavadora vale puntos.</li>')+'</ul>';
 }
 
-function renderData(){navPerfil();renderRank();renderPend();renderHist();renderBagN();renderRulN();if(ui.bagOpen)renderBag();if(ui.rankOpen)renderRankModal();appSync()}
+function renderData(){navPerfil();renderRank();renderPend();renderHist();renderBagN();renderRulN();if(ui.bagOpen)renderBag();if(ui.rankOpen)renderRankModal();if(ui.rulOpen&&pf()==='familia')renderSor();appSync()}
 
 function corto(){const w=quien(),W=(ui.with||[]).filter(i=>i!==w&&ids().includes(i)),disp=w==null?0:Math.min(libre(w),...W.map(libre));return{w,W,disp,short:ui.mode==='gasta'&&pf()!=='pareja'&&ui.pts>disp}}
 function pista(W){
