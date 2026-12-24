@@ -1,5 +1,5 @@
-// Vale! · aviso diario: ruleta (piso y salas sin perfil) o reto sorpresa (hijos), y aviso al empezar cada semana temática.
-// La pareja no recibe ninguno: no tiene ruleta ni retos.
+// Vale! · aviso diario: ruleta (pareja, piso y salas sin perfil) o reto sorpresa (hijos), y aviso al empezar cada semana temática.
+// La pareja no recibe el de la semana temática: no tiene ranking.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -13,6 +13,11 @@ const RULETA: Txt = {
   es: { title: "¡Tu ruleta del día está lista!", body: "Gira y prueba suerte: puedes ganar hasta 10 puntos… o perder hasta 5." },
   en: { title: "Your daily wheel is ready!", body: "Spin and try your luck: win up to 10 points… or lose up to 5." },
   fr: { title: "Ta roue du jour est prête !", body: "Tourne et tente ta chance : gagne jusqu’à 10 points… ou perds-en jusqu’à 5." },
+};
+const BALANZA: Txt = {
+  es: { title: RULETA.es.title, body: "Gira y mueve la balanza: a tu favor… o al de tu pareja." },
+  en: { title: RULETA.en.title, body: "Spin and tip the scales: your way… or your partner’s." },
+  fr: { title: RULETA.fr.title, body: "Tourne et fais pencher la balance : de ton côté… ou de l’autre." },
 };
 const RETO: Txt = {
   es: { title: "¡Tienes un reto sorpresa!", body: "Destápalo: hoy hay una tarea que vale el doble." },
@@ -70,11 +75,11 @@ Deno.serve(async () => {
     const T = TEMAS[Number(dia.slice(5, 7)) * 100 + Number(dia.slice(8, 10))];
     for (const x of subs || []) {
       const c = C.get(x.sala) || {};
-      if (c.perfil === "pareja" || (c.baja || []).includes(x.who)) continue;
+      if ((c.baja || []).includes(x.who)) continue;
       if (c.perfil === "familia" && (c.val || []).includes(x.who)) continue; // quien valida no juega
-      if (T) await manda(x, T, "./", "tema-" + dia);
+      if (T && c.perfil !== "pareja") await manda(x, T, "./", "tema-" + dia);
       if (c.perfil === "familia") await manda(x, RETO, "./#ruleta", "ruleta-" + dia);
-      else if (!ya.has(x.sala + "|" + x.who)) await manda(x, RULETA, "./#ruleta", "ruleta-" + dia);
+      else if (!ya.has(x.sala + "|" + x.who)) await manda(x, c.perfil === "pareja" ? BALANZA : RULETA, "./#ruleta", "ruleta-" + dia);
     }
     return new Response(JSON.stringify({ dia, sent }), { headers: H });
   } catch (e) {
