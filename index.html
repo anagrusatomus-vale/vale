@@ -296,10 +296,9 @@ header h1{flex:1;display:flex}
 @media not ((orientation:landscape) and (min-width:560px)){.bar>div{grid-template-columns:repeat(var(--nb,5),minmax(0,1fr))}}
 #rulHome.lista{background:var(--acc);color:var(--on)}#rulHome.lista :is(svg,small){color:inherit}.rank.solo{grid-template-columns:1fr}
 .rank.bal{grid-template-columns:1fr;gap:0}
-/* Pareja: dos vistas del mismo marcador, medidor y ondas; cada móvil recuerda la suya.
-   Medidor: quien mira está siempre a la izquierda: aguja en el verde, va ganando; en el rojo, va perdiendo; arriba, empate. Ondas: el mar de quien mira está abajo y sube cuando gana */
-.bcard{--gan:light-dark(#146B41,#56CF90);--per:light-dark(#AE1D29,#FF8A87);--neu:light-dark(#4C586E,#B4C0D1);--yo:var(--neu);--fon:light-dark(#F4F6F9,#232C39);--tin:light-dark(#2A0E0E,#FFEAE8);background:var(--fon);color:var(--tin);border-radius:26px;padding:14px 14px 12px;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-:root[data-bal=gana] .bcard{--yo:var(--gan);--fon:light-dark(#EFF9F2,#16382A)}:root[data-bal=pierde] .bcard{--yo:var(--per);--fon:light-dark(#FFF2F0,#46201F)}
+/* Pareja: medidor con aguja. Quien mira está siempre a la izquierda: aguja en el verde, va ganando; en el rojo, va perdiendo; arriba, empate */
+.bcard{--gan:light-dark(#146B41,#56CF90);--per:light-dark(#AE1D29,#FF8A87);--neu:light-dark(#4C586E,#B4C0D1);--yo:var(--neu);--fon:var(--card);--tin:light-dark(#2A0E0E,#FFEAE8);background:var(--fon);color:var(--tin);border-radius:26px;padding:14px 14px 12px;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+:root[data-bal=gana] .bcard{--yo:var(--gan)}:root[data-bal=pierde] .bcard{--yo:var(--per)}
 .medi{flex:1;min-height:clamp(110px,20vh,230px);position:relative}
 .medi svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .medi text,.obal text{font-family:var(--fh);font-weight:700;text-anchor:middle}.medi .nu,.obal .nu{font-family:"Barlow Condensed",var(--fh);font-style:italic;font-weight:900}
@@ -307,26 +306,23 @@ header h1{flex:1;display:flex}
 .marc b{display:block;font-family:"Barlow Condensed",var(--fh);font-style:italic;font-weight:900;font-size:clamp(46px,min(22vw,9.5vh),92px);line-height:.88;letter-spacing:-.02em;color:var(--neu)}
 .marc b.mas{color:var(--gan)}.marc b.menos{color:var(--per)}.marc b.l4{font-size:clamp(40px,min(17vw,9vh),72px)}
 .marc span{font-weight:700;font-size:19px;line-height:1.25;overflow-wrap:anywhere}.marc small{font-weight:400;font-size:13px}
-.bcard.ondas{--gan:#18794A;--per:#B8232F;--neu:#56637A;--el:var(--neu);position:relative;overflow:hidden;isolation:isolate;min-height:clamp(200px,36vh,300px);padding:0;background:var(--el);color:#fff}
-:root[data-bal=gana] .ondas{--el:var(--per)}:root[data-bal=pierde] .ondas{--el:var(--gan)}
-.ondas>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.mar{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 20px}
-.mar.su{top:0;height:var(--f)}.mar.mi{bottom:0;height:calc(100% - var(--f));padding:8px 20px 14px}
-.mar>span{font-weight:700;font-size:20px;line-height:1.25;overflow-wrap:anywhere}.mar small{font-weight:400;font-size:14px}
-.mar b{flex:none;font-family:"Barlow Condensed",var(--fh);font-style:italic;font-weight:900;line-height:.9;letter-spacing:-.02em;padding-right:.06em;font-size:min(calc(var(--h)*.5px),calc(var(--w)*1px/var(--k)),150px)}
-.ondas .giro{background:rgb(0 0 0 / .35);color:#fff;margin-top:4px;padding:4px 12px 4px 8px;min-height:40px;font-size:14px}
-.bcard:not(.ondas){padding-bottom:30px}
-.vistas{justify-self:center;position:relative;z-index:1;display:flex;gap:2px;margin-top:-22px;padding:4px;border-radius:99px;background:var(--card);box-shadow:0 3px 10px rgb(0 0 0 / .14)}
-.vistas button{width:54px;height:38px;min-height:38px;border-radius:99px;display:grid;place-items:center;background:none;color:var(--mute)}
-.vistas button[aria-pressed=true]{background:var(--acc);color:var(--on)}
 .giro{align-self:center;display:flex;align-items:center;gap:6px;margin-top:8px;min-height:44px;padding:4px 16px 4px 12px;border-radius:999px;background:var(--tin);color:var(--fon);font-size:15px;font-weight:700;white-space:nowrap}
-:root[data-bal] .diff{border-radius:20px;flex-direction:column;gap:0;font-size:15px;line-height:1.35;color:var(--ink)}
-.diff .est{font-family:var(--fh);font-weight:700;font-size:22px;line-height:1.2}
+.solo-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Bajo el medidor, solo lo que él no cuenta: cómo volver al equilibrio */
+:root[data-bal] #diff{min-height:0;margin:12px 0 0;padding:0 8px;background:none;box-shadow:none;border-radius:0;-webkit-mask:none;mask:none;position:relative;font-size:14px;line-height:1.35;color:var(--mute)}
+:root[data-bal=igual] #diff{margin:0}
+/* La ruleta es la acción de la portada; el histórico, un acceso discreto a su lado */
+:root[data-bal] .homebtns{grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:14px}
+:root[data-bal] #rulHome{min-height:80px;padding:14px 20px;gap:16px;border-radius:26px;font-family:var(--fh);font-size:23px;line-height:1.15}
+:root[data-bal] #rulHome svg{width:46px;height:46px}:root[data-bal] #rulHome small{font-family:var(--fb);font-size:14px;margin-top:3px}
+:root[data-bal] #rulHome.lista{box-shadow:0 10px 26px color-mix(in srgb,var(--acc) 26%,transparent)}
+:root[data-bal] .homebtns [data-a=openHist]{flex-direction:column;justify-content:center;gap:3px;min-height:80px;padding:8px 10px;background:none;box-shadow:none;-webkit-mask:none;mask:none;font-size:13px;font-weight:600;color:var(--mute)}
+:root[data-bal] .homebtns [data-a=openHist] svg{width:22px;height:22px;color:inherit}:root[data-bal] .homebtns [data-a=openHist] small{display:none}
 @media not ((orientation:landscape) and (min-width:560px)){
 /* La balanza ocupa el alto libre: no queda hueco sobre el menú */
 :root[data-bal] main.wrap{min-height:100vh;min-height:100dvh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 :root[data-bal] main.wrap>*{flex:none}
-:root[data-bal] #rank{flex:1 0 auto;grid-template-rows:minmax(0,1fr) auto;gap:0}
+:root[data-bal] #rank{flex:1 0 auto;grid-template-rows:minmax(0,1fr)}
 :root[data-bal] #status{margin:10px 0 0;text-align:center;font-size:12px}
 }
 @media (orientation:landscape) and (min-width:560px){.bcard{height:clamp(300px,calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),600px)}}
@@ -563,48 +559,15 @@ function pasoMed(ms){
 }
 function arrancaMed(){if(!med.n&&!quieto.matches){med.ms=0;med.n=requestAnimationFrame(pasoMed)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('.medi'))arrancaMed()});
-// Las ondas: cuantos más puntos, más alto llega el mar de quien mira. La diferencia se nota mucho al
-// principio y se frena al crecer, para que el lado pequeño siempre se lea.
-const nivel=p=>.5-Math.sign(p)*.3*Math.min(1,Math.abs(p)/25)**.6; // parte del bloque que queda para la otra persona
-const ola=(W,H,y0,a,f,m)=>{let d=`M-4 ${H+4}`;for(let i=-4;i<=W+12;i+=12)d+=`L${i} ${(y0-m*(i-W/2)+a*Math.sin(i/38+f)+a*.32*Math.sin(i/17+f*1.6)).toFixed(1)}`;return d+`L${W+14} ${H+4}Z`};
-const GOTAS=[[.12,.1],[.3,.62],[.72,.35],[.9,.8]],BURB=[[.15,.1,7],[.35,.55,5],[.56,.3,8],[.74,.75,6],[.9,.45,5]];
-const OLAS=`<svg aria-hidden="true">${GOTAS.map(()=>'<path class="go" d="M0-10q8 13 0 18q-8-5 0-18z" fill="#fff" opacity=".28"/>').join('')}<path class="o1" fill="color-mix(in srgb,var(--yo) 45%,#fff)"/><path class="o2" fill="color-mix(in srgb,var(--yo) 72%,#fff)"/><path class="o3" fill="var(--yo)"/><path class="o4" opacity=".12"/>${BURB.map(b=>`<circle class="bu" r="${b[2]}" fill="#fff"/>`).join('')}</svg>`;
-// f nivel actual, m inclinación de la superficie, vm su velocidad, e agitación, bx/by postura habitual del móvil
-const mar={p:0,f:null,meta:.5,m:0,vm:0,e:0,gx:null,gy:0,bx:0,by:0,t:1.2,ms:0,n:0};
-function pintaMar(){
-  const c=$('.ondas');if(!c)return;const q=k=>c.querySelectorAll(k),W=c.clientWidth,H=c.clientHeight,t=mar.t,m=mar.m,a=Math.min(H*.05,6+mar.e*13);
-  const y=H*mar.f+Math.max(-14,Math.min(14,(mar.gy-mar.by)*40)),D=(k,d)=>q(k)[0].setAttribute('d',d);
-  D('.o1',ola(W,H,y-24,a,t*.9+2,m*.8));D('.o2',ola(W,H,y-10,a,t*1.05+1,m*.9));D('.o3',ola(W,H,y+3,a,t*1.2,m));D('.o4',ola(W,H,y+(H-y)*.48,a*.8,1-t,m*.5));
-  q('.go').forEach((e,i)=>{const [x,o]=GOTAS[i],k=(o+t*.07)%1;e.setAttribute('transform',`translate(${x*W} ${k*Math.max(20,y-24)})`)});
-  q('.bu').forEach((e,i)=>{const [x,o]=BURB[i],k=(o+t*.09)%1;e.setAttribute('transform',`translate(${x*W+Math.sin(t+o*9)*5-m*k*60} ${H-k*(H-y-16)})`);e.setAttribute('opacity',(.4*(1-k)).toFixed(2))});
-}
-function pasoMar(ms){
-  mar.n=0;if(!$('.ondas')||document.hidden)return;mar.n=requestAnimationFrame(pasoMar);
-  if(ms-mar.ms<(mar.e>.05||Math.abs(mar.m)>.01?14:30))return; // en calma basta con la mitad de fotogramas
-  const dt=Math.min(.05,(ms-(mar.ms||ms))/1000);mar.ms=ms;mar.t+=dt*(1+mar.e*.8);mar.f+=(mar.meta-mar.f)*Math.min(1,dt*3.5);
-  // El agua se inclina con el móvil; si se queda inclinado, vuelve a nivelarse y se lee la puntuación real
-  if(mar.gx!=null){mar.bx+=(mar.gx-mar.bx)*Math.min(1,dt/1.8);mar.by+=(mar.gy-mar.by)*Math.min(1,dt/1.8)}
-  const tg=mar.gx==null?0:Math.max(-.42,Math.min(.42,(mar.gx-mar.bx)*1.1));
-  mar.vm+=((tg-mar.m)*70-mar.vm*4.5)*dt;mar.m=Math.max(-.5,Math.min(.5,mar.m+mar.vm*dt));mar.e*=1-dt*1.1;pintaMar();
-}
-function arrancaMar(){if(quieto.matches)mar.f=mar.meta;pintaMar();if(!mar.n&&!quieto.matches){mar.ms=0;mar.n=requestAnimationFrame(pasoMar)}}
-function mideMar(){const c=$('.ondas'),H=c.clientHeight||300,f=Math.max(76/H,Math.min(1-100/H,nivel(mar.p))),v=(e,k,x)=>e.style.setProperty(k,x);mar.meta=f;if(mar.f==null)mar.f=f;
-  v(c,'--f',(f*100).toFixed(1)+'%');v(c,'--w',c.clientWidth*.54);v(c.querySelector('.su'),'--h',f*H);v(c.querySelector('.mi'),'--h',(1-f)*H-14)}
-const marRO=new ResizeObserver(()=>{if($('.ondas')){mideMar();if(quieto.matches)arrancaMar()}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('.ondas'))arrancaMar()});
-const enOndas=()=>ls.get('vista','med')==='mar';
-function ponVista(k){if(k===ls.get('vista','med'))return;ls.set('vista',k);if(k==='mar'){mar.e=1.2;mar.vm=.6}else if(!quieto.matches){med.g=0;med.v=0}renderRank()}
 // Giroscopio. En iPhone hay que pedir permiso con un toque; en el resto funciona solo. Se puede apagar en Ajustes.
 const GIRO=typeof DeviceOrientationEvent!=='undefined'&&'ontouchstart' in window,PIDE=GIRO&&typeof DeviceOrientationEvent.requestPermission==='function';
 function inclina(e){
   if(e.beta==null||e.gamma==null)return;
   const r=Math.PI/180,x=Math.cos(e.beta*r)*Math.sin(e.gamma*r),y=Math.sin(e.beta*r),g=(screen.orientation?.angle??window.orientation??0)*r,gx=x*Math.cos(g)+y*Math.sin(g);
-  const gy=y*Math.cos(g)-x*Math.sin(g);
-  if(mar.gx==null){mar.bx=gx;mar.by=gy}else mar.e=Math.min(1.4,mar.e+Math.min(.3,Math.hypot(gx-mar.gx,gy-mar.gy)*1.6));
-  mar.gx=gx;mar.gy=gy;if(med.gx==null)med.bx=gx;med.gx=gx;if(Math.abs(gx-med.bx)>.02)arrancaMed();
+  if(med.gx==null)med.bx=gx;med.gx=gx;if(Math.abs(gx-med.bx)>.02)arrancaMed();
 }
 function giroOn(){if(med.on)return;med.on=true;addEventListener('deviceorientation',inclina)}
-function giroOff(){med.on=false;med.gx=mar.gx=null;mar.gy=mar.by=0;med.i=0;removeEventListener('deviceorientation',inclina)}
+function giroOff(){med.on=false;med.gx=null;med.i=0;removeEventListener('deviceorientation',inclina)}
 async function giroPide(){
   if(PIDE){let r='denied';try{r=await DeviceOrientationEvent.requestPermission()}catch(e){}
     if(r!=='granted'){ls.set('giro','no');flash('Sin permiso para el movimiento. Cierra Vale!, ábrela otra vez y actívalo en Ajustes.');giroOff();renderRank();return}}
@@ -619,10 +582,10 @@ function giroAuto(){
   DeviceOrientationEvent.requestPermission().then(r=>listo(r==='granted'),()=>listo(false));
 }
 const pideGiro=()=>giroToque&&!med.on&&!quieto.matches&&ls.get('giro','')!=='no';
-function giroHTML(){return !GIRO||quieto.matches||pf()!=='pareja'?'':`<h3 class="lbl">Movimiento</h3><button class="danger" data-a="giroT" aria-pressed="${med.on}">${med.on?'Dejar el marcador quieto al inclinar el móvil':'Mover el marcador al inclinar el móvil'}</button>`}
+function giroHTML(){return !GIRO||quieto.matches||pf()!=='pareja'?'':`<h3 class="lbl">Movimiento</h3><button class="danger" data-a="giroT" aria-pressed="${med.on}">${med.on?'Dejar la aguja quieta al inclinar el móvil':'Mover la aguja al inclinar el móvil'}</button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a=giro],[data-a=giroT]');
   if(b){if(b.dataset.a==='giroT'&&med.on){ls.set('giro','no');giroOff();renderSet()}else giroPide().then(()=>{if(ui.set)renderSet()});return}
-  const v=e.target.closest('[data-a=vista]');if(v)ponVista(v.dataset.id);else if(e.target.closest('.bcard'))ponVista(enOndas()?'med':'mar')});
+  });
 function renderBal(){
   const [a,b]=todos(),pa=saldo(a),n=Math.abs(pa),mio=me===b?-pa:pa,yo=me===b?b:a,tu=yo===a?b:a;
   const lado=(i,p,c)=>`<div class="${c}"><b class="l${String(n).length+1}${p>0?' mas':p<0?' menos':''}">${p>0?'+':p<0?'−':''}${n}</b><span>${esc(name(i))}${i===me?' <small>(tú)</small>':''}</span></div>`;
@@ -630,13 +593,11 @@ function renderBal(){
   pintaBal(!mio?'igual':mio>0?'gana':'pierde');
   $('#rank').className='rank bal';
   const giro=pideGiro()?'<button class="giro" data-a="giro"><svg width="22" height="22" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><g transform="rotate(20 128 128)"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16ZM80,32h96a8,8,0,0,1,8,8v8H72V40A8,8,0,0,1,80,32Zm96,192H80a8,8,0,0,1-8-8v-8H184v8A8,8,0,0,1,176,224Z"/></g></svg><i style="font-style:normal">Mover al inclinar</i></button>':'';
-  const O=enOndas(),L=i=>i===a?'ba':'bb',V=(k,t,d)=>`<button data-a="vista" data-id="${k}" aria-pressed="${O===(k==='mar')}" aria-label="${t}"><svg width="24" height="24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${d}</svg></button>`;
-  const franja=(i,p,c)=>`<div class="mar ${c} ${L(i)}"><span>${esc(name(i))}${i===me?' <small>(tú)</small>':''}${c==='mi'?giro:''}</span><b style="--k:${(String(n).length+(n?1:0))*.47}">${p>0?'+':p<0?'−':''}${n}</b></div>`;
-  $('#rank').innerHTML=(O?`<div class="bcard ondas">${OLAS}${franja(tu,-mio,'su')}${franja(yo,mio,'mi')}</div>`:`<div class="bcard"><div class="medi"><svg viewBox="12 2 316 238" aria-hidden="true">${medidor(mio,med.g)}</svg></div><div class="marc">${lado(yo,mio,L(yo))}${lado(tu,-mio,L(tu))}</div>${giro}</div>`)
-    +`<div class="vistas" role="group" aria-label="Cambiar de vista">${V('med','Ver el medidor','<path d="M240,152v24a16,16,0,0,1-16,16H115.93a4,4,0,0,1-3.24-6.35L174.27,101a8.21,8.21,0,0,0-1.37-11.3,8,8,0,0,0-11.37,1.61l-72,99.06A4,4,0,0,1,86.25,192H32a16,16,0,0,1-16-16V153.13c0-1.79,0-3.57.13-5.33a4,4,0,0,1,4-3.8H48a8,8,0,0,0,8-8.53A8.17,8.17,0,0,0,47.73,128H23.92a4,4,0,0,1-3.87-5c12-43.84,49.66-77.13,95.52-82.28a4,4,0,0,1,4.43,4V72a8,8,0,0,0,8.53,8A8.17,8.17,0,0,0,136,71.73V44.67a4,4,0,0,1,4.43-4A112.18,112.18,0,0,1,236.23,123a4,4,0,0,1-3.88,5H208.27a8.17,8.17,0,0,0-8.25,7.47,8,8,0,0,0,8,8.53h27.92a4,4,0,0,1,4,3.86C240,149.23,240,150.61,240,152Z"/>')}${V('mar','Ver las ondas','<path d="M20 66c36-36 72-36 108 0s72 36 108 0v44c-36 36-72 36-108 0s-72-36-108 0z"/><path d="M20 142c36-36 72-36 108 0s72 36 108 0v44c-36 36-72 36-108 0s-72-36-108 0z"/>')}</div>`;
+  const L=i=>i===a?'ba':'bb';
+  $('#rank').innerHTML=`<div class="bcard"><div class="medi"><svg viewBox="12 2 316 238" aria-hidden="true">${medidor(mio,med.g)}</svg></div><div class="marc">${lado(yo,mio,L(yo))}${lado(tu,-mio,L(tu))}</div>${giro}</div>`;
   const hi=pa>0?a:b,s=n===1?'':'s';
-  $('#diff').hidden=false;$('#diff').innerHTML=n?`<b class="est">${mio>0?'Vas ganando':'Vas perdiendo'}</b><span>${hi===me?`Si gastas ${n} punto${s}, volvéis al equilibrio`:`Si ${esc(name(hi))} gasta ${n} punto${s}, volvéis al equilibrio`}</span>`:'<b class="est">Estáis en equilibrio</b>';
-  mar.p=mio;giroAuto();marRO.disconnect();if(O){mideMar();arrancaMar();marRO.observe($('.ondas'))}else arrancaMed();
+  $('#diff').hidden=false;$('#diff').innerHTML=n?`<b class="solo-voz">${mio>0?'Vas ganando':'Vas perdiendo'}</b><span>${hi===me?`Si gastas ${n} punto${s}, volvéis al equilibrio`:`Si ${esc(name(hi))} gasta ${n} punto${s}, volvéis al equilibrio`}</span>`:'<b class="solo-voz">Estáis en equilibrio</b>';
+  giroAuto();arrancaMed();
 }
 function renderRankModal(){
   const S=stats(),big=s=>pf()?s.w:s.t,G=pf()?ganadores():[],D=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)};
