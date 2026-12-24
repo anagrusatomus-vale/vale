@@ -292,22 +292,19 @@ header h1{flex:1;display:flex}
 @media not ((orientation:landscape) and (min-width:560px)){.bar>div{grid-template-columns:repeat(var(--nb,5),minmax(0,1fr))}}
 #rulHome.lista{background:var(--acc);border-color:var(--acc);color:var(--on)}#rulHome.lista :is(svg,small){color:inherit}.rank.solo{grid-template-columns:1fr}
 .rank.bal{grid-template-columns:1fr}
-/* Pareja: verde si quien mira va ganando, rojo si va perdiendo y gris en empate. Tiñe todo menos Ajustes, que conserva la paleta elegida */
+/* Pareja: verde si quien mira va ganando, rojo si va perdiendo y gris en empate, solo dentro del bloque de la balanza */
 :root{--gan:light-dark(#18794A,#4CC486);--gan-on:light-dark(#FFFFFF,#06170E);--per:light-dark(#B8232F,#FF7A78);--per-on:light-dark(#FFFFFF,#2A0707);--neu:light-dark(#56637A,#AAB6C8);--neu-on:light-dark(#FFFFFF,#10151D)}
-:root[data-bal=gana] :is(.wrap,.bar,#addSheet,#bagSheet,#rulSheet,#histSheet),:root[data-bal] .cbox{--bg:light-dark(#EEF9F2,#0B1A12);--card:light-dark(#FFFFFF,#13261B);--ink:light-dark(#0F2A1F,#E6F2E9);--mute:light-dark(#40594C,#A9C2B2);--acc:var(--gan);--on:var(--gan-on);--pop:light-dark(#8FD9AE,#3FA870);--soft:light-dark(#D3EEDD,#1B3A29);--line:light-dark(#B5DBC4,#28503A);color:var(--ink)}
-:root[data-bal=pierde] :is(.wrap,.bar,#addSheet,#bagSheet,#rulSheet,#histSheet),:root[data-bal] .cbox.loss{--bg:light-dark(#FFF1EF,#1D0D0D);--card:light-dark(#FFFFFF,#2A1414);--ink:light-dark(#2A0E0E,#FFEAE8);--mute:light-dark(#6E4544,#DBB0AD);--acc:var(--per);--on:var(--per-on);--pop:light-dark(#F5A39B,#DB6A64);--soft:light-dark(#FBDAD7,#421B1C);--line:light-dark(#F0BFBB,#5A2A2A);color:var(--ink)}
-:root[data-bal=igual] :is(.wrap,.bar,#addSheet,#bagSheet,#rulSheet,#histSheet){--bg:light-dark(#F5F7FA,#10141B);--card:light-dark(#FFFFFF,#1A212B);--ink:light-dark(#1B2430,#EAEFF6);--mute:light-dark(#4E5A6B,#AEB9C9);--acc:var(--neu);--on:var(--neu-on);--pop:light-dark(#B8C2D0,#8391A6);--soft:light-dark(#E1E6ED,#27303D);--line:light-dark(#CFD6E0,#343F4F);color:var(--ink)}
-:root[data-bal=gana] body{background:light-dark(#EEF9F2,#0B1A12)}:root[data-bal=pierde] body{background:light-dark(#FFF1EF,#1D0D0D)}:root[data-bal=igual] body{background:light-dark(#F5F7FA,#10141B)}
-:root[data-bal] .cbox.loss .amt{color:var(--acc)}
-.bcard{background:var(--card);border:2px solid var(--acc);border-radius:26px;padding:16px 16px 14px;display:flex;flex-direction:column}
+:root[data-bal=gana] .bcard{--card:light-dark(#E6F6EC,#13261B);--ink:light-dark(#0F2A1F,#E6F2E9);--acc:var(--gan)}
+:root[data-bal=pierde] .bcard{--card:light-dark(#FFEAE8,#2A1414);--ink:light-dark(#2A0E0E,#FFEAE8);--acc:var(--per)}
+:root[data-bal=igual] .bcard{--card:light-dark(#EDF0F5,#1A212B);--ink:light-dark(#1B2430,#EAEFF6);--acc:var(--neu)}
+.bcard{background:var(--card);color:var(--ink);border:2px solid var(--acc);border-radius:26px;padding:16px 16px 14px;display:flex;flex-direction:column}
 .bars{position:relative;flex:1;min-height:clamp(130px,24vh,200px);border-bottom:3px solid var(--ink)}
 .bcol{position:absolute;bottom:0;min-height:min-content;padding-top:12px;width:calc(50% - 6px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-radius:22px 22px 0 0;background:var(--neu);color:var(--neu-on);transition:height .7s cubic-bezier(.3,1.3,.5,1)}
 .bcol.ba{left:0}.bcol.bb{right:0}.bcol.mas{background:var(--gan);color:var(--gan-on)}.bcol.menos{background:var(--per);color:var(--per-on)}
 .bcol b{font-family:var(--fh);font-weight:800;font-size:clamp(36px,min(19vw,10vh),84px);line-height:1;letter-spacing:-.04em;margin-bottom:14px;font-variant-numeric:tabular-nums}.bcol b.l3{font-size:clamp(34px,14vw,62px)}.bcol b.l4{font-size:clamp(26px,10.5vw,46px)}
 .bmid{position:absolute;left:0;right:0;border-top:3px dashed color-mix(in srgb,var(--ink) 55%,transparent);pointer-events:none}
-:root[data-bal] .diff{background:var(--soft);border-color:var(--acc);border-radius:20px;flex-direction:column;gap:0;font-size:15px;line-height:1.35;color:var(--ink)}
-.diff .est{font-family:var(--fh);font-weight:700;font-size:22px;line-height:1.2;color:var(--acc)}
-:root[data-bal=pierde] .diff .est,:root[data-bal=gana] .diff .est{color:light-dark(color-mix(in srgb,var(--acc) 88%,#000),var(--acc))}
+:root[data-bal] .diff{border-radius:20px;flex-direction:column;gap:0;font-size:15px;line-height:1.35;color:var(--ink)}
+.diff .est{font-family:var(--fh);font-weight:700;font-size:22px;line-height:1.2}
 @media not ((orientation:landscape) and (min-width:560px)){
 /* La balanza ocupa el alto libre: no queda hueco sobre el menú */
 :root[data-bal] main.wrap{min-height:100vh;min-height:100dvh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
@@ -480,7 +477,7 @@ function drawIcon(){try{const S=180,c=document.createElement('canvas');c.width=c
   const sc=S*0.72/108,ox=(S-108*sc)/2-4*sc,oy=(S-78*sc)/2-2*sc,V=[[11.2,3.8],[32.2,3.8],[33.8,48.6],[54.2,3.8],[75.2,3.8],[38.8,72.2],[18.8,72.2]],B=[[84.2,3.8],[103.2,3.8],[86.1,51.7],[72.1,51.7]];
   for(const [col,o] of [[ink,4],[p,2],[a,0]]){g.fillStyle=col;for(const P of [V,B]){g.beginPath();P.forEach(([x,y],k)=>g[k?'lineTo':'moveTo'](ox+(x+o)*sc,oy+(y+o)*sc));g.closePath();g.fill()}g.beginPath();g.arc(ox+(75.2+o)*sc,oy+(65.4+o)*sc,7.6*sc,0,Math.PI*2);g.fill()}
   const u=c.toDataURL('image/png');$('#touchIcon').href=u;$('#favIcon').href=u}catch(e){}}
-function tNow(){try{return temaHoy()}catch(e){return null}}function palKey(t){const d=new Date();return t+(t!=='verano'&&d.getMonth()<6?d.getFullYear()-1:d.getFullYear())}function palEf(){const t=tNow();return t&&ls.get('palTema','')!==palKey(t)?t:pal}function palList(){const t=tNow(),S=['navidad','finano','verano'];return[...PALS.filter(p=>p.id===t),...PALS.filter(p=>!S.includes(p.id)),...PALS.filter(p=>S.includes(p.id)&&p.id!==t)]}function applyPal(){document.documentElement.dataset.pal=palEf();document.documentElement.dataset.font=font;document.documentElement.dataset.sty=sty;drawIcon();const m=document.querySelector('meta[name=theme-color]');if(m)m.content=document.documentElement.dataset.bal?getComputedStyle(document.body).backgroundColor:THEME[palEf()]||THEME.pinar;if(APP)APP.barra(getComputedStyle(document.body).backgroundColor)}
+function tNow(){try{return temaHoy()}catch(e){return null}}function palKey(t){const d=new Date();return t+(t!=='verano'&&d.getMonth()<6?d.getFullYear()-1:d.getFullYear())}function palEf(){const t=tNow();return t&&ls.get('palTema','')!==palKey(t)?t:pal}function palList(){const t=tNow(),S=['navidad','finano','verano'];return[...PALS.filter(p=>p.id===t),...PALS.filter(p=>!S.includes(p.id)),...PALS.filter(p=>S.includes(p.id)&&p.id!==t)]}function applyPal(){document.documentElement.dataset.pal=palEf();document.documentElement.dataset.font=font;document.documentElement.dataset.sty=sty;drawIcon();const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEME[palEf()]||THEME.pinar;if(APP)APP.barra(getComputedStyle(document.body).backgroundColor)}
 const eqv=v=>['gasta','ruleta'].includes(kind(v))?signed(v):0; // en pareja, lo que un vale mueve la balanza para quien lo pide
 function saldo(i){
   let s=0;const eq=pf()==='pareja';
@@ -514,8 +511,8 @@ function renderRank(){
   const d=big(S[0])-big(S[1]);
   $('#diff').innerHTML=SPK+'<span>'+(d===0?(big(S[0])?'Empate en cabeza. Alguien tendrá que sacar la basura.':'Aún no hay puntos. Las lavadoras no se ponen solas.'):esc(`${name(S[0].i)} va primero con ${d} punto${d===1?'':'s'} de ventaja`))+'</span>'+SPK;
 }
-// Color de toda la pantalla según cómo va quien mira: gana, pierde o igual
-function pintaBal(e){const D=document.documentElement.dataset;if((D.bal||'')===e)return;if(e)D.bal=e;else delete D.bal;applyPal()}
+// Color del bloque de la balanza según cómo va quien mira: gana, pierde o igual
+function pintaBal(e){const D=document.documentElement.dataset;if((D.bal||'')===e)return;if(e)D.bal=e;else delete D.bal}
 // Pareja: dos barras iguales cuando hay equilibrio; al gastar, una baja y la otra sube lo mismo.
 // La más alta llega siempre arriba y la otra baja según la diferencia; la línea marca el punto medio.
 function renderBal(){
@@ -625,7 +622,7 @@ function actList(k,title){
   <div class="addrow"><input class="inp" id="new_${k}" placeholder="Nueva actividad" maxlength="30" aria-label="Nueva actividad"><button data-a="aadd" data-k="${k}">Añadir</button></div>`;
 }
 
-function lookHTML(){return `<h3 class="lbl">Paleta de colores</h3>${pf()==='pareja'?'<p class="muted" style="margin-top:0">En Pareja el color lo pone la balanza: verde si vas ganando, rojo si vas perdiendo y gris en empate. Tu paleta se ve en Ajustes.</p>':''}
+function lookHTML(){return `<h3 class="lbl">Paleta de colores</h3>
   <div class="pals">${palList().map(p=>`<button class="pal" data-a="pal" data-id="${p.id}" aria-pressed="${palEf()===p.id}">${p.n}<div class="sw">${p.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div></button>`).join('')}</div>
   <h3 class="lbl">Tipografía</h3>
   <div class="pals">${FONTS.map(f=>`<button class="pal fnt" data-a="font" data-id="${f.id}" aria-pressed="${font===f.id}"><span style="font-family:${f.f.replace(/"/g,'&quot;')},sans-serif;font-size:26px;font-weight:600;display:block;line-height:1.1">Vale 42</span>${f.n}</button>`).join('')}</div>
@@ -761,10 +758,10 @@ function rulToday(){const u=rulUsed();return rulLeftN()>0?null:u.sort((a,b)=>b.a
 function rulLeft(){const m=dayStart()+864e5-Date.now(),h=Math.floor(m/36e5),mi=Math.floor(m%36e5/6e4);return h?`${h} h ${mi} min`:`${mi} min`}
 function canPay(){return me==null?[]:cfg.pareja.filter(x=>(Number(x.p)||0)<=Math.min(...ids().map(libre)))}
 function wheelSVG(){
-  const n=RSEG.length,seg=360/n,eq=pf()==='pareja',FP=eq?['var(--gan)','color-mix(in srgb,var(--gan) 82%,#000)']:['var(--acc)','var(--pop)'],FN=eq?['var(--per)','color-mix(in srgb,var(--per) 82%,#000)']:['var(--soft)','var(--card)'],TP=eq?['var(--gan-on)','var(--gan-on)']:['var(--on)','#1a1a1a'];
+  const n=RSEG.length,seg=360/n,FP=['var(--acc)','var(--pop)'],FN=['var(--soft)','var(--card)'],TP=['var(--on)','#1a1a1a'];
   const pt=a=>{const r=(a-90)*Math.PI/180;return[150+146*Math.cos(r),150+146*Math.sin(r)]};
   let p=0,q=0;
-  return `<svg id="wheelSvg" viewBox="0 0 300 300" role="img" aria-label="Ruleta del día con premios entre −5 y +10 puntos" style="transform:rotate(${ui.rul.rot}deg)"><circle cx="150" cy="150" r="150" fill="var(--ink)"/>${RSEG.map((v,i)=>{const pos=v>0,f=pos?FP[p++%2]:FN[q++%2],tc=pos?TP[(p-1)%2]:eq?'var(--per-on)':'var(--ink)',[x1,y1]=pt(i*seg),[x2,y2]=pt((i+1)*seg);
+  return `<svg id="wheelSvg" viewBox="0 0 300 300" role="img" aria-label="Ruleta del día con premios entre −5 y +10 puntos" style="transform:rotate(${ui.rul.rot}deg)"><circle cx="150" cy="150" r="150" fill="var(--ink)"/>${RSEG.map((v,i)=>{const pos=v>0,f=pos?FP[p++%2]:FN[q++%2],tc=pos?TP[(p-1)%2]:'var(--ink)',[x1,y1]=pt(i*seg),[x2,y2]=pt((i+1)*seg);
   return `<path d="M150 150L${x1.toFixed(1)} ${y1.toFixed(1)}A146 146 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${f}" stroke="var(--ink)" stroke-width="1.5"/><g transform="rotate(${(i+.5)*seg} 150 150)"><text x="150" y="70" text-anchor="middle" dominant-baseline="middle" font-family="var(--fh)" font-weight="800" font-size="30" fill="${tc}">${v>0?'+':'−'}${Math.abs(v)}</text></g>`}).join('')}${[...Array(24)].map((_,k)=>{const a=k*15*Math.PI/180;return `<circle cx="${(150+146*Math.cos(a)).toFixed(1)}" cy="${(150+146*Math.sin(a)).toFixed(1)}" r="2.2" fill="var(--pop)"/>`}).join('')}<circle cx="150" cy="150" r="24" fill="var(--ink)"/><circle cx="150" cy="150" r="10" fill="var(--pop)"/></svg>`;
 }
 // ===== Reto sorpresa (familia) =====
