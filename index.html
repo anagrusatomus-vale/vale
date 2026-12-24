@@ -319,12 +319,13 @@ body.ads .wrap{padding-bottom:180px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
-// ===== CONFIGURACIÓN (opcional) =====
-// Pega aquí la dirección y la clave pública (anon) de tu proyecto de Supabase.
-// Si las dejas vacías, la app las pide la primera vez y las guarda en el móvil.
+// ===== CONFIGURACIÓN =====
+// Dirección y clave pública (anon) de Supabase. La clave puede ir a la vista porque las tablas
+// están cerradas: solo se entra con las funciones que piden el código de sala.
 const SB_URL = "https://zxtbcwbewqhjxlcbtijw.supabase.co";
-const SB_KEY = "";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp4dGJjd2Jld3FoanhsY2J0aWp3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2Njk0ODUsImV4cCI6MjExMzI0NTQ4NX0.IXgMEgWl9wN4z3x5wXogtSWnYfCKNGfv147Zpe7oBzk";
 // ====================================
+const POLITICA=false; // true cuando privacidad.html esté publicada con nombre y correo
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const X='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -508,7 +509,7 @@ function renderSet(){
   :ui.buy?`<div class="card"><p><b>Quitar publicidad · 2,99 €</b><br><span class="muted">Pago único. En este entorno de pruebas el pago es simulado y no se cobra nada.</span></p><div class="acts"><button class="yes" data-a="buy">Pagar 2,99 € (simulado)</button><button data-a="buyx">Cancelar</button></div></div>`
   :`<button class="go" data-a="buyask" style="margin-top:0">Quitar publicidad · 2,99 €</button>`}
   <h3 class="lbl">Sala</h3>
-  ${sb&&sala?`<p style="margin:0 0 10px">Código: <b>${esc(sala)}</b></p><button class="go" data-a="copyInv" style="margin-top:0">Invitar a esta sala</button><p class="muted">Para alguien que juega con vosotros.</p><button class="danger" data-a="copyApp">Invitar a otra persona a crear su sala</button><p class="muted">Empieza de cero, con su propia sala. No entra en la vuestra.</p><button class="danger" data-a="leave" style="margin-top:10px">Salir de esta sala</button>`:`<p class="muted" style="margin:0">Estás en modo local. <button class="danger" data-a="gReset" style="margin-top:10px">Conectar con Supabase</button></p>`}
+  ${sb&&sala?`<p style="margin:0 0 10px">Código: <b>${esc(sala)}</b></p><button class="go" data-a="copyInv" style="margin-top:0">Invitar a esta sala</button><p class="muted">Para alguien que juega con vosotros.</p><button class="danger" data-a="copyApp">Invitar a otra persona a crear su sala</button><p class="muted">Empieza de cero, con su propia sala. No entra en la vuestra.</p><button class="danger" data-a="leave" style="margin-top:10px">Salir de esta sala</button>`:`<p class="muted" style="margin:0">Estás en modo local. <button class="danger" data-a="gReset" style="margin-top:10px">Crear una sala o unirme a una</button></p>`}
   <h3 class="lbl">Avisos</h3>
   ${{on:`<p style="margin:0 0 10px">Avisos activados en este móvil.</p><button class="danger" data-a="pushOff">Desactivar avisos</button>`,off:`<button class="go" data-a="pushOn" style="margin-top:0">Activar avisos</button><p class="muted">Te avisamos cuando te manden un vale y cuando tu ruleta del día esté lista.</p>`,denied:`<p class="muted" style="margin:0">Los avisos están bloqueados. Actívalos en Ajustes del móvil › Notificaciones › Vale!.</p>`,install:`<p class="muted" style="margin:0">En iPhone los avisos solo funcionan si añades Vale! a la pantalla de inicio (Compartir › Añadir a pantalla de inicio) y la abres desde el icono.</p>`,no:`<p class="muted" style="margin:0">Este navegador no admite avisos.</p>`}[pushState()]}
   <h3 class="lbl">Probar como</h3>
@@ -521,6 +522,7 @@ function renderSet(){
   <button class="danger" data-a="onbOpen">Ver otra vez la introducción</button>
   <h3 class="lbl">Datos de prueba</h3>
   <button class="danger${ui.wipe?' sure':''}" data-a="wipe">${ui.wipe?'Toca otra vez para borrar todos los vales':'Borrar todos los vales'}</button>
+  ${sb&&sala?`<h3 class="lbl">Privacidad</h3>${POLITICA?`<p class="muted" style="margin-top:0"><a href="privacidad.html" style="color:inherit">Política de privacidad</a></p>`:''}<button class="danger${ui.wipeRoom?' sure':''}" data-a="wipeRoom">${ui.wipeRoom?'Toca otra vez para borrar la sala para todos':'Borrar la sala y todos sus datos'}</button><p class="muted">Se borran los nombres, los vales y los avisos de todos. No se puede deshacer.</p>`:POLITICA?`<p class="muted"><a href="privacidad.html" style="color:inherit">Política de privacidad</a></p>`:''}
   <p class="muted">${local?'Modo local: los datos se guardan solo en este móvil.':'Los datos se comparten con quien esté en la sala.'}</p>`;
 }
 
@@ -625,16 +627,16 @@ function confetti(gain){
 }
 async function put(v){
   upLocal(v);renderData();
-  if(sb){const {error}=await sb.from('vales').upsert({id:v.id,sala,doc:v,updated_at:new Date().toISOString()});if(error)flash('No se pudo guardar: '+error.message)}
+  if(sb){const {error}=await sb.rpc('vale_guardar',{p_sala:sala,p_id:v.id,p_doc:v});if(error)flash('No se pudo guardar: '+error.message);else avisaCambio()}
   else ls.set('vales',vales);
 }
 async function del(id){
   vales=vales.filter(x=>x.id!==id);renderData();
-  if(sb){const {error}=await sb.from('vales').delete().eq('id',id).eq('sala',sala);if(error)flash('No se pudo borrar: '+error.message)}
+  if(sb){const {error}=await sb.rpc('vale_borrar',{p_sala:sala,p_id:id});if(error)flash('No se pudo borrar: '+error.message);else avisaCambio()}
   else ls.set('vales',vales);
 }
 let cfgT;
-function saveCfg(){clearTimeout(cfgT);cfgT=setTimeout(async()=>{if(sb){const {error}=await sb.from('salas').upsert({sala,config:structuredClone(cfg),updated_at:new Date().toISOString()});if(error)flash('No se pudieron guardar los ajustes: '+error.message)}else ls.set('cfg',cfg)},300);renderData()}
+function saveCfg(){clearTimeout(cfgT);cfgT=setTimeout(async()=>{if(sb){const {error}=await sb.rpc('sala_config',{p_sala:sala,p_config:structuredClone(cfg)});if(error)flash('No se pudieron guardar los ajustes: '+error.message);else avisaCambio()}else ls.set('cfg',cfg)},300);renderData()}
 function flash(t){$('#status').textContent=t}
 function spin(){
   const r=ui.rul,n=RSEG.length;if(r.spin||rulToday()||me==null)return;
@@ -732,41 +734,35 @@ async function pushOn(){
     const reg=swReg||await navigator.serviceWorker.ready;
     const c=conf(),r=await fetch(FN(),{headers:{apikey:c.key,Authorization:'Bearer '+c.key}});const {publicKey}=await r.json();
     const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(publicKey)});
-    const {error}=await sb.from('push_subs').upsert({endpoint:sub.endpoint,sala,who:me,sub:{...sub.toJSON(),lang:window.valeLang?window.valeLang():'es'},updated_at:new Date().toISOString()});
+    const {error}=await sb.rpc('aviso_guardar',{p_sala:sala,p_endpoint:sub.endpoint,p_who:me,p_sub:{...sub.toJSON(),lang:window.valeLang?window.valeLang():'es'}});
     if(error)throw error;
     ls.set('pushOn',true);flash('Avisos activados en este móvil.');
   }catch(e){flash('No se pudieron activar los avisos: '+(e.message||e))}
   pushUI();
 }
-async function pushSync(){if(pushState()!=='on'||!sb||!sala||me==null)return;try{const reg=swReg||await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub)await sb.from('push_subs').upsert({endpoint:sub.endpoint,sala,who:me,sub:{...sub.toJSON(),lang:window.valeLang?window.valeLang():'es'},updated_at:new Date().toISOString()})}catch(e){}}
-async function pushOff(){try{const reg=swReg||await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){if(sb)await sb.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}ls.set('pushOn',false);flash('Avisos desactivados en este móvil.');pushUI()}
+async function pushSync(){if(pushState()!=='on'||!sb||!sala||me==null)return;try{const reg=swReg||await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub)await sb.rpc('aviso_guardar',{p_sala:sala,p_endpoint:sub.endpoint,p_who:me,p_sub:{...sub.toJSON(),lang:window.valeLang?window.valeLang():'es'}})}catch(e){}}
+async function pushOff(){try{const reg=swReg||await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){if(sb)await sb.rpc('aviso_borrar',{p_endpoint:sub.endpoint});await sub.unsubscribe()}}catch(e){}ls.set('pushOn',false);flash('Avisos desactivados en este móvil.');pushUI()}
 
 function loadLocal(){local=true;sb=null;vales=ls.get('vales',[]);const c=ls.get('cfg',null);if(c)cfg=fixCfg(c);flash('Modo local: los datos se guardan solo en este móvil.');renderData();show()}
 
 let sb=null,sala=null,chan=null;
-const conf=()=>({url:SB_URL||ls.get('sbu',''),key:SB_KEY||ls.get('sbk','')});
+const conf=()=>({url:SB_URL,key:SB_KEY||ls.get('sbk','')});
 function readInvite(){
   const q=new URLSearchParams(location.search);
-  if(q.get('u'))ls.set('sbu',q.get('u'));if(q.get('k'))ls.set('sbk',q.get('k'));if(q.get('sala'))ls.set('sala',q.get('sala').trim());
+  if(q.get('k'))ls.set('sbk',q.get('k'));if(q.get('sala'))ls.set('sala',q.get('sala').trim());
   if(q.toString())try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
 }
 function invite(){const c=conf(),q=new URLSearchParams({sala});if(!SB_URL)q.set('u',c.url);if(!SB_KEY)q.set('k',c.key);return location.origin+location.pathname+'?'+q}
 function roomCode(){const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(10));for(const b of r)s+=a[b%a.length];return s}
 
 function renderGate(msg){
-  const c=conf(),ready=c.url&&c.key;
-  $('#gatePane').innerHTML=!ready?`<div class="top"><h2 id="gateT">Conectar Vale!</h2></div>
-  <p class="muted" style="margin-top:0">Para que dos móviles compartan los vales, pega los datos de tu proyecto de Supabase (Project Settings › API).</p>
-  <label class="field"><span>Project URL</span><input id="sbu" value="${esc(c.url)}" placeholder="https://xxxx.supabase.co" autocomplete="off" inputmode="url"></label>
-  <label class="field"><span>Clave pública (anon public)</span><input id="sbk" placeholder="eyJhbGciOi…" autocomplete="off"></label>
-  <div class="foot"><button class="go" data-a="gConf">Conectar</button><button class="sec" data-a="gLocal">Probar solo en este móvil</button></div>`
-  :`<div class="top"><h2 id="gateT">Vuestra sala</h2></div>
+  $('#gatePane').innerHTML=`<div class="top"><h2 id="gateT">Vuestra sala</h2></div>
   <p class="muted" style="margin-top:0">Una sala es el espacio que compartís los dos. Créala en un móvil e invita al otro con el enlace, o únete con su código.</p>
   <label class="field"><span>Tu nombre</span><input id="nmA" placeholder="Por ejemplo, Ana" autocomplete="given-name" maxlength="20"></label>
   <label class="field"><span>Con quién vas a jugar</span><input id="nmB" placeholder="Por ejemplo, Leo" maxlength="20"></label>
   <button class="go" data-a="gNew">Crear una sala nueva</button>
   <label class="field"><span>¿Ya tenéis una? Escribe el código</span><input id="salaIn" placeholder="p. ej. k7m2xq9prt" autocomplete="off" autocapitalize="off" maxlength="20"></label>
-  <div class="foot"><button class="go" data-a="gJoin">Unirme a la sala</button><button class="sec" data-a="gReset">Cambiar de proyecto de Supabase</button></div>`;
+  <div class="foot"><button class="go" data-a="gJoin">Unirme a la sala</button><button class="sec" data-a="gLocal">Probar solo en este móvil</button></div>`;
   if(msg)$('#gatePane').insertAdjacentHTML('afterbegin',`<p class="card" style="margin:0 0 12px" role="alert"></p>`),$('#gatePane .card').textContent=msg;
   $('#gatePane').className='pane hasfoot';$('#gateSheet').hidden=false;$('#whoSheet').hidden=true;document.body.style.overflow='hidden';
 }
@@ -774,9 +770,9 @@ function closeGate(){$('#gateSheet').hidden=true;show()}
 
 async function connect(){
   const c=conf();
-  if(!c.url||!c.key){if(ls.get('localOnly',false))return loadLocal();return renderGate()}
+  if(!c.key||(ls.get('localOnly',false)&&!ls.get('sala',null)))return loadLocal();
   if(!window.supabase){flash('No se pudo cargar la conexión. Revisa internet.');return loadLocal()}
-  try{sb=window.supabase.createClient(c.url,c.key,{auth:{persistSession:false}})}catch(e){sb=null;ls.set('sbu','');ls.set('sbk','');return renderGate('La dirección o la clave no son válidas.')}
+  try{sb=window.supabase.createClient(c.url,c.key,{auth:{persistSession:false}})}catch(e){sb=null;flash('No se pudo cargar la conexión. Revisa internet.');return loadLocal()}
   sala=ls.get('sala',null);
   if(!sala)return renderGate();
   local=false;flash('Conectando con la sala…');
@@ -784,39 +780,36 @@ async function connect(){
   closeGate();listen();pushUI();pushSync();
 }
 async function pull(){
-  const [a,b]=await Promise.all([sb.from('salas').select('config').eq('sala',sala).maybeSingle(),sb.from('vales').select('doc').eq('sala',sala)]);
-  if(a.error||b.error){const m=(a.error||b.error).message;flash('Sin conexión con la sala: '+m);if(/relation|does not exist|schema cache/i.test(m))renderGate('Falta crear las tablas: ejecuta supabase.sql en el SQL Editor de Supabase.');return false}
+  const a=await sb.rpc('sala_abrir',{p_sala:sala});
+  if(a.error){flash('Sin conexión con la sala: '+a.error.message);return false}
   if(!a.data){ls.set('sala',null);sala=null;renderGate('No existe ninguna sala con ese código.');return false}
   if(a.data.config)cfg=fixCfg(a.data.config);
   if(me!=null&&me>=N()){me=null;ls.set('yo',null)}
-  vales=(b.data||[]).map(r=>r.doc).filter(Boolean);celeCheck(vales);
+  vales=(a.data.vales||[]).filter(Boolean);celeCheck(vales);
   flash('Sala '+sala+' · datos compartidos y al día.');
   renderData();if(ui.set&&!$('#setPane').contains(document.activeElement))renderSet();if(me==null)renderWho();if(ui.add&&!$('#addPane').contains(document.activeElement))renderAdd();
   return true;
 }
 function listen(){
   if(chan)sb.removeChannel(chan);
-  chan=sb.channel('sala-'+sala)
-    .on('postgres_changes',{event:'INSERT',schema:'public',table:'vales',filter:'sala=eq.'+sala},p=>{upLocal(p.new.doc);renderData()})
-    .on('postgres_changes',{event:'UPDATE',schema:'public',table:'vales',filter:'sala=eq.'+sala},p=>{upLocal(p.new.doc);renderData()})
-    .on('postgres_changes',{event:'DELETE',schema:'public',table:'vales'},p=>{const id=p.old?.id;if(id&&vales.some(v=>v.id===id)){vales=vales.filter(v=>v.id!==id);renderData()}})
-    .on('postgres_changes',{event:'*',schema:'public',table:'salas',filter:'sala=eq.'+sala},p=>{if(p.new?.config){cfg=fixCfg(p.new.config);renderData();if(ui.set&&!$('#setPane').contains(document.activeElement))renderSet()}})
-    .subscribe();
+  // Solo se avisa de que algo ha cambiado: los datos se piden siempre con el código de sala
+  chan=sb.channel('sala-'+sala).on('broadcast',{event:'cambio'},()=>{clearTimeout(pullT);pullT=setTimeout(pull,150)}).subscribe();
 }
+let pullT;function avisaCambio(){if(chan)chan.send({type:'broadcast',event:'cambio',payload:{}})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sb&&sala)pull()});
 
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
-  if(a==='gConf'){const u=$('#sbu').value.trim(),k=$('#sbk').value.trim();if(!/^https:\/\/.+/.test(u)||k.length<20)return renderGate('Revisa la dirección (empieza por https://) y la clave.');ls.set('sbu',u);ls.set('sbk',k);ls.set('localOnly',false);connect();return}
   if(a==='gLocal'){ls.set('localOnly',true);$('#gateSheet').hidden=true;loadLocal();return}
-  if(a==='gReset'){ls.set('sbu','');ls.set('sbk','');ls.set('sala',null);renderGate();return}
-  if(a==='gNew'){const code=roomCode(),nA=($('#nmA')?.value||'').trim(),nB=($('#nmB')?.value||'').trim(),conf0={...structuredClone(DEF),names:[nA||'Persona 1',nB||'Persona 2']};const {error}=await sb.from('salas').insert({sala:code,config:conf0});if(error)return renderGate(/relation|does not exist|schema cache/i.test(error.message)?'Falta crear las tablas: ejecuta supabase.sql en el SQL Editor de Supabase.':'No se pudo crear la sala: '+error.message);ls.set('sala',code);cfg=fixCfg(conf0);me=0;ls.set('yo',0);connect();return}
+  if(a==='gReset'){ls.set('localOnly',false);ui.set=false;show();connect();return}
+  if(a==='gNew'){const code=roomCode(),nA=($('#nmA')?.value||'').trim(),nB=($('#nmB')?.value||'').trim(),conf0={...structuredClone(DEF),names:[nA||'Persona 1',nB||'Persona 2']};if(!sb)return renderGate('No se pudo cargar la conexión. Revisa internet.');const {error}=await sb.rpc('sala_crear',{p_sala:code,p_config:conf0});if(error)return renderGate('No se pudo crear la sala: '+error.message);ls.set('sala',code);cfg=fixCfg(conf0);me=0;ls.set('yo',0);connect();return}
   if(a==='gJoin'){const code=$('#salaIn').value.trim().toLowerCase();if(!code)return;ls.set('sala',code);connect();return}
   if(a==='celeOk'){$('#cele').hidden=true;return}
   if(a==='pushOn'){pushOn();return}
   if(a==='pushOff'){pushOff();return}
   if(a==='copyApp'){const c=conf(),q=new URLSearchParams();if(!SB_URL)q.set('u',c.url);if(!SB_KEY)q.set('k',c.key);const u=location.origin+location.pathname+(q.toString()?'?'+q:'');try{await navigator.clipboard.writeText(u);b.textContent='¡Enlace copiado!'}catch(err){b.textContent='Cópialo a mano: '+u}return}
   if(a==='copyInv'){try{await navigator.clipboard.writeText(invite());b.textContent='¡Enlace copiado!'}catch(err){b.textContent='Cópialo a mano: '+invite()}return}
+  if(a==='wipeRoom'){if(!ui.wipeRoom){ui.wipeRoom=true;renderSet();return}ui.wipeRoom=false;const {error}=await sb.rpc('sala_borrar',{p_sala:sala});if(error){flash('No se pudo borrar la sala: '+error.message);renderSet();return}avisaCambio();ls.set('pushOn',false);ls.set('sala',null);ls.set('yo',null);sala=null;me=null;vales=[];if(chan)sb.removeChannel(chan);chan=null;ui.set=false;show();renderData();renderGate('La sala y sus datos se han borrado.');return}
   if(a==='leave'){ls.set('sala',null);sala=null;vales=[];if(chan)sb.removeChannel(chan);ui.set=false;show();renderData();renderGate();return}
 });
 
