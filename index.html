@@ -983,6 +983,7 @@ function loadLocal(){local=true;sb=null;vales=ls.get('vales',[]);const c=ls.get(
 window.valeAvisos=ok=>{flash(ok?'Avisos activados en este móvil.':'Sin permiso para avisos. Puedes activarlo en los ajustes del móvil.');pushUI()};
 window.valeAtras=()=>{ // botón Atrás: cierra lo que esté abierto y dice si había algo
   if(!$('#pinSheet').hidden){if(pinJob?.fijo)return false;pinClose();return true}
+  if(!$('#perfSheet').hidden){perfClose();return true}
   if(!$('#cele').hidden){$('#cele').hidden=true;return true}
   if(!$('#onb').hidden)return false;
   if(ui.rul.spin)return true;
