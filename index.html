@@ -965,5 +965,27 @@ main.wrap>.diff{margin-top:8px;min-height:36px;padding:6px 12px;font-size:13px;l
 .alert{padding:5px 12px;gap:10px;font-size:15px}
 }
 </style>
+<!-- Móviles: solo vertical. iOS no deja bloquear el giro, así que ahí sale el aviso -->
+<div class="turn" role="status"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="turn-p" x="36" y="27" width="24" height="42" rx="6"/><path d="M12 40a38 38 0 0 1 22-26M34 14l-11-1M34 14l-3 11"/><path d="M84 56a38 38 0 0 1-22 26M62 82l11 1M62 82l3-11"/></svg><b>Gira el móvil</b><span>Vale! se usa en vertical.</span></div>
+<style>
+.turn{display:none}
+/* Teléfonos tumbados: muy anchos y bajos. Tabletas, ordenador y plegables quedan fuera */
+@media (orientation:landscape) and (pointer:coarse) and (min-aspect-ratio:17/10) and (min-width:500px) and (max-height:500px){
+.turn{position:fixed;inset:0;z-index:20;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;text-align:center}
+.turn svg{width:104px;height:104px;color:var(--acc);margin-bottom:8px}
+.turn b{font-family:var(--fh);font-size:26px;line-height:1.1}
+.turn span{color:var(--mute);font-size:16px}
+.turn-p{transform-box:fill-box;transform-origin:center;animation:turnP 2.4s ease-in-out infinite}
+html{overflow:hidden}
+}
+@keyframes turnP{0%,20%{transform:rotate(90deg)}60%,100%{transform:rotate(0)}}
+</style>
+<script>
+{
+const small=()=>matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
+const lock=()=>{try{if(small()&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('portrait').catch(()=>{})}catch(e){}};
+lock();document.addEventListener('visibilitychange',()=>{if(!document.hidden)lock()});
+}
+</script>
 </body>
 </html>
