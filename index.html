@@ -408,7 +408,10 @@ pareja:{n:'Pareja',i:'corazon',d:'Equilibrio: los puntos que gasta una persona l
 familia:{n:'Familia',i:'familia',d:'Los hijos ganan puntos y compiten. Validáis los padres.'},
 piso:{n:'Piso compartido',i:'amigos',d:'Todos ganan puntos y todos validan.'}};
 const PLAZO=48*36e5;
-const fixCfg=c=>({names:Array.isArray(c?.names)?[...c.names]:[...DEF.names],gana:Array.isArray(c?.gana)?c.gana.map(a=>({...a})):structuredClone(DEF.gana),perfil:PERF[c?.perfil]?c.perfil:null,desde:Number(c?.desde)||0,val:Array.isArray(c?.val)?[...c.val]:[],lejos:Array.isArray(c?.lejos)?[...c.lejos]:[],baja:Array.isArray(c?.baja)?[...c.baja]:[],kids:Array.isArray(c?.kids)?[...c.kids]:[],pin:c?.pin||null,perm:{...c?.perm},gasta:Array.isArray(c?.gasta)?c.gasta.map(a=>({...a})):Array.isArray(c?.acts)?c.acts.map(a=>({...a})):structuredClone(DEF.gasta),pareja:Array.isArray(c?.pareja)?c.pareja.map(a=>({...a})):structuredClone(DEF.pareja)});
+const limite=v=>Math.max(v.at,cfg.desde)+PLAZO; // al volver al perfil piso, el plazo empieza otra vez
+// per: lo que cada perfil dejó guardado al cambiar a otro (sus tramos de tiempo, listas, participantes y ajustes)
+const fixPer=p=>Object.fromEntries(Object.entries(p&&typeof p==='object'?p:{}).filter(([k,x])=>(PERF[k]||k==='antes')&&Array.isArray(x?.t)).map(([k,x])=>[k,structuredClone(x)]));
+const fixCfg=c=>({per:fixPer(c?.per),names:Array.isArray(c?.names)?[...c.names]:[...DEF.names],gana:Array.isArray(c?.gana)?c.gana.map(a=>({...a})):structuredClone(DEF.gana),perfil:PERF[c?.perfil]?c.perfil:null,desde:Number(c?.desde)||0,val:Array.isArray(c?.val)?[...c.val]:[],lejos:Array.isArray(c?.lejos)?[...c.lejos]:[],baja:Array.isArray(c?.baja)?[...c.baja]:[],kids:Array.isArray(c?.kids)?[...c.kids]:[],pin:c?.pin||null,perm:{...c?.perm},gasta:Array.isArray(c?.gasta)?c.gasta.map(a=>({...a})):Array.isArray(c?.acts)?c.acts.map(a=>({...a})):structuredClone(DEF.gasta),pareja:Array.isArray(c?.pareja)?c.pareja.map(a=>({...a})):structuredClone(DEF.pareja)});
 let cfg=fixCfg(null),vales=[],db=null,local=false;
 let me=ls.get('yo',null),pal=ls.get('pal','pinar'),font=ls.get('font','moderna');
 const FONTS=[{id:'moderna',n:'Moderna',f:'Sora'},{id:'geometrica',n:'Geométrica',f:'Outfit'},{id:'tecnica',n:'Técnica',f:'"Space Grotesk"'},{id:'editorial',n:'Editorial',f:'"Instrument Serif"'}];
@@ -433,7 +436,9 @@ const kind=v=>v.t==='gasta'?'gasta':v.t==='pareja'?'pareja':v.t==='ruleta'?'rule
 const inV=(v,i)=>v.who===i||(Array.isArray(v.with)&&v.with.includes(i));
 const whoTxt=v=>[v.who,...(v.with||[])].map(i=>esc(name(i))).join(' y ');
 const lista=a=>a.map(i=>esc(name(i))).join(', ').replace(/, ([^,]*)$/,' y $1');
-const cnt=v=>(v.at||0)>=cfg.desde; // al elegir perfil los puntos empiezan de cero y el histórico se queda
+const enPer=(v,k)=>!!cfg.per?.[k]?.t?.some(([a,b])=>(v.at||0)>=a&&(v.at||0)<b);
+const cnt=v=>(v.at||0)>=cfg.desde||enPer(v,pf()); // cada perfil cuenta solo los vales pedidos mientras estaba en uso
+const aparte=v=>!!pf()&&!cnt(v)&&Object.keys(cfg.per||{}).some(k=>k!=='antes'&&enPer(v,k)); // es de otro perfil: espera a que volváis a él
 const tv=v=>pf()?v.at:(v.dec||v.at); // con perfil cuenta cuándo se pidió, no lo que tarden en validar
 const sinRul=()=>asKid()||pf()==='familia';
 const sinDia=()=>sinRul()&&pf()!=='familia'; // en familia el botón del día es el reto sorpresa, no la ruleta
@@ -446,7 +451,7 @@ function votantes(v){
 function faltan(v){const V=votantes(v),si=V.filter(i=>v.si?.[i]).length;return Math.max(0,(pf()==='familia'?Math.min(v.dos?2:1,V.length):V.length)-si)}
 const completo=v=>votantes(v).length>0&&faltan(v)===0;
 const conVotos=()=>pf()==='familia'||pf()==='piso';
-const toca=v=>pf()==='pareja'&&(kind(v)!=='gasta'||!cnt(v))?false:votantes(v).includes(me)&&!v.si?.[me];
+const toca=v=>aparte(v)||pf()==='pareja'&&(kind(v)!=='gasta'||!cnt(v))?false:votantes(v).includes(me)&&!v.si?.[me];
 const quien=()=>esVal(me)?(ids().includes(ui.para)?ui.para:ids()[0]):me; // un validador apunta en nombre de un hijo
 const signed=v=>(kind(v)==='gasta'?-1:1)*(Number(v.pts)||0);
 
@@ -579,7 +584,8 @@ function renderPend(){
 }
 function pendLists(){
   if(me==null)return{forMe:[],mine:[]};
-  return{forMe:vales.filter(v=>(v.st==='pend'&&toca(v))||(v.st==='oferta'&&v.who===me)||(v.st==='no'&&v.mot&&!v.visto&&v.who===me)).sort((a,b)=>a.at-b.at),mine:vales.filter(v=>(v.st==='pend'&&(v.who===me||v.por===me))||(v.st==='oferta'&&v.offBy===me)).sort((a,b)=>a.at-b.at)};
+  const L=vales.filter(v=>!aparte(v));
+  return{forMe:L.filter(v=>(v.st==='pend'&&toca(v))||(v.st==='oferta'&&v.who===me)||(v.st==='no'&&v.mot&&!v.visto&&v.who===me)).sort((a,b)=>a.at-b.at),mine:L.filter(v=>(v.st==='pend'&&(v.who===me||v.por===me))||(v.st==='oferta'&&v.offBy===me)).sort((a,b)=>a.at-b.at)};
 }
 // Motivos cerrados: así los menores no reciben textos libres
 const MOT={acabar:'Falta terminarlo',repasar:'Hay que repasarlo',otro:'Ya lo hizo otra persona',luego:'Mejor otro día',hablar:'Hablémoslo antes'};
@@ -589,7 +595,7 @@ function avisoVoto(v){
   if(pf()==='pareja')return L('Esos puntos serán para ti');
   if(pf()==='familia')return (v.sor?L('Reto sorpresa: vale el doble'):'')+(v.dos&&cfg.val.length>1?L('Este vale lo tenéis que validar los dos'):'');
   if(pf()!=='piso')return '';
-  const si=votantes(v).filter(i=>v.si?.[i]),h=Math.max(1,Math.ceil((v.at+PLAZO-Date.now())/36e5));
+  const si=votantes(v).filter(i=>v.si?.[i]),h=Math.max(1,Math.ceil((limite(v)-Date.now())/36e5));
   return (si.length?L(`Ya lo ha validado: ${lista(si)}`):'')+L(`Si no contestas, se valida solo en ${h} h`)}
 async function vota(v){
   if(!toca(v))return;let d={...v,si:{...v.si,[me]:Date.now()}};
@@ -602,7 +608,7 @@ async function cierra(){
   if(!conVotos())return;
   for(const v of vales.filter(v=>v.st==='pend'&&cnt(v))){
     if(completo(v))await put({...v,st:'ok',dec:Date.now()});
-    else if(pf()==='piso'&&Date.now()>=v.at+PLAZO)await put({...v,st:'ok',dec:v.at+PLAZO,solo:1})}}
+    else if(pf()==='piso'&&Date.now()>=limite(v))await put({...v,st:'ok',dec:limite(v),solo:1})}}
 function pendHTML(){
   const {forMe,mine}=pendLists();
   return (forMe.length?`<h3 class="lbl">Por resolver</h3>`+forMe.map(v=>{
@@ -822,7 +828,7 @@ function renderRul(){
   <div class="res" aria-live="polite">${sv!=null&&!r.spin?`<p class="big">${sv>0?'+':sv<0?'−':''}${Math.abs(sv)} punto${Math.abs(sv)===1?'':'s'}</p><span class="muted">${sv>0?'¡La suerte está de tu lado!':sv<0?'Hoy no ha habido suerte.':'Ni ganas ni pierdes.'} ${done?`Vuelve en ${rulLeft()}.`:''}</span>`:''}</div>
   <div class="foot">${done&&!r.spin?`<button class="go" data-a="closeRul">Hecho</button>`:`<button class="go" data-a="spin" ${r.spin?'disabled':''}>${r.spin?'Girando…':more?'¡Tirada extra!':'¡Girar!'}</button>`}</div>`;
 }
-function bagList(){return vales.filter(v=>v.st==='ok'&&(kind(v)==='gasta'||kind(v)==='pareja')&&!v.used).sort((a,b)=>(b.dec||b.at)-(a.dec||a.at))}
+function bagList(){return vales.filter(v=>v.st==='ok'&&!aparte(v)&&(kind(v)==='gasta'||kind(v)==='pareja')&&!v.used).sort((a,b)=>(b.dec||b.at)-(a.dec||a.at))}
 function renderBagN(){const n=me==null?0:pendLists().forMe.length+bagList().filter(v=>kind(v)==='pareja'||inV(v,me)).length,b=$('#bagN');b.hidden=!n;b.textContent=n;}
 function renderBag(){
   const L=bagList(),j=L.filter(v=>kind(v)==='pareja'),m=L.filter(v=>kind(v)==='gasta'&&inV(v,me)),o=L.filter(v=>kind(v)==='gasta'&&!inV(v,me));
@@ -951,7 +957,7 @@ document.addEventListener('click',async e=>{
   if(a==='closeRank'){ui.rankOpen=false;show();return}
   if(a==='addP'){if(N()>=8)return;cfg.names=[...[...Array(N()).keys()].map(name),'Persona '+(N()+1)];saveCfg();renderSet();setTimeout(()=>{const x=$('#nm_'+(N()-1));if(x){x.focus();x.select()}},50);return}
   if(a==='delP'){const i=Number(id);if(!puedeQuitar(i))return;if(ui.quita!==i){ui.quita=i;renderSet();return}ui.quita=null;
-    if(i===N()-1&&N()>2&&!vales.some(v=>inV(v,i))){kidOff(i);cfg.val=cfg.val.filter(x=>x!==i);cfg.lejos=cfg.lejos.filter(x=>x!==i);cfg.names=[...Array(N()).keys()].slice(0,-1).map(name)}
+    if(i===N()-1&&N()>2&&!vales.some(v=>inV(v,i))){kidOff(i);cfg.val=cfg.val.filter(x=>x!==i);cfg.lejos=cfg.lejos.filter(x=>x!==i);for(const g of Object.values(cfg.per))for(const q of ['val','lejos','baja','kids'])g[q]=(g[q]||[]).filter(x=>x!==i);cfg.names=[...Array(N()).keys()].slice(0,-1).map(name)}
     else cfg.baja=[...cfg.baja,i]; // con vales en el histórico no se borra: deja de participar
     if(me===i)noMe();saveCfg();show();if(ui.set)renderSet();return}
   if(a==='vuelve'){const i=Number(id);cfg.baja=cfg.baja.filter(x=>x!==i);saveCfg();renderSet();return}
@@ -1057,12 +1063,15 @@ addEventListener('pagehide',guardaCopia);
 // Sin conexión: si ya se ve la copia, basta el aviso; si no, se ofrece reintentar
 function sinConexion(t){flash(t);if(!$('#gateSheet').hidden){const v=$('#salaIn')?.value;renderGate(t);if(v&&$('#salaIn'))$('#salaIn').value=v}else if(document.documentElement.classList.contains('boot'))bootMal(true)}
 const conf=()=>({url:SB_URL,key:SB_KEY||ls.get('sbk','')});
-const noMe=()=>{me=null;ls.set('yo',null)}; // en otra sala, el número de participante es otro
+const noMe=()=>{me=null;ls.set('yo',null);ls.set('yoSal',null)}; // en otra sala, el número de participante es otro
 function readInvite(){
   const q=new URLSearchParams(location.search);
   if(q.get('k'))ls.set('sbk',q.get('k'));const qs=(q.get('sala')||'').trim();if(qs){if(qs!==ls.get('sala',null))noMe();ls.set('sala',qs)}
   if(q.toString())try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
 }
+// Quien no participa en un perfil recupera su sitio en este móvil cuando la sala vuelve al suyo
+function fueraYo(){const i=me;noMe();ls.set('yoSal',{sala,i})}
+function vuelveYo(){const y=ls.get('yoSal',null);if(me==null&&y&&y.sala===sala&&y.i<N()&&!cfg.baja.includes(y.i)){me=y.i;ls.set('yo',me);ls.set('yoSal',null);$('#whoSheet').hidden=true;if(chan)pushSync()}}
 function invite(){const c=conf(),q=new URLSearchParams({sala});if(!SB_URL)q.set('u',c.url);if(!SB_KEY)q.set('k',c.key);return location.origin+location.pathname+'?'+q}
 function roomCode(){const a='abcdefghjkmnpqrstuvwxyz23456789';let s='';const r=crypto.getRandomValues(new Uint8Array(10));for(const b of r)s+=a[b%a.length];return s}
 
@@ -1074,32 +1083,43 @@ function salaNueva(){
   else{const O=['g1','g2','g3','g4'].map(V).filter(Boolean);names=[n0,...(O.length?O:['Persona 2'])]}
   return fixCfg({names,val,perfil:p,desde:Date.now(),...structuredClone(LISTAS[p])})}
 // Cambiar de perfil en una sala que ya existe
-function perfOpen(){ui.set=false;const L=todos();ui.pc={p:pf(),two:[me??L[0],...L.filter(i=>i!==me)].slice(0,2),val:cfg.val.length?[...cfg.val]:[me??L[0]]};show();renderPerf()}
+const todosN=()=>[...Array(N()).keys()];
+// Quiénes estarían en la sala con el perfil p: como lo dejasteis o, la primera vez, quienes participan ahora
+function perfGente(p){
+  const g=cfg.per[p];if(p==='pareja')return todosN().filter(i=>todos().includes(i)||(g&&!g.baja.includes(i)));
+  const de=g||(pf()==='pareja'?cfg.per.piso||cfg.per.familia||cfg.per.antes:cfg);return todosN().filter(i=>!(de?.baja||[]).includes(i))}
+function perfPone(p){
+  const L=perfGente(p),g=cfg.per[p],y=me??L[0];
+  ui.pc={p,two:p==='pareja'&&g?L.filter(i=>!g.baja.includes(i)).slice(0,2):[y,...L.filter(i=>i!==y)].slice(0,2),val:(g?.val?.length?g.val:cfg.val.length?cfg.val:[y]).filter(i=>L.includes(i))}}
+function perfOpen(){ui.set=false;perfPone(pf());show();renderPerf()}
 function perfClose(){ui.pc=null;$('#perfSheet').hidden=true;show()}
 function renderPerf(){
-  const c=ui.pc,L=todos(),chips=(sel,a)=>`<div class="chips">${L.map(i=>`<button class="chip" data-a="${a}" data-id="${i}" aria-pressed="${sel.includes(i)}">${esc(name(i))}</button>`).join('')}</div>`;
+  const c=ui.pc,L=perfGente(c.p),g=c.p!==pf()&&cfg.per[c.p],chips=(sel,a)=>`<div class="chips">${L.map(i=>`<button class="chip" data-a="${a}" data-id="${i}" aria-pressed="${sel.includes(i)}">${esc(name(i))}</button>`).join('')}</div>`;
   const mal=!c.p?'Elige un perfil.':c.p===pf()?'Ya tenéis este perfil.':c.p==='pareja'&&c.two.length!==2?'Elige a dos personas.':c.p==='familia'&&(!c.val.length||L.every(i=>c.val.includes(i)))?'Hace falta alguien que valide y alguien que compita.':'';
   $('#perfPane').innerHTML=`<div class="top"><h2 id="perfT">Perfil de la sala</h2><button class="ico" data-a="perfX" aria-label="Cerrar">${X}</button></div>
   <div class="perfs">${perfCards('perfSel',c.p)}</div>
   ${c.p==='pareja'&&L.length>2?`<h3 class="lbl">¿Quiénes sois la pareja?</h3>${chips(c.two,'perfTwo')}`:''}
   ${c.p==='familia'?`<h3 class="lbl">¿Quién valida?</h3>${chips(c.val,'perfVal')}`:''}
-  <p class="muted">El cambio es para toda la sala. Los puntos empiezan de cero y el histórico se conserva.</p>
+  <p class="muted">${g?'Lo encontraréis como lo dejasteis: puntos, listas y ajustes.':c.p&&c.p!==pf()?'Este perfil es nuevo para vosotros y empieza de cero.':''} No se borra nada. El cambio es para toda la sala, y lo que tenéis ahora se guarda por si volvéis.</p>
   <div class="foot"><button class="go" data-a="perfGo" ${mal?'disabled':''}>Usar este perfil</button>${mal?`<p class="muted" style="text-align:center;margin:0">${mal}</p>`:''}</div>`;
   $('#perfSheet').hidden=false;document.body.style.overflow='hidden'}
 function perfGo(){
-  const {p,two,val}=ui.pc,base=LISTAS[p];
-  cfg.baja=p==='pareja'?[...Array(N()).keys()].filter(i=>!two.includes(i)):[];
-  cfg.perfil=p;cfg.desde=Date.now();cfg.lejos=[];cfg.val=p==='familia'?[...val]:[];
+  const {p,two,val}=ui.pc,base=LISTAS[p],ahora=Date.now(),L=perfGente(p),g=cfg.per[p],de=pf()||'antes';
+  // Se guarda el perfil que dejáis, con el tramo de tiempo en el que lo habéis usado
+  cfg.per={...cfg.per,[de]:structuredClone({t:[...(cfg.per[de]?.t||[]),[cfg.desde,ahora]],gana:cfg.gana,gasta:cfg.gasta,pareja:cfg.pareja,val:cfg.val,lejos:cfg.lejos,baja:cfg.baja,kids:cfg.kids,perm:cfg.perm})};
+  cfg.baja=todosN().filter(i=>!(p==='pareja'?two:L).includes(i));
+  cfg.perfil=p;cfg.desde=ahora;cfg.lejos=[...(g?.lejos||[])];cfg.val=p==='familia'?[...val]:[];
+  if(g){const h=structuredClone(g);for(const k of ['gana','gasta','pareja'])cfg[k]=h[k]||[];cfg.kids=[...new Set([...cfg.kids,...(h.kids||[])])];cfg.perm={...h.perm,...cfg.perm}}
   for(const i of p==='familia'?val:p==='pareja'?two:[])kidOff(i);
-  // Las listas que ya teníais se respetan; solo se añade lo típico del perfil si faltaba
-  if(p!=='pareja'||!cfg.gasta.length)for(const k of ['gana','gasta'])for(const x of base[k])if(!cfg[k].some(y=>y.id===x.id||y.n===x.n))cfg[k].push({...x});
-  if(me!=null&&cfg.baja.includes(me))noMe();
+  // La primera vez, las listas que ya teníais se respetan y se añade lo típico del perfil si faltaba
+  if(!g&&(p!=='pareja'||!cfg.gasta.length))for(const k of ['gana','gasta'])for(const x of base[k])if(!cfg[k].some(y=>y.id===x.id||y.n===x.n))cfg[k].push({...x});
+  if(me!=null&&cfg.baja.includes(me))fueraYo();
   saveCfg();perfClose();if(p==='familia')autoriza()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=Number(b.dataset.id),c=ui.pc,tg=L=>L.includes(i)?L.filter(x=>x!==i):[...L,i];
   if(a==='perfOpen'){if(!locked())perfOpen();return}
   if(!c)return;
   if(a==='perfX')perfClose();
-  if(a==='perfSel'){c.p=b.dataset.id;renderPerf()}
+  if(a==='perfSel'){perfPone(b.dataset.id);renderPerf()}
   if(a==='perfTwo'){c.two=tg(c.two).slice(-2);renderPerf()}
   if(a==='perfVal'){c.val=tg(c.val);renderPerf()}
   if(a==='perfGo'&&!b.disabled)perfGo()});
@@ -1139,7 +1159,7 @@ async function pull(){
   if(a.error){sinConexion('Sin conexión con la sala: '+a.error.message);return false}
   if(!a.data){ls.set('sala',null);sala=null;renderGate('No existe ninguna sala con ese código.');return false}
   if(a.data.config)cfg=fixCfg(a.data.config);
-  if(me!=null&&(me>=N()||cfg.baja.includes(me))){me=null;ls.set('yo',null)}
+  if(me!=null&&(me>=N()||cfg.baja.includes(me)))fueraYo();vuelveYo();
   vales=(a.data.vales||[]).filter(Boolean);celeCheck(vales);
   flash('Sala '+sala+' · datos compartidos y al día.');
   renderData();if(ui.set&&!$('#setPane').contains(document.activeElement))renderSet();if(me==null)renderWho();if(ui.add&&!$('#addPane').contains(document.activeElement))renderAdd();
