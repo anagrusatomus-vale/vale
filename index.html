@@ -206,12 +206,6 @@ header h1{flex:1;display:flex}
 .bar .home{min-height:56px}
 .bar .home svg{color:inherit;width:48px;height:35px}
 .avail{margin:-6px 0 14px;font-size:15px}
-.ad{position:fixed;left:0;right:0;bottom:0;padding:6px 16px calc(6px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:3}
-.ad[hidden]{display:none}
-.ad div{width:min(448px,100%);height:50px;border:1.5px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13px}
-body.ads .bar{bottom:calc(62px + env(safe-area-inset-bottom));padding-bottom:10px}
-.ad{z-index:4}
-body.ads .wrap{padding-bottom:180px}
 .legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
 .legend span{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 7px}
 .legend svg{color:var(--acc)}
@@ -296,7 +290,6 @@ body.ads .wrap{padding-bottom:180px}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes bounce{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
 </style>
-<aside class="ad" id="ad" aria-label="Publicidad"><div>Espacio publicitario · ejemplo</div></aside>
 <nav class="bar" aria-label="Acciones"><div>
 <button id="openGana"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ganar</button>
 <button id="openGasta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>Gastar</button>
@@ -389,9 +382,9 @@ const MODE={gana:{t:'¿Qué has hecho?',go:'Pedir el vale',ask:'quiere ganar',pr
 const ls={get(k,d){try{const v=localStorage.getItem('vale.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('vale.'+k,JSON.stringify(v))}catch(e){}}};
 const fixCfg=c=>({names:Array.isArray(c?.names)?[...c.names]:[...DEF.names],gana:Array.isArray(c?.gana)?c.gana.map(a=>({...a})):structuredClone(DEF.gana),gasta:Array.isArray(c?.gasta)?c.gasta.map(a=>({...a})):Array.isArray(c?.acts)?c.acts.map(a=>({...a})):structuredClone(DEF.gasta),pareja:Array.isArray(c?.pareja)?c.pareja.map(a=>({...a})):structuredClone(DEF.pareja)});
 let cfg=fixCfg(null),vales=[],db=null,local=false;
-let noAds=ls.get('noads',false),me=ls.get('yo',null),pal=ls.get('pal','pinar'),font=ls.get('font','moderna'),sty=ls.get('sty','organico');
+let me=ls.get('yo',null),pal=ls.get('pal','pinar'),font=ls.get('font','moderna'),sty=ls.get('sty','organico');
 const FONTS=[{id:'moderna',n:'Moderna',f:'Sora'},{id:'geometrica',n:'Geométrica',f:'Outfit'},{id:'tecnica',n:'Técnica',f:'"Space Grotesk"'},{id:'editorial',n:'Editorial',f:'"Instrument Serif"'}];
-let ui={add:false,mode:'gana',sel:null,pts:0,note:'',other:'',neg:null,negPts:0,set:false,wipe:false,buy:false,rulOpen:false,bagOpen:false,histOpen:false,rankOpen:false,rul:{rot:0,spin:false,res:null,sent:false,list:[]}};
+let ui={add:false,mode:'gana',sel:null,pts:0,note:'',other:'',neg:null,negPts:0,set:false,wipe:false,rulOpen:false,bagOpen:false,histOpen:false,rankOpen:false,rul:{rot:0,spin:false,res:null,sent:false,list:[]}};
 const name=i=>cfg.names[i]||('Persona '+(i+1));
 const N=()=>Math.max(2,cfg.names.length);
 const ids=()=>[...Array(N()).keys()];
@@ -504,10 +497,6 @@ function renderSet(){
   <h3 class="lbl">Estilo gráfico</h3>
   <div class="stys">${STYLES.map(s=>`<button class="sty" data-a="sty" data-id="${s.id}" aria-pressed="${sty===s.id}"><i class="${s.id}">V!</i><span><b>${s.n}</b><small>${s.d}</small></span></button>`).join('')}</div>
   <p class="muted">La paleta, la tipografía y el estilo son de cada uno: personaliza tu Vale! sin cambiar el de los demás.</p>
-  <h3 class="lbl">Publicidad</h3>
-  ${noAds?`<p style="margin:0 0 10px">Sin publicidad. ¡Gracias por apoyar Vale!</p><button class="danger" data-a="ads">Volver a mostrarla (solo pruebas)</button>`
-  :ui.buy?`<div class="card"><p><b>Quitar publicidad · 2,99 €</b><br><span class="muted">Pago único. En este entorno de pruebas el pago es simulado y no se cobra nada.</span></p><div class="acts"><button class="yes" data-a="buy">Pagar 2,99 € (simulado)</button><button data-a="buyx">Cancelar</button></div></div>`
-  :`<button class="go" data-a="buyask" style="margin-top:0">Quitar publicidad · 2,99 €</button>`}
   <h3 class="lbl">Sala</h3>
   ${sb&&sala?`<p style="margin:0 0 10px">Código: <b>${esc(sala)}</b></p><button class="go" data-a="copyInv" style="margin-top:0">Invitar a esta sala</button><p class="muted">Para alguien que juega con vosotros.</p><button class="danger" data-a="copyApp">Invitar a otra persona a crear su sala</button><p class="muted">Empieza de cero, con su propia sala. No entra en la vuestra.</p><button class="danger" data-a="leave" style="margin-top:10px">Salir de esta sala</button>`:`<p class="muted" style="margin:0">Estás en modo local. <button class="danger" data-a="gReset" style="margin-top:10px">Crear una sala o unirme a una</button></p>`}
   <h3 class="lbl">Avisos</h3>
@@ -582,7 +571,7 @@ function applyHash(){if(me==null)return;const h=(location.hash||'').slice(1);if(
   show()}
 addEventListener('hashchange',applyHash);
 function show(){
-  $('#addSheet').hidden=!ui.add;$('#setSheet').hidden=!ui.set;$('#whoSheet').hidden=me!=null||ui.set||!$('#gateSheet').hidden;$('#rulSheet').hidden=!ui.rulOpen;$('#bagSheet').hidden=!ui.bagOpen;$('#histSheet').hidden=!ui.histOpen;$('#rankSheet').hidden=!ui.rankOpen;$('#ad').hidden=noAds;document.body.classList.toggle('ads',!noAds);
+  $('#addSheet').hidden=!ui.add;$('#setSheet').hidden=!ui.set;$('#whoSheet').hidden=me!=null||ui.set||!$('#gateSheet').hidden;$('#rulSheet').hidden=!ui.rulOpen;$('#bagSheet').hidden=!ui.bagOpen;$('#histSheet').hidden=!ui.histOpen;$('#rankSheet').hidden=!ui.rankOpen;
   if(ui.add)renderAdd();if(ui.set)renderSet();if(ui.rulOpen)renderRul();if(ui.bagOpen)renderBag();if(ui.histOpen)renderHist();if(ui.rankOpen)renderRankModal();if(me==null&&!ui.set)renderWho();
   navMark();if(routed&&!ui.add&&!ui.rulOpen&&!ui.bagOpen){routed=false;clearHash()}
   document.body.style.overflow=(ui.add||ui.set||ui.rulOpen||ui.bagOpen||ui.histOpen||ui.rankOpen||me==null||!$('#onb').hidden)?'hidden':'';
@@ -676,10 +665,6 @@ document.addEventListener('click',async e=>{
   if(a==='delP'){const i=N()-1;if(N()<=2||vales.some(v=>v.who===i))return;cfg.names=ids().slice(0,-1).map(name);if(me===i){me=null;ls.set('yo',null)}saveCfg();show();renderSet();return}
   if(a==='use'&&v){await put({...v,used:Date.now(),usedBy:me});if(ui.bagOpen)renderBag();return}
   if(a==='closeRul'){if(ui.rul.spin)return;ui.rulOpen=false;show();return}
-  if(a==='buyask'){ui.buy=true;renderSet();return}
-  if(a==='buyx'){ui.buy=false;renderSet();return}
-  if(a==='buy'){noAds=true;ui.buy=false;ls.set('noads',true);show();return}
-  if(a==='ads'){noAds=false;ls.set('noads',false);show();return}
   if(a==='closeAdd'){ui.add=false;show();return}
   if(a==='closeSet'){ui.set=false;ui.wipe=false;show();return}
   if(a==='ok'&&v){if(ui.neg===id&&ui.negPts!==Number(v.pts)){const o=ui.negPts;ui.neg=null;await put({...v,st:'oferta',offer:o,offBy:me,offAt:Date.now()});return}ui.neg=null;await put({...v,st:'ok',dec:Date.now(),by:me});return}
