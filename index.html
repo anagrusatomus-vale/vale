@@ -44,7 +44,7 @@ input,select{border:0;outline-offset:0}select{-webkit-appearance:none;appearance
 .lbl{font-size:14px;font-weight:600;color:var(--mute);margin:28px 0 10px;letter-spacing:-.005em}
 .muted{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.tsky i{opacity:.45}.pane .ico{background:var(--vid);box-shadow:var(--luz)}.odots i:not(.on){background:color-mix(in srgb,var(--ink) 20%,transparent)}</style>
+.tsky i{opacity:.45}.obox{background:var(--hoja)}#boot p{padding:10px 18px;border-radius:20px;background:var(--vid)}.turn span{color:var(--ink)}.pane :is(.danger:not(.sure),.addrow button),.pane>.chips .chip:not([aria-pressed=true]){background:var(--vid);box-shadow:var(--luz)}.pane .ico{background:var(--vid);box-shadow:var(--luz)}.odots i:not(.on){background:color-mix(in srgb,var(--ink) 20%,transparent)}</style>
 </head>
 <body>
 <div id="fondo" aria-hidden="true"></div>
@@ -74,7 +74,7 @@ header h1{flex:1;display:flex}
 .sc.top .n{font-size:56px}.sc.top .n.l3{font-size:48px}.sc.top .n.l4{font-size:38px}
 .sc.top .prog{background:color-mix(in srgb,var(--on) 22%,transparent);margin-top:16px}.sc.top .prog i{background:var(--on)}
 @keyframes hTw{0%,100%{transform:scale(.6);opacity:.55}50%{transform:scale(1.1);opacity:1}}
-.diff{margin:12px 0 0;font-size:14px;color:var(--mute);text-align:center;padding:0 8px;line-height:1.4}
+.diff,#status:not(:empty){width:fit-content;max-width:100%;margin:12px auto 0;font-size:14px;color:var(--mute);text-align:center;padding:7px 16px;line-height:1.4;border-radius:18px;background:var(--vid)}#status:not(:empty){font-size:12px;padding:5px 14px}
 .homebtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
 .hb{display:flex;align-items:center;gap:12px;background:var(--vid);border-radius:var(--r1);padding:12px 16px;min-height:62px;font-weight:600;font-size:15px;line-height:1.3;text-align:left}
 .hb svg{color:var(--acc);flex:none}.hb small{display:block;font-weight:400;color:var(--mute);font-size:12px}
@@ -114,7 +114,7 @@ header h1{flex:1;display:flex}
 
 /* Sombra ligera y muy difuminada detrás de cada masa; en oscuro separa el tono, más claro que el fondo */
 /* Cristal. El fondo ya está desenfocado, así que a las tarjetas les basta con ser translúcidas; solo desenfoca lo que flota sobre otro contenido (menú, hojas, pie) */
-:root{--r1:24px;--r2:16px;--mute:color-mix(in srgb,var(--ink) 78%,transparent)!important;--vid:light-dark(rgb(255 255 255 / .66),rgb(255 255 255 / .075));--hoja:light-dark(rgb(255 255 255 / .5),color-mix(in srgb,var(--bg) 58%,transparent));--campo:light-dark(color-mix(in srgb,var(--acc) 13%,rgb(255 255 255 / .3)),rgb(255 255 255 / .1))!important;--tono:light-dark(color-mix(in srgb,var(--acc) 13%,rgb(255 255 255 / .4)),color-mix(in srgb,var(--acc) 17%,transparent))
+:root{--r1:24px;--r2:16px;--mute:color-mix(in srgb,var(--ink) 78%,transparent)!important;--vid:light-dark(rgb(255 255 255 / .74),color-mix(in srgb,var(--bg) 52%,rgb(255 255 255 / .1)));--hoja:light-dark(rgb(255 255 255 / .62),color-mix(in srgb,var(--bg) 68%,transparent));--campo:light-dark(color-mix(in srgb,var(--acc) 13%,rgb(255 255 255 / .3)),rgb(255 255 255 / .1))!important;--tono:light-dark(color-mix(in srgb,var(--acc) 13%,rgb(255 255 255 / .4)),color-mix(in srgb,var(--acc) 17%,transparent))
 ;--luz:inset 0 2px 5px light-dark(rgb(255 255 255 / .75),rgb(255 255 255 / .1)),inset 0 -8px 18px light-dark(rgb(255 255 255 / .28),rgb(255 255 255 / .03));--sh:var(--luz),0 10px 30px light-dark(color-mix(in srgb,var(--ink) 9%,transparent),rgb(0 0 0 / .2));--brillo:inset 0 2px 6px rgb(255 255 255 / .34),inset 0 -10px 18px rgb(255 255 255 / .1),0 8px 22px color-mix(in srgb,var(--acc) 26%,transparent)}
 #fondo{position:fixed;inset:0;height:100lvh;z-index:-1;pointer-events:none;background:var(--img,none) center/cover}
 @media (prefers-reduced-transparency:reduce){:root{--vid:var(--card);--hoja:var(--bg)}.pane,.cbox,.bar>div{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
@@ -175,7 +175,7 @@ header h1{flex:1;display:flex}
 .foot::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:light-dark(color-mix(in srgb,var(--cielo,var(--bg)) 22%,rgb(255 255 255 / .92)),color-mix(in srgb,var(--bg) 90%,transparent));-webkit-mask:linear-gradient(transparent,#000 26px);mask:linear-gradient(transparent,#000 26px)}
 .foot .go{margin-top:0}
 .foot .sec{min-height:48px;background:none;font-weight:700;color:var(--mute)}
-.alert{box-shadow:var(--sh);width:100%;margin-top:14px;display:flex;align-items:center;gap:14px;text-align:left;background:var(--tono);color:var(--ink);border-radius:var(--r1);padding:12px 16px;min-height:62px;font-weight:600;line-height:1.35}.alert>svg{color:var(--acc)}
+.alert{box-shadow:var(--sh);width:100%;margin-top:14px;display:flex;align-items:center;gap:14px;text-align:left;background:linear-gradient(var(--tono),var(--tono)),var(--vid);color:var(--ink);border-radius:var(--r1);padding:12px 16px;min-height:62px;font-weight:600;line-height:1.35}.alert>svg{color:var(--acc)}
 .alert span:nth-child(2){flex:1}
 .alert small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 .badge2{min-width:34px;height:34px;border-radius:12px;background:var(--acc);color:var(--on);display:grid;place-items:center;font-size:15px;font-weight:700}
@@ -275,21 +275,21 @@ header h1{flex:1;display:flex}
 .giro{align-self:center;display:flex;align-items:center;gap:6px;margin-top:8px;min-height:44px;padding:4px 16px 4px 12px;border-radius:999px;background:var(--tin);color:var(--fon);font-size:15px;font-weight:700;white-space:nowrap}
 .solo-voz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Bajo el medidor, solo lo que él no cuenta: cómo volver al equilibrio */
-:root[data-bal] #diff{margin:12px 0 0}
-:root[data-bal=igual] #diff{margin:0}
+:root[data-bal] #diff{margin:12px auto 0}
+:root[data-bal=igual] #diff{margin:0;padding:0}
 /* La ruleta es la acción de la portada; el histórico, un acceso discreto a su lado */
 :root[data-bal] .homebtns{grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:14px}
 :root[data-bal] #rulHome{min-height:76px;padding:12px 20px;gap:14px;border-radius:24px;font-family:var(--fh);font-size:20px;line-height:1.25;letter-spacing:-.02em}
 :root[data-bal] #rulHome svg{width:42px;height:42px}:root[data-bal] #rulHome small{font-family:var(--fb);font-size:14px;letter-spacing:0;margin-top:1px}
 :root[data-bal] #rulHome.lista{box-shadow:var(--brillo)}
-:root[data-bal] .homebtns [data-a=openHist]{flex-direction:column;justify-content:center;gap:3px;min-height:80px;padding:8px 10px;background:none;box-shadow:none;-webkit-mask:none;mask:none;font-size:13px;font-weight:600;color:var(--mute)}
+:root[data-bal] .homebtns [data-a=openHist]{flex-direction:column;justify-content:center;gap:3px;min-height:76px;padding:8px 12px;border-radius:24px;background:var(--vid);-webkit-mask:none;mask:none;font-size:13px;font-weight:600;color:var(--mute)}
 :root[data-bal] .homebtns [data-a=openHist] svg{width:22px;height:22px;color:inherit}:root[data-bal] .homebtns [data-a=openHist] small{display:none}
 @media not ((orientation:landscape) and (min-width:560px)){
 /* La balanza ocupa el alto libre: no queda hueco sobre el menú */
 :root[data-bal] main.wrap{min-height:100vh;min-height:100dvh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 :root[data-bal] main.wrap>*{flex:none}
 :root[data-bal] #rank{flex:1 0 auto;grid-template-rows:minmax(0,1fr)}
-:root[data-bal] #status{margin:10px 0 0;text-align:center;font-size:12px}
+:root[data-bal] #status{margin:10px auto 0}
 }
 @media (orientation:landscape) and (min-width:560px){.bcard{height:clamp(300px,calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),600px)}}
 .sorc{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:270px;border-radius:28px;background:var(--tono);padding:20px;text-align:center;color:var(--ink)}.sorc.on{background:var(--vid);box-shadow:var(--sh)}
@@ -466,13 +466,16 @@ const oscuro=()=>{const t=document.documentElement.dataset.theme;return t?t==='d
 let fondoK='';
 function pintaFondo(){try{const p=ICOL[palEf()]?palEf():'pinar',o=oscuro(),k=p+o;if(k===fondoK)return;fondoK=k;
   const W=160,H=346,hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mz=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),[,a,b,n]=ICOL[p].map(hx),B=[255,255,255],N=[0,0,0];
-  const base=o?mz(n,N,.5):mz(a,B,.87),A=o?mz(a,n,.74):mz(a,B,.63),P=o?mz(b,n,.85):mz(b,B,.5),L=o?mz(a,n,.64):mz(a,B,.96),S=o?mz(n,N,.72):mz(a,B,.7);
+  // Luces casi blancas y sombras del propio color: el contraste sale de la imagen, no de oscurecer la pantalla
+  const base=o?mz(n,N,.62):mz(a,B,.8),A=o?mz(a,n,.42):mz(a,B,.3),P=o?mz(b,n,.55):mz(b,B,.14),L=o?mz(a,n,.2):mz(a,B,.98),S=o?mz(n,N,.88):mz(a,n,.16);
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),d=g.createImageData(W,H),ss=(x,y,t)=>{t=Math.min(1,Math.max(0,(t-x)/(y-x)));return t*t*(3-2*t)};
   for(let y=0,q=0;y<H;y++)for(let x=0;x<W;x++,q+=4){let u=x/W*1.5,v=y/W*1.5;
     // Pliegues: se deforma el plano tres veces y se colorea por franjas
     for(let i=1;i<4;i++){const u0=u;u+=.42/i*Math.sin(i*1.5*v+1.7+i);v+=.36/i*Math.sin(i*1.7*u0+.6*i)}
     const f=Math.sin(1.9*u+1.1*v),h=Math.sin(1.3*v-2.1*u+1.9),r=Math.sin(3.1*u-1.4*v+.4);
-    const wa=ss(-.1,1,f)*.95;let C=mz(base,A,wa);C=mz(C,P,ss(.05,.9,h)*.95*(1-wa)**1.6);C=mz(C,S,ss(.1,1,-f)*.6);C=mz(C,L,ss(.45,1,r)*(o?.35:.8));
+    const wa=ss(-.05,.75,f),wp=ss(.1,.8,h)*(1-wa)**1.3;let C=mz(base,A,wa);C=mz(C,P,wp);C=mz(C,S,ss(.72,1,f)*(o?.25:.5)+(o?ss(.1,.9,-f)*.7*(1-wp):0));C=mz(C,L,ss(.35,.95,r)*(o?.55:.92));
+    C=mz(C,o?S:L,ss(1,.1,Math.hypot(x/W*1.15,y/H*4.6))*(o?.6:.88)); // claro bajo el logo, para que destaque
+   
     const z=Math.random()-.5;d.data[q]=C[0]+z;d.data[q+1]=C[1]+z;d.data[q+2]=C[2]+z;d.data[q+3]=255}
   g.putImageData(d,0,0);const z=[0,0,0];for(let x=0;x<W;x++)for(let i=0;i<3;i++)z[i]+=d.data[x*4+i]/W;
   const D=document.documentElement.style,t='#'+z.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
