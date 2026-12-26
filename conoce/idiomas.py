@@ -58,7 +58,7 @@ T=[
 ('Vale! no reparte tareas, reparte tiempo libre', 'Vale! doesn’t share out chores, it shares free time', 'Vale! ne partage pas les tâches, mais le temps libre'),
 ('Así de sencillo: tres toques y listo', 'It’s this simple: three taps and done', 'Aussi simple que ça : trois touches et voilà'),
 ('Otras apps cuentan quién friega más. Vale! cuida que los dos tengáis un rato para vosotros, sobre todo si hay niños en casa.', 'Other apps count who does more dishes. Vale! makes sure you both get time for yourselves, especially with children at home.', 'D’autres apps comptent qui fait le plus de vaisselle. Vale! veille à ce que chacun ait du temps pour soi, surtout avec des enfants à la maison.'),
-('Una ruleta al día que propone un plan para los dos', 'A daily wheel that suggests a plan for two', 'Une roue par jour qui propose une idée à deux'),
+('Una ruleta al día que suma o resta puntos', 'A daily wheel that adds or takes away points', 'Une roue par jour qui ajoute ou retire des points'),
 ('Más rato, más puntos: una hora no cuenta como un día', 'More time, more points: an hour isn’t a whole day', 'Plus de temps, plus de points : une heure n’est pas une journée'),
 ('Y cuenta más si la otra persona se queda con los peques', 'It counts more if the other one looks after the kids', 'Et cela compte plus si l’autre garde les enfants'),
 ('aria-label="Medidor de equilibrio"','aria-label="Balance gauge"','aria-label="Jauge d’équilibre"'),
