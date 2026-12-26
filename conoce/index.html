@@ -180,7 +180,7 @@ main{overflow-x:clip}
   </div>
   <div class="prueba vidrio sube">
     <div><h3>Cada día, un reto sorpresa</h3><p>Una tarea al azar que ese día vale el doble. Tocad el regalo para ver uno.</p>
-      <ul class="mas"><li><svg data-i="otra"></svg>Ranking semanal y rachas entre hermanos</li><li><svg data-i="corazon"></svg>Modo para menores, con PIN de adulto</li></ul></div>
+      <ul class="mas"><li><svg data-i="basura"></svg>Sacar la basura, 2 puntos. Los deberes, 3. Vosotros decidís</li><li><svg data-i="otra"></svg>Ranking semanal y rachas entre hermanos</li><li><svg data-i="corazon"></svg>Modo para menores, con PIN de adulto</li></ul></div>
     <div class="toca"><button class="sor" id="sor" aria-live="polite"><svg data-i="regalo" data-s="76"></svg><span>Toca para destaparlo</span></button></div>
   </div>
 </section>
@@ -192,7 +192,7 @@ main{overflow-x:clip}
     <div>
       <div class="para sube"><svg data-i="corazon" data-s="30"></svg>Para parejas</div>
       <h2 class="sube">Tú al gimnasio, los puntos para Luis</h2>
-      <p class="lead sube">Sin ranking y sin lista de tareas. Cuando una persona se toma un rato para sí, la otra gana esos puntos. Así el tiempo libre se reparte.</p>
+      <p class="lead sube">Sin ranking y sin lista de tareas. Cuando una persona se toma un rato para sí, la otra gana esos puntos. Así el tiempo libre se reparte. ¿Hoy no te apetece sacar la basura? 2 puntos para Luis.</p>
       <div class="pasos vidrio sube">
         <button aria-pressed="true"><i><svg data-i="gym"></svg></i><span><b>Ana elige su plan</b><span>Gimnasio, 5 puntos.</span></span></button>
         <button aria-pressed="false"><i><svg data-i="mensaje"></svg></i><span><b>Luis dice «¡Vale!» o negocia</b><span>Si acepta, los 5 puntos pasan a ser suyos.</span></span></button>
@@ -209,7 +209,7 @@ main{overflow-x:clip}
         <path d="M130 14l7 13h-14z" fill="currentColor"/><g id="punto"><circle cx="130" cy="22" r="17" fill="#fff"/><circle id="nucleo" cx="130" cy="22" r="11"/></g>
         <text id="num" x="130" y="132" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-family="Sora,sans-serif" font-weight="700" font-size="64">0</text></svg>
       <div class="saldo"><div>Ana<b id="sa">0</b></div><div>Luis<b id="sl">0</b></div></div>
-      <button class="btn suave" data-m5="-5">Ana va al gimnasio</button><button class="btn suave" data-m5="6">Luis sale en bici</button>
+      <button class="btn suave" data-m5="-5">Ana va al gimnasio</button><button class="btn suave" data-m5="6">Luis sale en bici</button><button class="btn suave" data-m5="-2">Ana no saca la basura</button>
       <p id="dice" role="status" style="margin:0"></p>
     </div>
   </div>
@@ -272,6 +272,7 @@ main{overflow-x:clip}
 const $=s=>document.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],quieto=matchMedia('(prefers-reduced-motion:reduce)');
 // Iconos de la app (los mismos trazos que ICONS en ../index.html)
 const IC={
+basura:'<path d="M5.5 7l1 12.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1L18.5 7M3.8 7h16.4M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/><path class="g" d="M10 11l.3 5.5M14 11l-.3 5.5"/>',
 sol:'<path d="M12 7.4a4.6 4.6 0 1 1-.01 0M12 2.3v1.9M12 19.8v1.9M2.3 12h1.9M19.8 12h1.9M5.1 5.1l1.4 1.4M17.5 17.5l1.4 1.4M5.1 18.9l1.4-1.4M17.5 6.5l1.4-1.4"/><path class="g" d="M10.2 12.7a2.3 2.3 0 0 0 3.6 0"/>',
 luna:'<path d="M20 14.5A8.5 8.5 0 1 1 10 3.8a6.8 6.8 0 0 0 10 10.7z"/><path class="g" d="M15.5 4h4l-4 4.5h4"/>',
 amigos:'<path d="M8 4.2a3.5 3.5 0 1 1-.01 0M2.3 20c0-4.2 2-6.3 5.7-6.3s5.7 2.1 5.7 6.3"/><path class="g" d="M15 4.5a3.5 3.5 0 1 1 0 6.5M17 13.9c3 .4 4.7 2.5 4.7 6.1"/>',
@@ -357,8 +358,8 @@ b.onclick=()=>document.startViewTransition&&!quieto.matches?document.startViewTr
 {const s=$('#idioma'),v=s.value;s.onchange=()=>{location.href=s.value+($('nav a.aqui')?.hash||'')};addEventListener('pageshow',()=>s.value=v)}
 
 // Reto sorpresa
-{const T=[['Sacar al perro','perro',2],['Hacer los deberes','libro',3],['Ordenar el cuarto','limpiar',2],['Ayudar en la cocina','cocina',3]];let n=0;const b=$('#sor');
-b.onclick=()=>{const [t,i,p]=T[n++%4];b.classList.remove('ya');void b.offsetWidth;b.classList.add('ya');b.innerHTML=`<svg class="tz" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg><span>${t}</span><small>Hoy vale ${p*2} puntos en vez de ${p}</small>`}}
+{const T=[['Sacar la basura','basura',2],['Sacar al perro','perro',2],['Hacer los deberes','libro',3],['Ordenar el cuarto','limpiar',2],['Ayudar en la cocina','cocina',3]];let n=0;const b=$('#sor');
+b.onclick=()=>{const [t,i,p]=T[n++%5];b.classList.remove('ya');void b.offsetWidth;b.classList.add('ya');b.innerHTML=`<svg class="tz" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg><span>${t}</span><small>Hoy vale ${p*2} puntos en vez de ${p}</small>`}}
 
 // Medidor: 0 arriba, a la izquierda en verde si Ana gana y a la derecha en rojo si pierde
 {let v=0;const sg=n=>n>0?'+'+n:n<0?'−'+-n:'0',G='#45F0A0',P='#FF8590';

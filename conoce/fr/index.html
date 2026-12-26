@@ -181,7 +181,7 @@ main{overflow-x:clip}
   </div>
   <div class="prueba vidrio sube">
     <div><h3>Chaque jour, un défi surprise</h3><p>Une tâche au hasard qui compte double ce jour-là. Touchez le cadeau pour en voir un.</p>
-      <ul class="mas"><li><svg data-i="otra"></svg>Classement de la semaine et séries entre frères et sœurs</li><li><svg data-i="corazon"></svg>Mode pour les mineurs, avec PIN adulte</li></ul></div>
+      <ul class="mas"><li><svg data-i="basura"></svg>Sortir les poubelles, 2 points. Les devoirs, 3. À vous de décider</li><li><svg data-i="otra"></svg>Classement de la semaine et séries entre frères et sœurs</li><li><svg data-i="corazon"></svg>Mode pour les mineurs, avec PIN adulte</li></ul></div>
     <div class="toca"><button class="sor" id="sor" aria-live="polite"><svg data-i="regalo" data-s="76"></svg><span>Touchez pour découvrir</span></button></div>
   </div>
 </section>
@@ -193,7 +193,7 @@ main{overflow-x:clip}
     <div>
       <div class="para sube"><svg data-i="corazon" data-s="30"></svg>Pour les couples</div>
       <h2 class="sube">Vous au sport, les points pour Luis</h2>
-      <p class="lead sube">Ni classement ni liste de tâches. Quand l’un prend du temps pour soi, l’autre gagne ces points. Le temps libre se partage.</p>
+      <p class="lead sube">Ni classement ni liste de tâches. Quand l’un prend du temps pour soi, l’autre gagne ces points. Le temps libre se partage. Pas envie de sortir les poubelles ce soir ? 2 points pour Luis.</p>
       <div class="pasos vidrio sube">
         <button aria-pressed="true"><i><svg data-i="gym"></svg></i><span><b>Ana choisit son activité</b><span>Salle de sport, 5 points.</span></span></button>
         <button aria-pressed="false"><i><svg data-i="mensaje"></svg></i><span><b>Luis dit « OK ! » ou négocie</b><span>S’il accepte, les 5 points sont à lui.</span></span></button>
@@ -210,7 +210,7 @@ main{overflow-x:clip}
         <path d="M130 14l7 13h-14z" fill="currentColor"/><g id="punto"><circle cx="130" cy="22" r="17" fill="#fff"/><circle id="nucleo" cx="130" cy="22" r="11"/></g>
         <text id="num" x="130" y="132" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-family="Sora,sans-serif" font-weight="700" font-size="64">0</text></svg>
       <div class="saldo"><div>Ana<b id="sa">0</b></div><div>Luis<b id="sl">0</b></div></div>
-      <button class="btn suave" data-m5="-5">Ana va à la salle de sport</button><button class="btn suave" data-m5="6">Luis part à vélo</button>
+      <button class="btn suave" data-m5="-5">Ana va à la salle de sport</button><button class="btn suave" data-m5="6">Luis part à vélo</button><button class="btn suave" data-m5="-2">Ana ne sort pas les poubelles</button>
       <p id="dice" role="status" style="margin:0"></p>
     </div>
   </div>
@@ -273,6 +273,7 @@ main{overflow-x:clip}
 const $=s=>document.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],quieto=matchMedia('(prefers-reduced-motion:reduce)');
 // Iconos de la app (los mismos trazos que ICONS en ../index.html)
 const IC={
+basura:'<path d="M5.5 7l1 12.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1L18.5 7M3.8 7h16.4M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/><path class="g" d="M10 11l.3 5.5M14 11l-.3 5.5"/>',
 sol:'<path d="M12 7.4a4.6 4.6 0 1 1-.01 0M12 2.3v1.9M12 19.8v1.9M2.3 12h1.9M19.8 12h1.9M5.1 5.1l1.4 1.4M17.5 17.5l1.4 1.4M5.1 18.9l1.4-1.4M17.5 6.5l1.4-1.4"/><path class="g" d="M10.2 12.7a2.3 2.3 0 0 0 3.6 0"/>',
 luna:'<path d="M20 14.5A8.5 8.5 0 1 1 10 3.8a6.8 6.8 0 0 0 10 10.7z"/><path class="g" d="M15.5 4h4l-4 4.5h4"/>',
 amigos:'<path d="M8 4.2a3.5 3.5 0 1 1-.01 0M2.3 20c0-4.2 2-6.3 5.7-6.3s5.7 2.1 5.7 6.3"/><path class="g" d="M15 4.5a3.5 3.5 0 1 1 0 6.5M17 13.9c3 .4 4.7 2.5 4.7 6.1"/>',
@@ -358,8 +359,8 @@ b.onclick=()=>document.startViewTransition&&!quieto.matches?document.startViewTr
 {const s=$('#idioma'),v=s.value;s.onchange=()=>{location.href=s.value+($('nav a.aqui')?.hash||'')};addEventListener('pageshow',()=>s.value=v)}
 
 // Reto sorpresa
-{const T=[['Sortir le chien','perro',2],['Faire les devoirs','libro',3],['Ranger la chambre','limpiar',2],['Aider en cuisine','cocina',3]];let n=0;const b=$('#sor');
-b.onclick=()=>{const [t,i,p]=T[n++%4];b.classList.remove('ya');void b.offsetWidth;b.classList.add('ya');b.innerHTML=`<svg class="tz" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg><span>${t}</span><small>Aujourd’hui, ${p*2} points au lieu de ${p}</small>`}}
+{const T=[['Sortir les poubelles','basura',2],['Sortir le chien','perro',2],['Faire les devoirs','libro',3],['Ranger la chambre','limpiar',2],['Aider en cuisine','cocina',3]];let n=0;const b=$('#sor');
+b.onclick=()=>{const [t,i,p]=T[n++%5];b.classList.remove('ya');void b.offsetWidth;b.classList.add('ya');b.innerHTML=`<svg class="tz" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg><span>${t}</span><small>Aujourd’hui, ${p*2} points au lieu de ${p}</small>`}}
 
 // Medidor: 0 arriba, a la izquierda en verde si Ana gana y a la derecha en rojo si pierde
 {let v=0;const sg=n=>n>0?'+'+n:n<0?'−'+-n:'0',G='#45F0A0',P='#FF8590';
