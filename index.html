@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" id="favIcon">
 <meta name="theme-color" content="#0F2350">
 <link rel="manifest" href="manifest.json">
-<meta name="claude:search" content="Prototipo de app móvil para dos personas, ya sean pareja, amigos o compañeros de piso: se ganan puntos echando una mano, como poner lavadoras o hacer la compra, y se gastan en ocio. Cada vale lo valida la otra persona. Incluye una ruleta de planes para dos, saldo de cada uno, historial y paletas y tipografías para personalizar. Es como un banco de favores o contador de puntos compartido.">
+<meta name="claude:search" content="Prototipo de app móvil para dos personas, ya sean pareja, amigos o compañeros de piso: se ganan puntos echando una mano, como poner lavadoras o hacer la compra, y se gastan en ocio. Cada vale lo valida la otra persona. Incluye una ruleta diaria que suma o resta puntos, saldo de cada uno, historial y paletas y tipografías para personalizar. Es como un banco de favores o contador de puntos compartido.">
 <script>/* Colores elegidos en este móvil, antes de pintar nada */try{Object.assign(document.documentElement.dataset,JSON.parse(localStorage.getItem('vale.aspecto')||'{}'))}catch(e){}</script>
 <link href="fonts/fuentes.css" rel="stylesheet">
 <style>
@@ -174,7 +174,7 @@ header h1{flex:1;display:flex}
 .foot{position:sticky;bottom:0;z-index:1;margin:10px -16px 0;padding:22px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px}
 .foot::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:light-dark(color-mix(in srgb,var(--cielo,var(--bg)) 22%,rgb(255 255 255 / .92)),color-mix(in srgb,var(--bg) 90%,transparent));-webkit-mask:linear-gradient(transparent,#000 26px);mask:linear-gradient(transparent,#000 26px)}
 .foot .go{margin-top:0}
-.foot .sec{min-height:48px;background:none;font-weight:700;color:var(--mute)}
+.foot .sec{min-height:48px;background:none;font-weight:700;color:var(--mute)}.pane>.sec{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:14px;padding:0 18px;border-radius:999px;background:var(--vid);box-shadow:var(--luz);font-weight:600;font-size:15px;color:var(--ink)}
 .alert{box-shadow:var(--sh);width:100%;margin-top:14px;display:flex;align-items:center;gap:14px;text-align:left;background:linear-gradient(var(--tono),var(--tono)),var(--vid);color:var(--ink);border-radius:var(--r1);padding:12px 16px;min-height:62px;font-weight:600;line-height:1.35}.alert>svg{color:var(--acc)}
 .alert span:nth-child(2){flex:1}
 .alert small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
@@ -279,7 +279,7 @@ header h1{flex:1;display:flex}
 .marc>.toca{background:color-mix(in srgb,var(--gan) 18%,transparent)}.marc>.toca b{color:var(--gan)}
 #diff button{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:44px;padding:8px 14px 8px 18px;border-radius:99px;background:var(--vid);box-shadow:var(--luz);color:var(--ink);font-size:15px;line-height:1.3;text-align:left}#diff button i{font-style:normal;color:var(--mute)}#diff button i::before{content:"· "}#diff button svg{flex:none;color:var(--acc)}
 #diff:has(button){padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask:none;mask:none}.acts .yes2{flex-basis:100%}.acts .yes2~button{flex-basis:40%}
-.wplan .tz,.wplan .tz .g{stroke:currentColor}.dur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dur .chip{padding:0 4px;font-size:14px;justify-content:center;text-align:center}
+.dur{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dur .chip{padding:0 4px;font-size:14px;justify-content:center;text-align:center}
 /* La ruleta es la acción de la portada; el histórico, un acceso discreto a su lado */
 :root[data-bal] .homebtns{grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:14px}
 :root[data-bal] #rulHome{min-height:76px;padding:12px 20px;gap:14px;border-radius:24px;font-family:var(--fh);font-size:20px;line-height:1.25;letter-spacing:-.02em}
@@ -415,8 +415,8 @@ const MODE={gana:{t:'¿Qué has hecho?',go:'Pedir el vale',ask:'quiere ganar',pr
 
 const ls={get(k,d){try{const v=localStorage.getItem('vale.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('vale.'+k,JSON.stringify(v))}catch(e){}}};
 // ===== Perfiles de sala =====
-// pareja: lo que gasta una persona lo gana la otra (suma cero, sin ranking). La ruleta no da puntos: propone un plan para los dos.
-// Las tiradas antiguas (t:'ruleta') siguen contando en la balanza, para no cambiar el saldo de las salas que ya existen.
+// pareja: lo que gasta una persona lo gana la otra (suma cero, sin ranking). La ruleta también mueve la balanza: lo que gana quien gira lo pierde la otra.
+// Los vales con rul salieron de la ruleta de planes, ya retirada: no dan puntos y los guardados se pueden usar.
 // familia: compiten los hijos; los validadores (cfg.val) no puntúan ni salen en el ranking.
 // piso: valida todo el mundo menos quien pide; a las 48 horas el silencio cuenta como un sí.
 // null: sala anterior a los perfiles, sigue con las reglas de siempre hasta que alguien elija.
@@ -455,7 +455,6 @@ const HPLAN={monte:4,tarde_libre:4,amigos:4}; // lo que dura normalmente cada pl
 const peso=h=>(DUR.find(d=>d[0]===h)||DUR[1])[2];
 const horasDe=id=>HPLAN[id]||2;
 function ptsRato(){const x=cfg.gasta.find(x=>x.id===ui.sel),p=x?Number(x.p)||0:5;return Math.min(99,Math.ceil(p*peso(ui.h)/peso(horasDe(ui.sel))*(ui.peq?1.5:1)))}
-const planes=()=>cfg.pareja.length>1?cfg.pareja:DEF.pareja; // lo que puede salir en la ruleta de pareja
 // Horas libres de esta semana. Los vales sin duración (versiones anteriores) cuentan como 2 horas y se marcan con ≈
 function horas(i){const L=vales.filter(v=>v.st==='ok'&&cnt(v)&&kind(v)==='gasta'&&v.who===i&&tv(v)>=weekStart());return (L.some(v=>!v.h)?'≈':'')+L.reduce((s,v)=>s+(Number(v.h)||2),0)+' h'}
 const kind=v=>v.t==='gasta'?'gasta':v.t==='pareja'?'pareja':v.t==='ruleta'?'ruleta':'gana';
@@ -720,7 +719,7 @@ function renderAdd(){
 }
 
 function actList(k,title){
-  return `<h3 class="lbl">${title}</h3><div class="alist">${(k==='pareja'?planes():cfg[k]).map(x=>`<div class="arow"><b>${esc(x.n)}</b>${k==='pareja'?'':`<div class="step"><button data-a="am" data-k="${k}" data-id="${esc(x.id)}" aria-label="Restar un punto a ${esc(x.n)}">−</button><span class="num">${esc(x.p)}</span><button data-a="ap" data-k="${k}" data-id="${esc(x.id)}" aria-label="Sumar un punto a ${esc(x.n)}">+</button></div>`}${pf()==='familia'&&cfg.val.length>1?`<button class="chip" data-a="dos" data-k="${k}" data-id="${esc(x.id)}" aria-pressed="${!!x.dos}">Los dos</button>`:''}${k==='pareja'&&planes().length<3?'':`<button class="del" data-a="adel" data-k="${k}" data-id="${esc(x.id)}" aria-label="Quitar ${esc(x.n)}">${X}</button>`}</div>`).join('')}</div>
+  return `<h3 class="lbl">${title}</h3><div class="alist">${cfg[k].map(x=>`<div class="arow"><b>${esc(x.n)}</b><div class="step"><button data-a="am" data-k="${k}" data-id="${esc(x.id)}" aria-label="Restar un punto a ${esc(x.n)}">−</button><span class="num">${esc(x.p)}</span><button data-a="ap" data-k="${k}" data-id="${esc(x.id)}" aria-label="Sumar un punto a ${esc(x.n)}">+</button></div>${pf()==='familia'&&cfg.val.length>1?`<button class="chip" data-a="dos" data-k="${k}" data-id="${esc(x.id)}" aria-pressed="${!!x.dos}">Los dos</button>`:''}<button class="del" data-a="adel" data-k="${k}" data-id="${esc(x.id)}" aria-label="Quitar ${esc(x.n)}">${X}</button></div>`).join('')}</div>
   <div class="addrow"><input class="inp" id="new_${k}" placeholder="Nueva actividad" maxlength="30" aria-label="Nueva actividad"><button data-a="aadd" data-k="${k}">Añadir</button></div>`;
 }
 
@@ -809,7 +808,7 @@ function partHTML(){
   return `<h3 class="lbl">Participantes</h3>
   <div class="plist">${todos().map(i=>`<div class="prow"><input class="inp" id="nm_${i}" value="${esc(name(i))}" aria-label="Nombre de la persona ${i+1}" maxlength="20">${fam&&!esNino(i)?`<button class="chip nino" data-a="rol" data-id="${i}" aria-pressed="${esVal(i)}">${esVal(i)?'✓ Valida':'Valida'}</button>`:''}${fuera(i)?`<button class="chip nino" data-a="lejos" data-id="${i}" aria-pressed="${cfg.lejos.includes(i)}">${cfg.lejos.includes(i)?'✓ De viaje':'De viaje'}</button>`:''}${(pf()?fam&&!esVal(i):sb&&sala)&&(i!==me||esNino(i))?`<button class="chip nino" data-a="kidT" data-id="${i}" aria-pressed="${esNino(i)}">${esNino(i)?'✓ Menor':'Menor'}</button>`:''}${puedeQuitar(i)?`<button class="del" data-a="delP" data-id="${i}" ${ui.quita===i?'style="width:auto;color:#B3261E;font-weight:700"':''} aria-label="Quitar a ${esc(name(i))}">${ui.quita===i?'¿Quitar?':X}</button>`:''}</div>`).join('')}</div>
   ${N()<8&&pf()!=='pareja'?`<div class="addrow"><button data-a="addP" style="flex:1">${fam?'+ Añadir hijo o hija':'+ Añadir participante'}</button></div>`:''}
-  <p class="muted">${pf()==='pareja'?'Los puntos que gasta una persona los gana la otra. La ruleta propone un plan para los dos y no mueve la balanza.':fam?'Quien valida no suma puntos ni sale en el ranking. Los demás compiten entre sí.':pf()==='piso'?'Validan todos menos quien pide el vale. A las 48 horas sin respuesta cuenta como un sí. Marca «De viaje» a quien no esté y no habrá que esperarle.':'Todos compiten a la vez. Cualquier otro participante puede validar un vale.'}</p>
+  <p class="muted">${pf()==='pareja'?'Los puntos que gasta una persona los gana la otra. La ruleta del día también mueve la balanza.':fam?'Quien valida no suma puntos ni sale en el ranking. Los demás compiten entre sí.':pf()==='piso'?'Validan todos menos quien pide el vale. A las 48 horas sin respuesta cuenta como un sí. Marca «De viaje» a quien no esté y no habrá que esperarle.':'Todos compiten a la vez. Cualquier otro participante puede validar un vale.'}</p>
   ${pf()&&pf()!=='pareja'&&cfg.baja.length?`<p class="muted">Ya no participan:</p><div class="chips">${cfg.baja.map(i=>`<button class="chip" data-a="vuelve" data-id="${i}">+ ${esc(name(i))}</button>`).join('')}</div>`:''}
   ${fam||(!pf()&&sb&&sala)?`<p class="muted">Marca «Menor» en los niños y niñas. En su móvil no habrá ruleta ni textos libres, y los ajustes de la sala pedirán un PIN de adulto.</p>${cfg.pin?`<button class="danger" data-a="pinNew">Cambiar el PIN de adulto</button>`:''}`:''}`}
 function renderSet(){
@@ -818,7 +817,7 @@ function renderSet(){
   <h3 class="lbl" style="margin-top:0">Perfil de la sala</h3>
   ${pf()?`<div class="perf">${icon(PERF[pf()].i)}<span>${PERF[pf()].n}<small>${PERF[pf()].d}</small></span></div><button class="danger" data-a="perfOpen" style="margin-top:10px">Cambiar de perfil</button>`:`<button class="go" data-a="perfOpen" style="margin-top:0">Elegir perfil</button><p class="muted">Pareja, familia o piso compartido. Cada uno tiene sus reglas.</p>`}
   ${partHTML()}
-  ${pf()==='pareja'?actList('gasta','Vuestros ratos y lo que cuestan')+actList('pareja','Planes para los dos (ruleta)'):actList('gana','Ganas puntos con… (echar una mano)')+actList('gasta','Gastas puntos en… (ocio)')}
+  ${pf()==='pareja'?actList('gasta','Vuestros ratos y lo que cuestan'):actList('gana','Ganas puntos con… (echar una mano)')+actList('gasta','Gastas puntos en… (ocio)')}
   ${pf()==='familia'&&cfg.val.length>1?'<p class="muted">Marca «Los dos» en lo que tengáis que validar ambos. En lo demás basta con uno.</p>':''}
   ${lookHTML()}
   <h3 class="lbl">Sala</h3>
@@ -852,8 +851,7 @@ const dkey=t=>{const d=new Date(t);return d.getFullYear()*10000+d.getMonth()*100
 function racha(i){const days=new Set(vales.filter(v=>v.st==='ok'&&kind(v)==='gana'&&inV(v,i)).map(v=>dkey(tv(v))));const d=new Date();d.setHours(12,0,0,0);if(!days.has(dkey(d)))d.setDate(d.getDate()-1);let n=0;while(days.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
 function hoyHecho(i){const t=dayStart();return vales.some(v=>v.st==='ok'&&kind(v)==='gana'&&inV(v,i)&&tv(v)>=t)}
 function extras(i){if(pf()==='pareja')return{e:0,j:0,r:0};const t=dayStart();let e=0,j=vales.filter(v=>v.st==='ok'&&kind(v)==='gana'&&v.with?.length&&inV(v,i)&&tv(v)>=t).length;e+=Math.min(2,j);const r=racha(i);if(hoyHecho(i)&&r>=3&&r%3===0)e++;return{e,j:Math.min(2,j),r}}
-function rulUsed(){if(pf()==='pareja')return me==null?[]:vales.filter(v=>v.rul&&cnt(v)&&(v.at||0)>=dayStart()); // en pareja, una tirada al día para los dos
-  return me==null?[]:vales.filter(v=>kind(v)==='ruleta'&&cnt(v)&&v.who===me&&(v.at||0)>=dayStart())}
+function rulUsed(){return me==null?[]:vales.filter(v=>kind(v)==='ruleta'&&cnt(v)&&v.who===me&&(v.at||0)>=dayStart())}
 function rulLeftN(){return me==null?0:Math.max(0,1+extras(me).e-rulUsed().length)}
 function rulToday(){const u=rulUsed();return rulLeftN()>0?null:u.sort((a,b)=>b.at-a.at)[0]||null}
 function rulLeft(){const m=dayStart()+864e5-Date.now(),h=Math.floor(m/36e5),mi=Math.floor(m%36e5/6e4);return h?`${h} h ${mi} min`:`${mi} min`}
@@ -884,24 +882,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
   if(a==='sorAbre'){ls.set('sor',{...ls.get('sor',{}),[w]:sorDia()});renderSor()}
   if(a==='sorGo'){const x=sorTarea(w);if(!x||sorHecho(w))return;const now=Date.now(),nv={id:uid(),t:'gana',who:w,act:x.n,i:x.i||'otra',pts:x.p*2,note:'',sor:sorDia(),st:'pend',at:now,...(x.dos?{dos:1}:{}),...(w!==me?{por:me,si:{[me]:now}}:{})};
     await put(w!==me&&completo(nv)?{...nv,st:'ok',dec:now,by:me}:nv);renderSor()}});
-function renderPlan(){
-  const r=ui.rul,v=rulToday(),L=planes(),n=L.length,seg=360/n,F=[['var(--acc)','var(--on)'],['var(--soft)','var(--ink)'],['var(--pop)','#1a1a1a'],['var(--card)','var(--ink)']];
-  const pt=a=>{const q=(a-90)*Math.PI/180;return `${(150+150*Math.cos(q)).toFixed(1)} ${(150+150*Math.sin(q)).toFixed(1)}`},z=n>10?24:34;
-  const wh=`<svg id="wheelSvg" class="wplan" viewBox="0 0 300 300" role="img" aria-label="Ruleta con planes para los dos" style="transform:rotate(${r.rot}deg)">${L.map((x,i)=>{const [f,t]=F[i===n-1&&n%4===1?1:i%4];return `<path d="M150 150L${pt(i*seg)}A150 150 0 ${seg>180?1:0} 1 ${pt((i+1)*seg)}Z" fill="${f}"/><g transform="rotate(${(i+.5)*seg} 150 150)" style="color:${t}">${icon(pic(x),z).replace('<svg ',`<svg x="${150-z/2}" y="16" `)}</g>`}).join('')}<circle cx="150" cy="150" r="24" fill="var(--ink)"/><circle cx="150" cy="150" r="10" fill="var(--pop)"/></svg>`;
-  const ya=v&&!r.spin;$('#rulPane').className='pane hasfoot';
-  $('#rulPane').innerHTML=`<div class="top"><h2 id="rulT">Un plan para los dos</h2><button class="ico" data-a="closeRul" aria-label="Cerrar" ${r.spin?'disabled':''}>${X}</button></div>
-  <p class="muted" style="margin-top:0">Una tirada al día para los dos. No da ni quita puntos.</p>
-  ${ya?`<div class="sorc on">${icon(v.i||'otra',84)}<b>${esc(v.act)}</b><span class="muted">${v.used&&v.sug?'Lo habéis dejado para otro día':v.sug?'Hoy os ha tocado':'Guardado en vuestra bolsa'}</span></div>`:`<div class="wheel"><span class="ptr" aria-hidden="true"></span>${wh}</div>`}
-  <div class="foot">${ya&&v.sug&&!v.used?`<button class="go" data-a="planSi">¡Nos apuntamos!</button><button class="sec" data-a="planNo">Otro día</button>`:ya?`<button class="go" data-a="closeRul">Hecho</button><p class="muted" style="text-align:center;margin:0">Mañana hay otro.</p>`:`<button class="go" data-a="spin" ${r.spin?'disabled':''}>${r.spin?'Girando…':'¡Girar!'}</button>`}</div>`}
-document.addEventListener('click',async e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(pf()!=='pareja'||(a!=='planSi'&&a!=='planNo'))return;const v=rulToday();if(!v||!v.sug)return;
-  await put(a==='planSi'?{...v,sug:0}:{...v,used:Date.now(),usedBy:me});if(ui.rulOpen)renderRul();renderRulN()});
 function renderRul(){
-  if(pf()==='pareja')return renderPlan();
   if(pf()==='familia'){$('#rulPane').className='pane hasfoot';return renderSor()}
   const r=ui.rul,done=rulToday(),sv=r.res!=null?r.res:done?done.pts:null,more=r.res!=null&&!done;
   $('#rulPane').className='pane hasfoot';
   $('#rulPane').innerHTML=`<div class="top"><h2 id="rulT">Ruleta del día</h2><button class="ico" data-a="closeRul" aria-label="Cerrar" ${r.spin?'disabled':''}>${X}</button></div>
-  <p class="muted" style="margin-top:0">Una tirada al día para cada uno. Puedes ganar hasta 10 puntos… o perder hasta 5.</p>${(()=>{const x=me==null?{e:0}:extras(me),L=rulLeftN();return x.e?`<p class="bonus">${EMJ.gift} Hoy tienes <b>${x.e} tirada${x.e>1?'s':''} extra</b>${x.j?' por hacer tareas juntos':''}${x.j&&x.e>x.j?' y':''}${x.e>x.j?` por tu racha de ${x.r} días`:''}.${L?` Te queda${L>1?'n':''} ${L}.`:''}</p>`:''})()}
+  <p class="muted" style="margin-top:0">${pf()==='pareja'?'Una tirada al día para cada uno. Lo que ganas tú lo pierde la otra persona, y al revés.':'Una tirada al día para cada uno. Puedes ganar hasta 10 puntos… o perder hasta 5.'}</p>${(()=>{const x=me==null?{e:0}:extras(me),L=rulLeftN();return x.e?`<p class="bonus">${EMJ.gift} Hoy tienes <b>${x.e} tirada${x.e>1?'s':''} extra</b>${x.j?' por hacer tareas juntos':''}${x.j&&x.e>x.j?' y':''}${x.e>x.j?` por tu racha de ${x.r} días`:''}.${L?` Te queda${L>1?'n':''} ${L}.`:''}</p>`:''})()}
   <div class="wheel"><span class="ptr" aria-hidden="true"></span>${wheelSVG()}</div>
   <div class="res" aria-live="polite">${sv!=null&&!r.spin?`<p class="big">${sv>0?'+':sv<0?'−':''}${Math.abs(sv)} punto${Math.abs(sv)===1?'':'s'}</p><span class="muted">${sv>0?'¡La suerte está de tu lado!':sv<0?'Hoy no ha habido suerte.':'Ni ganas ni pierdes.'} ${done?`Vuelve en ${rulLeft()}.`:''}</span>`:''}</div>
   <div class="foot">${done&&!r.spin?`<button class="go" data-a="closeRul">Hecho</button>`:`<button class="go" data-a="spin" ${r.spin?'disabled':''}>${r.spin?'Girando…':more?'¡Tirada extra!':'¡Girar!'}</button>`}</div>`;
@@ -962,7 +948,7 @@ function celeCheck(list){
 const COIN='<svg class="coin" viewBox="-100 -100 200 200" aria-hidden="true"><g class="ring"><g fill="var(--acc)"><path transform="rotate(0) translate(0 -56) scale(1.15)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(45) translate(0 -56) scale(1.15)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(90) translate(0 -56) scale(1.15)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(135) translate(0 -56) scale(1.15)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(180) translate(0 -56) scale(1.15)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(225) translate(0 -56) scale(1.15)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(270) translate(0 -56) scale(1.15)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(315) translate(0 -56) scale(1.15)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/></g><g fill="var(--pop)"><path transform="rotate(22.5) translate(0 -58) scale(0.95)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(67.5) translate(0 -58) scale(0.95)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(112.5) translate(0 -58) scale(0.95)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(157.5) translate(0 -58) scale(0.95)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(202.5) translate(0 -58) scale(0.95)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(247.5) translate(0 -58) scale(0.95)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(292.5) translate(0 -58) scale(0.95)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/><path transform="rotate(337.5) translate(0 -58) scale(0.95)" d="M0 0C9-7 10-20 0-32C-10-20-9-7 0 0Z"/></g><g fill="var(--ink)"><circle cx="36.4" cy="-87.8" r="4"/><circle cx="87.8" cy="-36.4" r="4"/><circle cx="87.8" cy="36.4" r="4"/><circle cx="36.4" cy="87.8" r="4"/><circle cx="-36.4" cy="87.8" r="4"/><circle cx="-87.8" cy="36.4" r="4"/><circle cx="-87.8" cy="-36.4" r="4"/><circle cx="-36.4" cy="-87.8" r="4"/></g></g><g fill="var(--pop)"><path class="spk" d="M-20-50l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="spk b" d="M78 12l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g><g fill="var(--acc)"><path class="spk c" d="M44-50l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/></g><circle r="52" fill="var(--bg)"/><g transform="translate(-60 -38)"><g class="vv"><g transform="translate(7 7)" fill="var(--acc)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g><g transform="translate(3.5 3.5)" fill="var(--pop)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g><g fill="var(--ink)"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g></g></g></svg>';
 function celebrate(list){
   const d=list.reduce((s,v)=>s+delta(v),0),v=list[list.length-1],gain=d>=0,one=list.length===1;
-  const rl=one&&kind(v)==='ruleta',title=rl&&v.who!==me&&gain?'¡Puntos ganados!':rl?(gain?'¡La ruleta te sonríe!':'¡La ruleta no perdona!'):gain?'¡Puntos ganados!':kind(v)==='pareja'&&one?'¡Plan para dos!':'¡Vale canjeado!';
+  const rl=one&&kind(v)==='ruleta',title=rl&&v.who!==me&&gain?'¡Puntos ganados!':rl?(gain?'¡La ruleta te sonríe!':'¡La ruleta no perdona!'):gain?'¡Puntos ganados!':'¡Vale canjeado!';
   const by=v.by!=null&&v.by!==me&&pf()!=='familia'?` · ¡Vale! de ${esc(name(v.by))}`:'';
   const sub=one?(rl&&v.who!==me?`La ruleta de ${esc(name(v.who))}`:`${esc(v.act)}${by}`):`${list.length} vales validados mientras no estabas`;
   const box=$('#celeBox');box.className='cbox'+(gain?'':' loss');
@@ -997,18 +983,17 @@ let cfgT;
 function saveCfg(){if(ls.get('sala',null)&&!loaded){flash('Espera a que cargue la sala.');if(sb)pull();return}clearTimeout(cfgT);cfgT=setTimeout(async()=>{if(sb){const {error}=await sb.rpc('sala_config',{p_sala:sala,p_config:structuredClone(cfg)});if(error)flash('No se pudieron guardar los ajustes: '+error.message);else avisaCambio()}else ls.set('cfg',cfg)},300);renderData()}
 function flash(t){$('#status').textContent=t}
 function spin(){
-  const r=ui.rul,dos=pf()==='pareja',L=dos?[...planes()]:RSEG,n=L.length;if(r.spin||rulToday()||me==null||sinRul())return;
+  const r=ui.rul,n=RSEG.length;if(r.spin||rulToday()||me==null||sinRul())return;
   const idx=Math.floor(Math.random()*n),seg=360/n,cur=r.rot;
   r.rot=cur+360*5+(((-(idx+.5)*seg-cur)%360)+360)%360;r.spin=true;
   const svg=$('#wheelSvg');if(svg)svg.style.transform=`rotate(${r.rot}deg)`;
   const b=$('[data-a=spin]');if(b){b.disabled=true;b.textContent='Girando…'}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(async()=>{r.spin=false;const now=Date.now();
-    if(dos){const x=L[idx];if(!rulToday())await put({id:uid(),t:'pareja',who:me,act:x.n,i:pic(x),pts:0,note:'',rul:1,sug:1,st:'ok',at:now,dec:now});if(ui.rulOpen)renderRul();renderRulN();return}
     r.res=RSEG[idx];renderRul();await put({id:uid(),t:'ruleta',who:me,act:'Ruleta del día',i:'dado',pts:RSEG[idx],note:'',st:'ok',at:now,dec:now});renderRul();renderRulN()},reduce?60:4200);
 }
 function renderRulN(){const b=$('#rulN');if(!b)return;const n=pf()==='familia'?(me!=null&&!esVal(me)&&cfg.gana.length&&!sorHecho(me)?1:0):sinRul()?0:rulLeftN();b.hidden=!n;b.textContent=n;
-  const h=$('#rulHome'),u=rulToday();h.classList.toggle('lista',n>0);h.querySelector('small').textContent=pf()==='pareja'?(u?u.act:'Un plan para los dos'):u?`Hoy: ${u.pts>0?'+':u.pts<0?'−':''}${Math.abs(u.pts)}`:'Tu tirada está lista'}
+  const h=$('#rulHome'),u=rulToday();h.classList.toggle('lista',n>0);h.querySelector('small').textContent=u?`Hoy: ${u.pts>0?'+':u.pts<0?'−':''}${Math.abs(u.pts)}`:'Tu tirada está lista'}
 function openAdd(mode){if(me==null)return;if(!ids().length){ui.set=true;show();return}if(pf()==='pareja')mode='gasta';ui={...ui,add:true,mas:false,mode,sel:null,pts:0,note:'',other:'',with:[]};show()}
 
 function setMe(i){const first=me==null;me=i;ls.set('yo',me);show();renderData();if(ui.set)renderSet();if(first)applyHash();pushSync();pushUI();if(first)celeCheck(vales)}
@@ -1021,7 +1006,6 @@ document.addEventListener('click',async e=>{
   if(a==='dur'||a==='peq'){if(a==='dur')ui.h=Number(id);else ui.peq=!ui.peq;ui.pts=ptsRato();renderAdd();return}
   if(a==='rato'){openAdd('gasta');const x=cfg.gasta.find(x=>x.id===id);if(x){ui.sel=id;ui.pts=x.p;ui.h=horasDe(id);ui.peq=false;renderAdd()}return}
   if(a==='okYo'&&v){if(v.st!=='pend'||!toca(v))return;ui.neg=null;ui.bagOpen=false;await put({...v,st:'ok',dec:Date.now(),by:me});openAdd('gasta');return}
-  if(k==='pareja'&&cfg.pareja.length<2)cfg.pareja=structuredClone(DEF.pareja);
   if(a==='para'){ui.para=Number(id);ui.with=[];renderAdd();return}
   if(a==='withT'){const i=Number(id),w=new Set(ui.with||[]);w.has(i)?w.delete(i):w.add(i);ui.with=[...w];renderAdd();return}
   if(a==='pm'||a==='pp'){ui.pts=Math.max(0,Math.min(99,ui.pts+(a==='pp'?1:-1)));renderAdd();return}
