@@ -544,10 +544,12 @@ const polar=(r,g)=>[170+r*Math.sin(g*Math.PI/180),170-r*Math.cos(g*Math.PI/180)]
 const sector=(a,b,R=140,r=108,c=9)=>{const k=b-a>180?1:0,g=q=>c/q*180/Math.PI;return `M${polar(R,a+g(R))}A${R} ${R} 0 ${k} 1 ${polar(R,b-g(R))}Q${polar(R,b)} ${polar(R-c,b)}L${polar(r+c,b)}Q${polar(r,b)} ${polar(r,b-g(r))}A${r} ${r} 0 ${k} 0 ${polar(r,a+g(r))}Q${polar(r,a)} ${polar(r+c,a)}L${polar(R-c,a)}Q${polar(R,a)} ${polar(R,a+g(R))}Z`};
 // Lo recorrido desde el 0 hasta el punto, en verde o en rojo
 const avance=g=>Math.abs(g)<2?'':sector(Math.min(0,g),Math.max(0,g),151,117,0);
-function medidor(p,g,{gan='var(--gan)',per='var(--per)'}={}){
+// Arco central del anillo: con él se dibujan el halo y el filo claro del tubo de neón, sin filtros, para que el balanceo siga fluido
+const arco=g=>{if(Math.abs(g)<2)return '';const a=g*Math.PI/180;return `M170 36A134 134 0 0 ${g>0?1:0} ${(170+134*Math.sin(a)).toFixed(1)} ${(170-134*Math.cos(a)).toFixed(1)}`};
+function medidor(p,g,{gan='var(--gann)',per='var(--pern)'}={}){
   const n=Math.abs(p),e=escala(n),t=(p>0?'+':p<0?'−':'')+n,z=t.length>4?50:t.length>3?60:t.length>2?72:84,T=(x,y,v)=>`<text x="${x}" y="${y}" font-size="15" fill="var(--mute)">${v}</text>`;
   let m='';for(let a=-150;a<=150;a+=15)if(a)m+=`<rect x="168.8" y="${a%45?29:27}" width="2.4" height="${a%45?14:18}" rx="1.2" transform="rotate(${a} 170 170)" opacity="${a%45?.22:.5}"/>`;
-  return `<circle cx="170" cy="170" r="134" fill="none" stroke="var(--pista)" stroke-width="34"/><path class="avance" d="${avance(g)}" fill="${p<0?per:gan}"/><g fill="#fff">${m}</g>
+  return `<circle cx="170" cy="170" r="134" fill="none" stroke="var(--pista)" stroke-width="34"/><g fill="none" stroke-linecap="round" stroke="${p<0?per:gan}">${[70,66,62,58,54,50,46,42,38].map(w=>`<path class="arco" d="${arco(g)}" stroke-width="${w}" opacity=".042"/>`).join('')}</g><path class="avance" d="${avance(g)}" fill="${p<0?per:gan}"/><path class="arco" d="${arco(g)}" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="12" opacity=".13"/><path class="arco" d="${arco(g)}" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5" opacity=".26"/><g fill="#fff">${m}</g>
   <circle cx="170" cy="170" r="117" fill="var(--hueco)"/><path d="M170 24L177 37Q177.500 39 175 39H165Q162.500 39 163 37Z" fill="#fff" opacity=".9"/>
   ${T(170,80,0)}${t.length>3?'':T(77,175,'+'+e/2)+T(263,175,'−'+e/2)}${T(143,273,'+'+e)}${T(199,273,'−'+e)}
   <g class="aguja" transform="rotate(${g.toFixed(2)} 170 170)"><circle cx="170" cy="36" r="21" fill="#fff"/><circle cx="170" cy="36" r="14.500" fill="${p<0?per:p>0?gan:'#8FA3C8'}"/></g>
@@ -563,7 +565,7 @@ function pasoMed(ms){
   if(med.gx!=null){med.bx+=(med.gx-med.bx)*Math.min(1,dt/.5);med.i=Math.max(-9,Math.min(9,(med.gx-med.bx)*26))}
   med.v+=((med.meta+med.i-med.g)*95-med.v*7)*dt;med.g=Math.max(-TOPE,Math.min(TOPE,med.g+med.v*dt));
   if(Math.abs(med.g-med.meta)<.05&&Math.abs(med.v)<.2&&Math.abs(med.i)<.05){med.g=med.meta;med.v=0;med.ms=0}else med.n=requestAnimationFrame(pasoMed);
-  a.setAttribute('transform',`rotate(${med.g.toFixed(2)} 170 170)`);$('.medi .avance').setAttribute('d',avance(med.g));
+  a.setAttribute('transform',`rotate(${med.g.toFixed(2)} 170 170)`);$('.medi .avance').setAttribute('d',avance(med.g));const w=arco(med.g);$$('.medi .arco').forEach(e=>e.setAttribute('d',w));
 }
 function arrancaMed(){if(!med.n&&!quieto.matches){med.ms=0;med.n=requestAnimationFrame(pasoMed)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if($('.medi'))arrancaMed();arrancaAire()}});
@@ -1252,7 +1254,7 @@ const ONB=[
   {t:'¡Bienvenido a Vale!',p:()=>asKid()?'En casa todos echan una mano y ganan puntos.':'Un juego de puntos con tres formas de jugar. Elegiréis la vuestra al crear la sala.',a:'<div id="figBox" style="height:90%;display:grid;place-items:center"></div>'},
   {k:1,t:'Ganas puntos',p:'Ayuda en casa y pide tu vale. Una persona adulta lo valida con un ¡Vale!',a:()=>`<div class="otiles">${[['cubiertos',2],['limpiar',2],['perro',2],['libro',3]].map(([k,n])=>`<div class="otile">${icon(k,44)}<b>+${n}</b></div>`).join('')}</div>`},
   {k:1,t:'Y los gastas',p:'Canjéalos por lo que más te guste. Cada día hay un reto sorpresa que vale el doble.',a:()=>COIN},
-  {k:0,t:'En pareja, equilibrio',p:'Cada plan tiene un valor. Los puntos que gasta una persona los gana la otra.',a:()=>`<svg class="obal" viewBox="4 4 332 332" aria-hidden="true">${medidor(5,-83,{gan:'#5FE0A2',per:'#FF9A94'})}</svg>`},
+  {k:0,t:'En pareja, equilibrio',p:'Cada plan tiene un valor. Los puntos que gasta una persona los gana la otra.',a:()=>`<svg class="obal" viewBox="4 4 332 332" aria-hidden="true">${medidor(5,-83,{gan:'#45F0A0',per:'#FF8590'})}</svg>`},
   {k:0,t:'En familia, los hijos compiten',p:'Hacen tareas y ganan puntos. Los padres las validan, uno o los dos.',a:()=>`<div class="otiles">${[['cubiertos',2],['limpiar',2],['perro',2],['libro',3]].map(([k,n])=>`<div class="otile">${icon(k,44)}<b>+${n}</b></div>`).join('')}</div>`},
   {k:0,t:'En el piso, validan todos',p:'Limpias el baño y te llevas los puntos cuando los demás dan el visto bueno.',a:()=>COIN}];
 const onbL=()=>ONB.filter(s=>s.k===undefined||!!s.k===asKid()),onbP=s=>typeof s.p==='function'?s.p():s.p;
@@ -1311,7 +1313,7 @@ html:root:root[data-pal=pinar]{--acc:#6FE0A6}html:root:root[data-pal=cielo]{--ac
 :root[data-bal] #rulHome{background-color:color-mix(in srgb,var(--acc) 22%,rgb(12 30 84 / .66));color:color-mix(in srgb,var(--acc) 22%,#fff);box-shadow:var(--sh)}
 :root[data-bal] #rulHome.lista{background-color:color-mix(in srgb,var(--acc) 36%,rgb(12 30 84 / .8));box-shadow:inset 0 1px .6px color-mix(in srgb,var(--acc) 30%,#fff),inset 0 -1px .6px color-mix(in srgb,var(--acc) 50%,#fff),0 0 2px rgb(4 10 34 / .34),0 8px 26px color-mix(in srgb,var(--acc) 26%,transparent)}
 :root[data-bal] #rulHome svg{color:var(--acc)}:root[data-bal] #rulHome small{color:#fff;opacity:.9}
-.bcard{--gan:#5FE0A2;--per:#FF9A94;--neu:#C3D0E8;padding:16px 12px 12px}
+.bcard{--gan:#5FE0A2;--per:#FF9A94;--gann:#45F0A0;--pern:#FF8590;--neu:#C3D0E8;padding:16px 12px 12px}
 .medi{min-height:clamp(170px,30vh,340px)}.giro{background:var(--campo);color:var(--ink)}.oart{background:var(--vid);box-shadow:var(--sh)}
 .marc b{font-size:clamp(22px,3.4vh,28px)}.marc>div{padding:9px 10px;background:var(--hueco)!important}
 /* Familia y piso: los puntos van en un anillo como el del medidor; se llena según lo cerca que está de quien va primero */
@@ -1320,13 +1322,25 @@ html:root:root[data-pal=pinar]{--acc:#6FE0A6}html:root:root[data-pal=cielo]{--ac
 .sc{padding:12px 18px 12px 14px}.sc .prog{display:none}.sc .aro .n{font-size:23px;text-align:center}.sc .aro .pts{text-align:center;display:none}
 .sc.top{padding:16px 20px 16px 18px}.sc.top .aro{width:116px;height:116px;margin-right:-4px}.sc.top .aro::before{-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12.5px))}.sc.top .aro::after{inset:13px}.sc.top .aro i::before{width:19px;height:19px;margin-left:-9.5px;top:-3px}
 .sc.top .aro .n{font-size:42px;color:var(--ink)}.sc.top .aro .n.l3{font-size:34px}.sc.top .aro .n.l4{font-size:27px}.sc.top .aro .pts{display:block;margin-top:0}
-.lbl:not(h2){font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}.hist b.gana{color:#5FE0A2}.avance{opacity:.88}
+.lbl:not(h2){font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}.hist b.gana{color:#5FE0A2}.avance{opacity:.94}
 /* Lo elegido se tiñe del acento en vez de rellenarse; el relleno pleno queda para la acción principal */
 :is(.sc.top,.rk.first){background:color-mix(in srgb,var(--acc) 26%,var(--vid));color:var(--ink);box-shadow:var(--sh)}
 :is(.sc.top .n,.rk.first .n){color:var(--acc)}.sc.top .pos,.rk.first .p{background:var(--acc)!important;color:var(--on)!important}.sc.top .prog{background:var(--campo)}.sc.top .prog i{background:var(--acc)}:is(.sc.top,.rk.first) .emj .c2{fill:var(--acc)!important}
 :is(.chip,.tile)[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 36%,var(--vid))!important;color:#fff}.tile[aria-pressed=true]>svg{background:var(--acc);color:var(--on)}
 .bar>div{background:color-mix(in srgb,var(--hoja) 90%,transparent)}.bar button{color:var(--ink)}.bar button[aria-current=page]{background:rgb(4 10 34 / .3);box-shadow:none;color:var(--acc)}
 .foot::before{background:var(--hoja)}
+/* Toque de neón: las masas de color encienden un halo suave de su propio color. Fondo, tarjetas y textos no brillan */
+:root:root{--neon:0 0 5px color-mix(in srgb,var(--acc) 42%,transparent),0 0 18px color-mix(in srgb,var(--acc) 40%,transparent);--vivo:color-mix(in srgb,var(--acc) 90%,#fff)}
+:is(.go:not(:disabled),.acts .yes,.bitem button){box-shadow:var(--brillo),var(--neon)}
+:is(.badge,.badge2,.sc.top .pos,.rk.first .p,.tile[aria-pressed=true]>svg){box-shadow:var(--neon)}
+:is(.chip,.tile)[aria-pressed=true]{box-shadow:var(--luz),0 0 16px color-mix(in srgb,var(--acc) 30%,transparent)}
+:root[data-bal] #rulHome{box-shadow:var(--sh),0 0 18px color-mix(in srgb,var(--acc) 24%,transparent)}
+:root[data-bal] #rulHome.lista{box-shadow:var(--brillo),0 0 7px color-mix(in srgb,var(--acc) 42%,transparent),0 0 26px color-mix(in srgb,var(--acc) 42%,transparent)}
+.wheel{box-shadow:0 0 0 2px var(--vivo),0 0 10px color-mix(in srgb,var(--acc) 55%,transparent),0 0 36px color-mix(in srgb,var(--acc) 42%,transparent)}
+.aro::before{background:conic-gradient(color-mix(in srgb,var(--acc) 94%,transparent) calc(var(--p)*.92turn),var(--pista) 0)}
+.aro i::after{content:"";position:absolute;inset:-10px;border-radius:50%;background:conic-gradient(from calc(var(--p)*-.92turn),color-mix(in srgb,var(--acc) 62%,transparent) calc(var(--p)*.92turn),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 24px),#000 calc(100% - 12px),transparent);mask:radial-gradient(farthest-side,transparent calc(100% - 24px),#000 calc(100% - 12px),transparent);z-index:-1}
+.aro i::before{box-shadow:0 0 8px color-mix(in srgb,var(--acc) 70%,transparent)}
+:is(.bar button,.hb,.sorc,.push,#openSet)>svg.tz{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--acc) 62%,transparent))}
 /* Iconos de línea con guiño: la línea va en blanco y el detalle en el color de la paleta */
 .tz{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.tz.gr{stroke-width:1.2}.tz .g{stroke:var(--acc);stroke-width:1.9}.tz.gr .g{stroke-width:1.45}.badge{right:calc(50% - 27px);top:1px}
 svg.tz:is(.hb>*,.push>*,.res *,.bitem>*,.tile>*,.sorc *,.perf>*,.turn>*),:root[data-bal] #rulHome svg.tz{color:var(--ink)}
