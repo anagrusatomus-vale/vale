@@ -7,6 +7,7 @@
 <meta name="description" content="Ganad puntos echando una mano y gastadlos en lo que os gusta. Una app para familias, parejas y pisos compartidos.">
 <!-- Quitar esta línea cuando la página se dé por buena: evita que salga en Google mientras se revisa -->
 <meta name="robots" content="noindex">
+<link rel="alternate" hreflang="es" href="https://anagrusatomus-vale.github.io/vale/conoce/"><link rel="alternate" hreflang="en" href="https://anagrusatomus-vale.github.io/vale/conoce/en/"><link rel="alternate" hreflang="fr" href="https://anagrusatomus-vale.github.io/vale/conoce/fr/"><link rel="alternate" hreflang="x-default" href="https://anagrusatomus-vale.github.io/vale/conoce/">
 <meta name="theme-color" content="#22366F">
 <meta property="og:title" content="Vale! Ganad puntos echando una mano">
 <meta property="og:description" content="Una app para familias, parejas y pisos compartidos.">
@@ -46,6 +47,9 @@ nav{display:flex;align-items:center;gap:2px}
 .barra{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-inline:-8px;padding:6px 6px 6px 22px;border-radius:99px;background:rgb(16 24 70 / .66);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--luz)}
 nav a{display:flex;align-items:center;min-height:44px;padding:0 17px;border-radius:99px;text-decoration:none;font-size:15px;font-weight:600;transition:background .3s,color .3s}
 nav a.aqui{background:rgb(4 10 34 / .34);color:var(--acc)}
+
+#idioma{appearance:none;-webkit-appearance:none;font:600 16px/1 Inter,sans-serif;color:inherit;border:0;border-radius:99px;min-height:44px;padding:0 30px 0 15px;margin-left:4px;cursor:pointer;background:rgb(146 172 240 / .24) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23F5F8FF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 13px center;box-shadow:var(--luz)}#idioma option{background:#1C2C5A}
+.idiomas{display:flex;gap:18px;align-items:center}.idiomas>span{font-weight:600;color:var(--acc)}
 
 .movil{position:relative;width:var(--w,300px);aspect-ratio:780/1688;border-radius:calc(var(--w,300px)*.135);background:#0A1230;padding:calc(var(--w,300px)*.024);box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .28),inset 0 0 6px rgb(255 255 255 / .2),0 34px 70px rgb(4 8 30 / .46)}
 .movil>div{position:relative;height:100%;border-radius:calc(var(--w,300px)*.113);overflow:hidden;background:#17356E}
@@ -115,7 +119,8 @@ main{overflow-x:clip}
  .dos,#pareja .dos,.prueba{grid-template-columns:minmax(0,1fr)}.dos>.ver,#pareja .ver{order:1;--w:min(250px,62vw)}
  .tres{grid-template-columns:minmax(0,1fr)}.tres li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px}.tres h3{margin:0 0 4px}.tres svg{grid-row:1/3}
 }
-@media(max-width:560px){.barra{gap:6px;padding-left:18px}header .logo{font-size:34px}nav a{padding:0 12px;font-size:14px}nav .solo{display:none}.pasos button{padding:14px 12px}.cta .btn{flex:1 1 100%}.tienda{width:100%}}
+@media(max-width:560px){.barra{gap:6px;padding-left:18px}header .logo{font-size:34px}nav a{padding:0 9px;font-size:14px}#idioma{padding:0 24px 0 11px;background-position:right 9px center;margin-left:2px}nav .solo{display:none}.pasos button{padding:14px 12px}.cta .btn{flex:1 1 100%}.tienda{width:100%}}
+@media(max-width:380px){header .ancho{padding-inline:12px}.barra{margin-inline:0;padding-left:13px;gap:2px}header .logo{font-size:29px}nav{gap:0}nav a{padding:0 6px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition-duration:.01ms!important}.js .sube{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -124,7 +129,7 @@ main{overflow-x:clip}
 <div id="cielo" aria-hidden="true"><i></i><i></i><i></i><i><canvas id="aire"></canvas></i></div>
 
 <header><div class="ancho"><div class="barra"><a class="logo" href="#inicio" aria-label="Vale!, inicio">Vale!</a>
-<nav aria-label="Perfiles"><a href="#familia">Familia</a><a href="#pareja">Pareja</a><a href="#piso">Piso</a><a class="solo" href="#descargar">Descargar</a></nav></div></div></header>
+<nav aria-label="Perfiles"><a href="#familia">Familia</a><a href="#pareja">Pareja</a><a href="#piso">Piso</a><a class="solo" href="#descargar">Descargar</a><select id="idioma" aria-label="Idioma"><option value="./" selected>ES</option><option value="en/">EN</option><option value="fr/">FR</option></select></nav></div></div></header>
 
 <main>
 <section class="ancho hero" id="inicio" data-cielo="0">
@@ -243,7 +248,7 @@ main{overflow-x:clip}
 </section>
 </main>
 
-<footer><div class="ancho"><a class="logo" href="#inicio" aria-label="Vale!, volver arriba">Vale!</a><span>Los puntos solo sirven dentro de la app y no tienen valor económico.</span><a href="../privacidad.html">Privacidad</a><span>© 2026 Vale! Studio</span></div></footer>
+<footer><div class="ancho"><a class="logo" href="#inicio" aria-label="Vale!, volver arriba">Vale!</a><span>Los puntos solo sirven dentro de la app y no tienen valor económico.</span><a href="../privacidad.html">Privacidad</a><span class="idiomas"><span>Español</span><a href="en/" hreflang="en" lang="en">English</a><a href="fr/" hreflang="fr" lang="fr">Français</a></span><span>© 2026 Vale! Studio</span></div></footer>
 
 <script>
 {
@@ -321,6 +326,9 @@ $$('.dos').forEach(D=>{const B=$$('.pasos button',D),I=$$('.movil img',D);let t=
     let n=B.findIndex(b=>b.getAttribute('aria-pressed')==='true');t=setInterval(()=>{n++;if(n>2){pon(0);para()}else pon(n)},3600)},{threshold:.55});
   ob.observe(D.querySelector('.movil'));
   B.forEach((b,i)=>{b.onclick=()=>{para();pon(i)};b.onfocus=()=>{if(b.matches(':focus-visible'))para()}})});
+
+// Idioma: lleva al mismo apartado de la otra versión
+{const s=$('#idioma'),v=s.value;s.onchange=()=>{location.href=s.value+($('nav a.aqui')?.hash||'')};addEventListener('pageshow',()=>s.value=v)}
 
 // Reto sorpresa
 {const T=[['Sacar al perro','perro',2],['Hacer los deberes','libro',3],['Ordenar el cuarto','limpiar',2],['Ayudar en la cocina','cocina',3]];let n=0;const b=$('#sor');
