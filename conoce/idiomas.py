@@ -94,8 +94,11 @@ T=[
 ('>En español, inglés y francés<','>In English, Spanish and French<','>En français, espagnol et anglais<'),
 ('¿Quién pone hoy la mesa?','Who’s setting the table tonight?','Qui met la table ce soir ?'),
 ('Descargad Vale! y que cada mano que echáis cuente.','Download Vale! and make every helping hand count.','Téléchargez Vale! et faites compter chaque coup de main.'),
-('<small>Para Android</small>','<small>For Android</small>','<small>Pour Android</small>'),
-('<small>Próximamente</small>','<small>Coming soon</small>','<small>Bientôt disponible</small>'),
+('href="vale-android.apk"','href="../vale-android.apk"','href="../vale-android.apk"'),
+('<small>Para Android, versión de prueba</small>Descargar ahora','<small>For Android, test version</small>Download now','<small>Pour Android, version de test</small>Télécharger'),
+('<small>Próximamente</small>Google Play','<small>Coming soon</small>Google Play','<small>Bientôt disponible</small>Google Play'),
+('<small>Próximamente</small>App Store','<small>Coming soon</small>App Store','<small>Bientôt disponible</small>App Store'),
+('Para instalar la versión de prueba, abrid el archivo descargado y permitid la instalación cuando Android lo pida. Hace falta Android 8 o posterior.','To install the test version, open the downloaded file and allow the installation when Android asks. You need Android 8 or later.','Pour installer la version de test, ouvrez le fichier téléchargé et autorisez l’installation quand Android le demande. Il faut Android 8 ou une version plus récente.'),
 ('aria-label="Vale!, volver arriba"','aria-label="Vale!, back to top"','aria-label="Vale!, retour en haut"'),
 ('Los puntos solo sirven dentro de la app y no tienen valor económico.','Points only work inside the app and have no monetary value.','Les points ne servent que dans l’application et n’ont aucune valeur monétaire.'),
 ]

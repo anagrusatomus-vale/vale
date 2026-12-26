@@ -102,6 +102,7 @@ nav a.aqui{background:rgb(4 10 34 / .34);color:var(--acc)}
 #descargar .lead{margin-inline:auto}
 .tiendas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
 .tienda{display:flex;align-items:center;gap:14px;min-width:240px;min-height:72px;padding:10px 26px 10px 20px;border-radius:24px;text-decoration:none;text-align:left;font:700 20px/1.2 var(--fh);transition:transform .2s}a.tienda:hover{transform:translateY(-3px)}
+.nota{max-width:36em;margin:20px auto 0;font-size:15px;line-height:1.5;color:var(--mute);text-wrap:balance}
 .tienda small{display:block;font:600 14px/1.3 Inter,sans-serif}
 .pueblo{position:relative;height:clamp(230px,34vw,430px);margin-top:20px}.pueblo svg{position:absolute;left:50%;bottom:-2px;width:max(100%,900px);margin-left:calc(max(100%,900px)/-2);height:auto;display:block}
 .pueblo .capa{position:absolute;inset:0}.v{fill:#FFD98A;opacity:.12;transition:opacity 1s}.luces .v{opacity:.95}
@@ -239,11 +240,14 @@ main{overflow-x:clip}
     <h2 class="sube">Qui met la table ce soir ?</h2>
     <p class="lead sube">Téléchargez Vale! et faites compter chaque coup de main.</p>
     <div class="tiendas sube">
-      <!-- ENLACES A LAS TIENDAS. Google Play: esta dirección funcionará cuando la app esté publicada. -->
-      <a class="tienda lleno" href="https://play.google.com/store/apps/details?id=app.valestudio.vale"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.600c0-1 1-1.600 1.900-1.100l13 8.300c.8.500.8 1.900 0 2.400l-13 8.300c-.9.500-1.900-.1-1.900-1.100z"/></svg><span><small>Pour Android</small>Google Play</span></a>
+      <!-- DESCARGA DIRECTA, solo hasta que la app esté en Google Play. El archivo es conoce/vale-android.apk: con cada versión nueva, sustituirlo sin cambiarle el nombre. -->
+      <a class="tienda lleno" id="apk" href="../vale-android.apk" download="vale.apk"><svg class="tz" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500v11M7.500 10.500l4.500 4.500 4.500-4.500M4.500 17.500v1.500a1.500 1.500 0 0 0 1.500 1.500h12a1.500 1.500 0 0 0 1.500-1.500v-1.500"/></svg><span><small>Pour Android, version de test</small>Télécharger</span></a>
+      <!-- Google Play: cuando esté publicada, cambiar este div por <a class="tienda lleno" href="https://play.google.com/store/apps/details?id=app.valestudio.vale">, poner «Para Android» y quitar la descarga directa y su nota. -->
+      <div class="tienda vidrio"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.600c0-1 1-1.600 1.900-1.100l13 8.300c.8.500.8 1.900 0 2.400l-13 8.300c-.9.500-1.900-.1-1.900-1.100z"/></svg><span><small>Bientôt disponible</small>Google Play</span></div>
       <!-- App Store: cuando esté publicada, cambiar este div por un enlace <a class="tienda lleno" href="…"> y el texto «Próximamente». -->
       <div class="tienda vidrio"><svg class="tz" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.500h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2z"/><path class="g" d="M10.500 5.300h3"/></svg><span><small>Bientôt disponible</small>App Store</span></div>
     </div>
+    <p class="nota sube">Pour installer la version de test, ouvrez le fichier téléchargé et autorisez l’installation quand Android le demande. Il faut Android 8 ou une version plus récente.</p>
   </div>
   <div class="pueblo" id="pueblo" aria-hidden="true"></div>
 </section>
