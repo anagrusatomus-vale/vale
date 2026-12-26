@@ -50,12 +50,12 @@ T=[
 ('Ranking semanal y rachas entre hermanos','Weekly ranking and streaks for siblings','Classement de la semaine et séries entre frères et sœurs'),
 ('Modo para menores, con PIN de adulto','Children’s mode, with an adult PIN','Mode pour les mineurs, avec PIN adulte'),
 ('Toca para destaparlo','Tap to reveal it','Touchez pour découvrir'),
-("[['Sacar la basura','basura',2],['Sacar al perro','perro',2],['Hacer los deberes','libro',3],['Ordenar el cuarto','limpiar',2],['Ayudar en la cocina','cocina',3]]","[['Take out the trash','basura',2],['Walk the dog','perro',2],['Do homework','libro',3],['Tidy the bedroom','limpiar',2],['Help in the kitchen','cocina',3]]","[['Sortir les poubelles','basura',2],['Sortir le chien','perro',2],['Faire les devoirs','libro',3],['Ranger la chambre','limpiar',2],['Aider en cuisine','cocina',3]]"),
+("[['Sacar al perro','perro',2],['Hacer los deberes','libro',3],['Ordenar el cuarto','limpiar',2],['Ayudar en la cocina','cocina',3]]","[['Walk the dog','perro',2],['Do homework','libro',3],['Tidy the bedroom','limpiar',2],['Help in the kitchen','cocina',3]]","[['Sortir le chien','perro',2],['Faire les devoirs','libro',3],['Ranger la chambre','limpiar',2],['Aider en cuisine','cocina',3]]"),
 ('Hoy vale ${p*2} puntos en vez de ${p}','Worth ${p*2} points today instead of ${p}','Aujourd’hui, ${p*2} points au lieu de ${p}'),
 # Pareja
 ('</svg>Para parejas<','</svg>For couples<','</svg>Pour les couples<'),
 ('Tú al gimnasio, los puntos para Luis','You hit the gym, Luis gets the points','Vous au sport, les points pour Luis'),
-('Sin ranking y sin lista de tareas. Cuando una persona se toma un rato para sí, la otra gana esos puntos. Así el tiempo libre se reparte. ¿Hoy no te apetece sacar la basura? 2 puntos para Luis.','No ranking and no chore list. When one of you takes time for yourself, the other gets those points. That way, free time is shared. Don’t feel like taking out the trash today? 2 points for Luis.','Ni classement ni liste de tâches. Quand l’un prend du temps pour soi, l’autre gagne ces points. Le temps libre se partage. Pas envie de sortir les poubelles ce soir ? 2 points pour Luis.'),
+('Sin ranking y sin lista de tareas. Cuando una persona se toma un rato para sí, la otra gana esos puntos. Así el tiempo libre se reparte.','No ranking and no chore list. When one of you takes time for yourself, the other gets those points. That way, free time is shared.','Ni classement ni liste de tâches. Quand l’un prend du temps pour soi, l’autre gagne ces points. Le temps libre se partage.'),
 ('<b>Ana elige su plan</b><span>Gimnasio, 5 puntos.</span>','<b>Ana picks her plan</b><span>Gym, 5 points.</span>','<b>Ana choisit son activité</b><span>Salle de sport, 5 points.</span>'),
 ('<b>Luis dice «¡Vale!» o negocia</b><span>Si acepta, los 5 puntos pasan a ser suyos.</span>','<b>Luis says “OK!” or negotiates</b><span>If he agrees, the 5 points are his.</span>','<b>Luis dit « OK ! » ou négocie</b><span>S’il accepte, les 5 points sont à lui.</span>'),
 ('<b>El medidor os dice cómo vais</b><span>Cerca del cero, estáis en equilibrio.</span>','<b>The gauge shows where you stand</b><span>Close to zero, you’re in balance.</span>','<b>La jauge fait le point</b><span>Près de zéro, vous êtes à l’équilibre.</span>'),
@@ -72,8 +72,6 @@ T=[
 ("'Estáis en equilibrio'","'You’re in balance'","'Vous êtes à l’équilibre'"),
 ("'Ahora le toca un plan a Luis'","'Now it’s Luis’s turn for a plan'","'Au tour de Luis de se faire plaisir'"),
 ("'Ahora le toca un plan a Ana'","'Now it’s Ana’s turn for a plan'","'Au tour d’Ana de se faire plaisir'"),
-('>Ana no saca la basura<','>Ana skips taking out the trash<','>Ana ne sort pas les poubelles<'),
-('Sacar la basura, 2 puntos. Los deberes, 3. Vosotros decidís','Taking out the trash, 2 points. Homework, 3. You decide','Sortir les poubelles, 2 points. Les devoirs, 3. À vous de décider'),
 # Piso
 ('</svg>Para pisos compartidos<','</svg>For shared flats<','</svg>Pour les colocs<'),
 ('Que se note quién limpia el baño','Credit for whoever cleans the bathroom','Que l’on sache qui nettoie la salle de bain'),
