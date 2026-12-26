@@ -1245,8 +1245,8 @@ document.addEventListener('click',async e=>{
 
 const T=(id,n,p,i)=>({id,n,p,i});
 const LISTAS={
-pareja:{gana:[],gasta:[...DEF.gasta,T('siesta','Siesta sin interrupciones',4,'cama'),T('dormir','Dormir hasta tarde',6,'luna'),T('tarde_libre','Tarde libre',10,'sol')],pareja:[]},
-familia:{gana:[T('mesa','Poner y quitar la mesa',2,'cubiertos'),T('cuarto','Ordenar el cuarto',2,'limpiar'),T('perro','Sacar al perro',2,'perro'),T('deberes','Hacer los deberes',3,'libro'),T('ayudar_cocina','Ayudar en la cocina',3,'cocina')],gasta:[T('pantallas','30 minutos de pantallas',3,'tele'),T('elegir_cena','Elegir la cena',4,'cubiertos'),T('paga','Paga extra',10,'dinero'),T('tarde_amigos','Tarde con amigos',6,'amigos')],pareja:[]},
+pareja:{gana:[],gasta:[...DEF.gasta,T('siesta','Siesta sin interrupciones',4,'cama'),T('dormir','Dormir hasta tarde',6,'luna'),T('tarde_libre','Tarde libre',10,'sol'),T('no_basura','No sacar la basura',2,'basura')],pareja:[]},
+familia:{gana:[T('mesa','Poner y quitar la mesa',2,'cubiertos'),T('cuarto','Ordenar el cuarto',2,'limpiar'),T('perro','Sacar al perro',2,'perro'),T('deberes','Hacer los deberes',3,'libro'),T('ayudar_cocina','Ayudar en la cocina',3,'cocina'),T('basura','Sacar la basura',2,'basura')],gasta:[T('pantallas','30 minutos de pantallas',3,'tele'),T('elegir_cena','Elegir la cena',4,'cubiertos'),T('paga','Paga extra',10,'dinero'),T('tarde_amigos','Tarde con amigos',6,'amigos')],pareja:[]},
 piso:{gana:[T('banio_piso','Limpiar el baño',4,'bano'),T('cocina_piso','Limpiar la cocina',3,'limpiar'),T('comunes','Limpiar zonas comunes',3,'limpiar'),T('compra_com','Compra común',3,'compra'),T('basura','Sacar la basura',1,'basura'),T('reponer','Reponer papel y básicos',2,'compra')],gasta:[T('peli','Elegir la peli',2,'tele'),T('salon','Salón para ti una noche',6,'tele'),T('ducha','Primera ducha del día',2,'bano'),T('skip_turno','Saltarse un turno',5,'dado')],pareja:[]}};
 {const _l=loadLocal;loadLocal=function(){_l();loaded=true;renderData();boot(false);cierra()}}
 {const _p=pull;pull=async function(){const r=await _p();if(r){const p=loaded;loaded=true;if(!p)renderData();boot(false);guardaCopia();cierra()}return r}}
