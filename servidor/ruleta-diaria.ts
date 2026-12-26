@@ -1,5 +1,5 @@
-// Vale! · aviso diario: ruleta (pareja, piso y salas sin perfil) o reto sorpresa (hijos), y aviso al empezar cada semana temática.
-// La pareja no recibe el de la semana temática: no tiene ranking.
+// Vale! · aviso diario: ruleta (pareja y salas sin perfil) o reto sorpresa (hijos), y aviso al empezar cada semana temática.
+// La pareja no recibe el de la semana temática: no tiene ranking. El piso solo recibe ese: no tiene ruleta.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -79,7 +79,7 @@ Deno.serve(async () => {
       if (c.perfil === "familia" && (c.val || []).includes(x.who)) continue; // quien valida no juega
       if (T && c.perfil !== "pareja") await manda(x, T, "./", "tema-" + dia);
       if (c.perfil === "familia") await manda(x, RETO, "./#ruleta", "ruleta-" + dia);
-      else if (!ya.has(x.sala + "|" + x.who)) await manda(x, c.perfil === "pareja" ? BALANZA : RULETA, "./#ruleta", "ruleta-" + dia);
+      else if (c.perfil !== "piso" && !ya.has(x.sala + "|" + x.who)) await manda(x, c.perfil === "pareja" ? BALANZA : RULETA, "./#ruleta", "ruleta-" + dia);
     }
     return new Response(JSON.stringify({ dia, sent }), { headers: H });
   } catch (e) {
