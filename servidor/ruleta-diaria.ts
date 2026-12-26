@@ -15,9 +15,9 @@ const RULETA: Txt = {
   fr: { title: "Ta roue du jour est prête !", body: "Tourne et tente ta chance : gagne jusqu’à 10 points… ou perds-en jusqu’à 5." },
 };
 const BALANZA: Txt = {
-  es: { title: RULETA.es.title, body: "Gira y os saldrá un plan para los dos." },
-  en: { title: RULETA.en.title, body: "Spin it and get a plan for the two of you." },
-  fr: { title: RULETA.fr.title, body: "Tourne-la et découvrez une idée à deux." },
+  es: { title: RULETA.es.title, body: "Gira y mueve la balanza: a tu favor… o al de tu pareja." },
+  en: { title: RULETA.en.title, body: "Spin and tip the scales: your way… or your partner’s." },
+  fr: { title: RULETA.fr.title, body: "Tourne et fais pencher la balance : de ton côté… ou de l’autre." },
 };
 const RETO: Txt = {
   es: { title: "¡Tienes un reto sorpresa!", body: "Destápalo: hoy hay una tarea que vale el doble." },
@@ -60,9 +60,6 @@ Deno.serve(async () => {
     const desde = Date.now() - 20 * 3600 * 1000;
     const { data: tiradas } = await sb.from("vales").select("sala,doc").eq("doc->>t", "ruleta");
     const ya = new Set((tiradas || []).filter((r) => Number(r.doc?.at) >= desde).map((r) => r.sala + "|" + r.doc.who));
-    // En pareja hay una sola tirada para los dos: si ya ha girado una persona, no se avisa a ninguna
-    const { data: dos } = await sb.from("vales").select("sala,doc").eq("doc->>rul", "1");
-    const yaDos = new Set((dos || []).filter((r) => Number(r.doc?.at) >= desde).map((r) => r.sala));
     const { data: subs } = await sb.from("push_subs").select("endpoint,sub,sala,who");
     let sent = 0;
     const manda = async (x: { endpoint: string; sub: { lang?: string } }, T: Txt, url: string, tag: string) => {
@@ -82,7 +79,7 @@ Deno.serve(async () => {
       if (c.perfil === "familia" && (c.val || []).includes(x.who)) continue; // quien valida no juega
       if (T && c.perfil !== "pareja") await manda(x, T, "./", "tema-" + dia);
       if (c.perfil === "familia") await manda(x, RETO, "./#ruleta", "ruleta-" + dia);
-      else if (c.perfil === "pareja" ? !yaDos.has(x.sala) : !ya.has(x.sala + "|" + x.who)) await manda(x, c.perfil === "pareja" ? BALANZA : RULETA, "./#ruleta", "ruleta-" + dia);
+      else if (!ya.has(x.sala + "|" + x.who)) await manda(x, c.perfil === "pareja" ? BALANZA : RULETA, "./#ruleta", "ruleta-" + dia);
     }
     return new Response(JSON.stringify({ dia, sent }), { headers: H });
   } catch (e) {
