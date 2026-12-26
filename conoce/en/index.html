@@ -4,18 +4,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vale! Points for families, couples and flatmates</title>
-<meta name="description" content="Earn points for lending a hand and spend them on things you enjoy. An app for families, couples and shared flats.">
+<title>Vale! Free time for both of you</title>
+<meta name="description" content="When one of you takes some time off, the other earns the points for theirs. Free, no sign-up. Also for families and shared flats.">
 <!-- Quitar esta línea cuando la página se dé por buena: evita que salga en Google mientras se revisa -->
 <meta name="robots" content="noindex">
 <link rel="alternate" hreflang="es" href="https://anagrusatomus-vale.github.io/vale/conoce/"><link rel="alternate" hreflang="en" href="https://anagrusatomus-vale.github.io/vale/conoce/en/"><link rel="alternate" hreflang="fr" href="https://anagrusatomus-vale.github.io/vale/conoce/fr/"><link rel="alternate" hreflang="x-default" href="https://anagrusatomus-vale.github.io/vale/conoce/">
 <meta name="theme-color" content="#22366F">
-<meta property="og:title" content="Vale! Lend a hand, earn points">
-<meta property="og:description" content="An app for families, couples and shared flats.">
+<meta property="og:title" content="Vale! Free time for both of you">
+<meta property="og:description" content="Free, no sign-up. For couples, and also for families and shared flats.">
 <meta property="og:image" content="https://anagrusatomus-vale.github.io/vale/conoce/en/img/compartir.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -20 124 124'%3E%3Crect x='-6' y='-20' width='124' height='124' rx='28' fill='%230F2350'/%3E%3Cpath fill='%236FE0A6' d='M11 4h21l2 45L54 4h21L39 72H19zM84 4h19L86 52H72zM75 58a7.600 7.600 0 1 1-.01 0'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="img/familia.webp">
+<link rel="preload" as="image" href="img/pareja.webp">
 <link rel="stylesheet" href="../../fonts/fuentes.css">
 <style>
 :root{color-scheme:dark;--acc:#6FE0A6;--pop:#F5C542;--ink:#F5F8FF;--mute:rgb(236 242 255 / .88);--on:#0B1533;--hueco:rgb(6 12 36 / .3);--pista:rgb(255 255 255 / .14);
@@ -84,7 +84,9 @@ nav a.aqui{background:var(--aqui);color:var(--acc)}
 .para{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:14px}
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(32px,7vw,96px);align-items:center}
 .dos>.ver{position:relative;z-index:0;display:grid;place-items:center;--w:min(312px,72vw)}
-#pareja .ver{order:-1}#pareja .dos{grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+#familia .ver{order:-1}#familia .dos{grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+.cab{max-width:46rem}.cab+.prueba{margin-top:20px;margin-bottom:clamp(56px,8vw,104px)}#pareja .dos h3{font-size:clamp(24px,2.8vw,32px);margin-bottom:24px}
+.hero p.gratis{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:600;margin:20px 0 0}
 .lead{font-size:19px;margin:18px 0 26px;max-width:34em}
 .pasos{padding:8px}.pasos button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;width:100%;padding:16px;border-radius:21px;transition:background .35s}
 .pasos button+button{margin-top:2px}.pasos b{font-family:var(--fh);font-size:18px;line-height:1.3;display:block}.pasos span span{color:var(--mute);font-size:16px;line-height:1.45;display:block;margin-top:3px}
@@ -126,9 +128,9 @@ main{overflow-x:clip}
 @media(max-width:860px){
  .hero{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:20px;padding-bottom:20px}.hero p{font-size:18px;margin:16px 0 24px}
  .escena{height:560px;min-height:0;margin-inline:-20px;overflow-x:clip}
- .escena{--fx:-88px;--fy:86px}
- .dos>div:not(.ver){display:contents}.dos,#pareja .dos{gap:0}.dos .lead{margin-bottom:32px}.dos .pasos{order:2;margin-top:36px}
- .dos,#pareja .dos,.prueba{grid-template-columns:minmax(0,1fr)}.dos>.ver,#pareja .ver{order:1;--w:min(250px,62vw)}
+ .escena{--fx:-72px;--fy:86px}
+ .dos>div:not(.ver){display:contents}.dos,#familia .dos{gap:0}.dos .lead{margin-bottom:32px}.dos .pasos{order:2;margin-top:36px}
+ .dos,#familia .dos,.prueba{grid-template-columns:minmax(0,1fr)}.dos>.ver,#familia .ver{order:1;--w:min(250px,62vw)}
  .tres{grid-template-columns:minmax(0,1fr)}.tres li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px}.tres h3{margin:0 0 4px}.tres svg{grid-row:1/3}
 }
 @media(max-width:560px){.barra{gap:6px;padding-left:18px}header .logo{font-size:34px}nav a{padding:0 9px;font-size:14px}#idioma{padding:0 24px 0 11px;background-position:right 9px center;margin-left:2px}nav .solo{display:none}.pasos button{padding:14px 12px}.cta .btn{flex:1 1 100%}.tienda{width:100%}}
@@ -141,31 +143,65 @@ main{overflow-x:clip}
 <div id="cielo" aria-hidden="true"><i></i><i></i><i></i><i><canvas id="aire"></canvas></i></div>
 
 <header><div class="ancho"><div class="barra"><a class="logo" href="#inicio" aria-label="Vale!, home">Vale!</a>
-<nav aria-label="Profiles"><a href="#familia">Family</a><a href="#pareja">Couple</a><a href="#piso">Flat</a><a class="solo" href="#descargar">Download</a><select id="idioma" aria-label="Language"><option value="../">ES</option><option value="./" selected>EN</option><option value="../fr/">FR</option></select><button id="modo" aria-label="Light mode" aria-pressed="false"><svg class="m-sol" data-i="sol" data-s="22"></svg><svg class="m-luna" data-i="luna" data-s="22"></svg></button></nav></div></div></header>
+<nav aria-label="Profiles"><a href="#pareja">Couple</a><a href="#familia">Family</a><a href="#piso">Flat</a><a class="solo" href="#descargar">Download</a><select id="idioma" aria-label="Language"><option value="../">ES</option><option value="./" selected>EN</option><option value="../fr/">FR</option></select><button id="modo" aria-label="Light mode" aria-pressed="false"><svg class="m-sol" data-i="sol" data-s="22"></svg><svg class="m-luna" data-i="luna" data-s="22"></svg></button></nav></div></div></header>
 
 <main>
 <section class="ancho hero" id="inicio" data-cielo="0">
   <div>
-    <h1>Lend a hand, earn points</h1>
-    <p>Vale! turns everyday life at home into a game: you collect points and spend them on things you enjoy. With your family, your partner or your flatmates.</p>
-    <div class="cta"><a class="btn lleno" href="#descargar">Download the app</a><a class="btn suave" href="#familia">See how it works</a></div>
-    <div class="atajos"><a class="btn suave" href="#familia">Family</a><a class="btn suave" href="#pareja">Couple</a><a class="btn suave" href="#piso">Flat</a></div>
+    <h1>Your free time counts. So does theirs.</h1>
+    <p>You go to the gym and your partner earns the points for their next plan. No chore lists, no blame.</p>
+    <div class="cta"><a class="btn lleno" href="#descargar">Download the app</a><a class="btn suave" href="#pareja">See how it works</a></div>
+    <p class="gratis"><svg data-i="corazon" data-s="22"></svg>Free, simple and no sign-up</p>
+    <div class="atajos"><a class="btn suave" href="#pareja">Couple</a><a class="btn suave" href="#familia">Family</a><a class="btn suave" href="#piso">Flat</a></div>
   </div>
-  <div class="escena" role="img" aria-label="Three phones running Vale!: a family ranking, a couple’s balance gauge and a shared flat’s ranking">
+  <div class="escena" role="img" aria-label="Three phones running Vale!: a couple’s balance gauge, a family ranking and a shared flat’s ranking">
     <div class="capa" data-v=".22"><div class="astro" style="width:520px;height:520px;margin:-300px 0 0 -260px;background:radial-gradient(circle at 50% 40%,#FFE3AE,#F6AE86 58%,#D97F80);box-shadow:0 0 120px 30px rgb(255 190 140 / .42)"></div></div>
-    <div class="capa" data-v="-.05" data-m="10"><div class="movil" style="--w:228px;--r:-8deg;margin-left:-158px;margin-top:34px"><div><img src="img/pareja.webp" alt="" width="720" height="1558"></div></div></div>
+    <div class="capa" data-v="-.05" data-m="10"><div class="movil" style="--w:228px;--r:-8deg;margin-left:-158px;margin-top:34px"><div><img src="img/familia.webp" alt="" width="720" height="1558"></div></div></div>
     <div class="capa" data-v="-.09" data-m="14"><div class="movil" style="--w:228px;--r:8deg;margin-left:158px;margin-top:62px"><div><img src="img/piso.webp" alt="" width="720" height="1558"></div></div></div>
-    <div class="capa" data-v=".05" data-m="-8"><div class="movil" style="--w:272px"><div><img src="img/familia.webp" alt="" width="720" height="1558"></div></div></div>
-    <div class="capa" data-v="-.13" data-m="-26" style="margin:-196px 0 0 var(--fx,-128px)"><div class="flota"><div class="vidrio ficha"><svg data-i="cocina"></svg>Cook dinner <b>+4</b></div></div></div>
-    <div class="capa" data-v="-.17" data-m="-34" style="margin:66px 0 0 var(--fy,138px)"><div class="flota f2"><div class="vidrio ficha"><svg data-i="cine"></svg>Movie night <b style="color:var(--pierde)">−5</b></div></div></div>
+    <div class="capa" data-v=".05" data-m="-8"><div class="movil" style="--w:272px"><div><img src="img/pareja.webp" alt="" width="720" height="1558"></div></div></div>
+    <div class="capa" data-v="-.13" data-m="-26" style="margin:-196px 0 0 var(--fx,-128px)"><div class="flota"><div class="vidrio ficha"><svg data-i="gym"></svg>Ana, at the gym <b>2 h</b></div></div></div>
+    <div class="capa" data-v="-.17" data-m="-34" style="margin:66px 0 0 var(--fy,138px)"><div class="flota f2"><div class="vidrio ficha"><svg data-i="regalo"></svg>Points for Daniel <b>+5</b></div></div></div>
     <div class="capa" data-v="-.2" data-m="-40" style="margin:206px 0 0 -116px"><div class="flota f3"><div class="btn lleno" style="transform:translate(-50%,-50%)">OK!</div></div></div>
   </div>
 </section>
 
-<section class="perfil ancho" id="familia" data-cielo="1">
+<section class="perfil ancho" id="pareja" data-cielo="1">
+  <div class="cab">
+    <div class="para sube"><svg data-i="corazon" data-s="30"></svg>For couples</div>
+    <h2 class="sube">Vale! doesn’t share out chores, it shares free time</h2>
+    <p class="lead sube">Other apps count who does more dishes. Vale! makes sure you both get time for yourselves, especially with children at home.</p>
+  </div>
+  <div class="prueba vidrio sube">
+    <div><h3>Try the gauge</h3><p>This is Ana’s view. When one goes out, it’s the other’s turn.</p>
+      <ul class="mas"><li><svg data-i="calendario"></svg>More time, more points: an hour isn’t a whole day</li><li><svg data-i="familia"></svg>It counts more if the other one looks after the kids</li><li><svg data-i="dado"></svg>A daily wheel that suggests a plan for two</li></ul></div>
+    <div class="toca">
+      <svg class="aro" viewBox="0 0 260 260" role="img" aria-label="Balance gauge"><circle cx="130" cy="130" r="108" style="fill:var(--hueco);stroke:var(--pista)" stroke-width="26"/><g id="marcas" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"></g>
+        <g id="espejo"><circle id="halo" cx="130" cy="130" r="108" fill="none" stroke-width="38" opacity=".2" pathLength="360" stroke-dasharray="360" stroke-dashoffset="360" transform="rotate(-90 130 130)"/><circle id="arco" cx="130" cy="130" r="108" fill="none" stroke-width="26" pathLength="360" stroke-dasharray="360" stroke-dashoffset="360" transform="rotate(-90 130 130)"/></g>
+        <path d="M130 14l7 13h-14z" fill="currentColor"/><g id="punto"><circle cx="130" cy="22" r="17" fill="#fff"/><circle id="nucleo" cx="130" cy="22" r="11"/></g>
+        <text id="num" x="130" y="132" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-family="Sora,sans-serif" font-weight="700" font-size="64">0</text></svg>
+      <div class="saldo"><div>Ana<b id="sa">0 h</b></div><div>Daniel<b id="sl">0 h</b></div></div>
+      <button class="btn suave" data-m5="-5">Ana goes to the gym</button><button class="btn suave" data-m5="6">Daniel goes cycling</button>
+      <p id="dice" role="status" style="margin:0"></p>
+    </div>
+  </div>
   <div class="dos">
     <div>
-      <div class="para sube"><svg data-i="familia" data-s="30"></svg>For families</div>
+      <h3 class="sube">It’s this simple: three taps and done</h3>
+      <div class="pasos vidrio sube">
+        <button aria-pressed="true"><i><svg data-i="gym"></svg></i><span><b>Ana asks for her time off</b><span>Spend, Gym, Request. That’s all.</span></span></button>
+        <button aria-pressed="false"><i><svg data-i="mensaje"></svg></i><span><b>Daniel answers with one tap</b><span>“OK!”, “OK! Then my turn” or “Better another day”.</span></span></button>
+        <button aria-pressed="false"><i><svg data-i="taza"></svg></i><span><b>The gauge shows whose turn it is</b><span>And how many hours off you’ve each had this week.</span></span></button>
+      </div>
+    </div>
+    <div class="ver"><div class="astro capa" data-v=".26" style="width:min(460px,100vw);height:min(460px,100vw);bottom:0;background:linear-gradient(#FFC07A,#F27E6A 62%,#C24F72);box-shadow:0 0 130px 30px rgb(255 140 110 / .36)"></div>
+      <div class="capa" data-v="-.07"><div class="movil"><div><img class="on" src="img/pareja-gastar.webp" alt="Screen with plans and their cost: gym, 5 points, is selected" loading="lazy" width="720" height="1558"><img src="img/pareja-valida.webp" alt="Daniel’s voucher bag: Ana wants to spend 5 points on two hours at the gym, and those points go to him" loading="lazy" width="720" height="1558"><img src="img/pareja.webp" alt="Balance gauge: it’s Ana’s turn for some time off, with each person’s free hours" loading="lazy" width="720" height="1558"></div></div></div></div>
+  </div>
+</section>
+
+<section class="perfil ancho" id="familia" data-cielo="2">
+  <div class="dos">
+    <div>
+      <div class="para sube"><svg data-i="familia" data-s="30"></svg>Also for families</div>
       <h2 class="sube">Make setting the table worth it</h2>
       <p class="lead sube">Children earn points by helping at home and spend them on what they enjoy most. The adults approve and set the prices.</p>
       <div class="pasos vidrio sube">
@@ -184,40 +220,10 @@ main{overflow-x:clip}
   </div>
 </section>
 
-<section class="perfil ancho" id="pareja" data-cielo="2">
-  <div class="dos">
-    <div class="ver"><div class="astro capa" data-v=".26" style="width:min(460px,100vw);height:min(460px,100vw);bottom:0;background:linear-gradient(#FFC07A,#F27E6A 62%,#C24F72);box-shadow:0 0 130px 30px rgb(255 140 110 / .36)"></div>
-      <div class="capa" data-v="-.07"><div class="movil"><div><img class="on" src="img/pareja-gastar.webp" alt="Screen with plans and their cost: gym, 5 points, is selected" loading="lazy" width="720" height="1558"><img src="img/pareja-valida.webp" alt="Daniel’s voucher bag: Ana wants to spend 5 points on the gym, and those points go to him" loading="lazy" width="720" height="1558"><img src="img/pareja.webp" alt="Balance gauge: Ana is 2 points up" loading="lazy" width="720" height="1558"></div></div></div></div>
-    <div>
-      <div class="para sube"><svg data-i="corazon" data-s="30"></svg>For couples</div>
-      <h2 class="sube">You hit the gym, Daniel gets the points</h2>
-      <p class="lead sube">No ranking and no chore list. When one of you takes time for yourself, the other gets those points. That way, free time is shared.</p>
-      <div class="pasos vidrio sube">
-        <button aria-pressed="true"><i><svg data-i="gym"></svg></i><span><b>Ana picks her plan</b><span>Gym, 5 points.</span></span></button>
-        <button aria-pressed="false"><i><svg data-i="mensaje"></svg></i><span><b>Daniel says “OK!” or negotiates</b><span>If he agrees, the 5 points are his.</span></span></button>
-        <button aria-pressed="false"><i><svg data-i="taza"></svg></i><span><b>The gauge shows where you stand</b><span>Close to zero, you’re in balance.</span></span></button>
-      </div>
-    </div>
-  </div>
-  <div class="prueba vidrio sube">
-    <div><h3>Try the gauge</h3><p>This is Ana’s view. Each plan tips the balance the other way.</p>
-      <ul class="mas"><li><svg data-i="dado"></svg>A daily wheel that also tips the balance</li><li><svg data-i="maleta"></svg>Your own plans, with the points you agree on</li></ul></div>
-    <div class="toca">
-      <svg class="aro" viewBox="0 0 260 260" role="img" aria-label="Balance gauge"><circle cx="130" cy="130" r="108" style="fill:var(--hueco);stroke:var(--pista)" stroke-width="26"/><g id="marcas" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"></g>
-        <g id="espejo"><circle id="halo" cx="130" cy="130" r="108" fill="none" stroke-width="38" opacity=".2" pathLength="360" stroke-dasharray="360" stroke-dashoffset="360" transform="rotate(-90 130 130)"/><circle id="arco" cx="130" cy="130" r="108" fill="none" stroke-width="26" pathLength="360" stroke-dasharray="360" stroke-dashoffset="360" transform="rotate(-90 130 130)"/></g>
-        <path d="M130 14l7 13h-14z" fill="currentColor"/><g id="punto"><circle cx="130" cy="22" r="17" fill="#fff"/><circle id="nucleo" cx="130" cy="22" r="11"/></g>
-        <text id="num" x="130" y="132" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-family="Sora,sans-serif" font-weight="700" font-size="64">0</text></svg>
-      <div class="saldo"><div>Ana<b id="sa">0</b></div><div>Daniel<b id="sl">0</b></div></div>
-      <button class="btn suave" data-m5="-5">Ana goes to the gym</button><button class="btn suave" data-m5="6">Daniel goes cycling</button>
-      <p id="dice" role="status" style="margin:0"></p>
-    </div>
-  </div>
-</section>
-
 <section class="perfil ancho" id="piso" data-cielo="3">
   <div class="dos">
     <div>
-      <div class="para sube"><svg data-i="amigos" data-s="30"></svg>For shared flats</div>
+      <div class="para sube"><svg data-i="amigos" data-s="30"></svg>Also for shared flats</div>
       <h2 class="sube">Credit for whoever cleans the bathroom</h2>
       <p class="lead sube">Everyone logs what they do and the others approve it. It’s all clear, with no notes on the fridge.</p>
       <div class="pasos vidrio sube">
@@ -239,17 +245,17 @@ main{overflow-x:clip}
 <section class="ancho" id="empezar" data-cielo="3">
   <h2 class="sube">Up and running in no time</h2>
   <ol class="tres">
-    <li class="vidrio sube"><svg data-i="familia" data-s="40"></svg><h3>Choose a profile</h3><p>An adult creates the room: family, couple or shared flat.</p></li>
+    <li class="vidrio sube"><svg data-i="familia" data-s="40"></svg><h3>Choose a profile</h3><p>An adult creates the room: couple, family or shared flat.</p></li>
     <li class="vidrio sube"><svg data-i="mensaje" data-s="40"></svg><h3>Share the link</h3><p>Whoever opens it picks their name and they’re in.</p></li>
     <li class="vidrio sube"><svg data-i="lavadora" data-s="40"></svg><h3>Request your first voucher</h3><p>Tasks and plans are already set up. Change them to suit you.</p></li>
   </ol>
-  <ul class="claro sube"><li class="vidrio">No accounts needed</li><li class="vidrio">No ads</li><li class="vidrio">In English, Spanish and French</li></ul>
+  <ul class="claro sube"><li class="vidrio">Free</li><li class="vidrio">No sign-up</li><li class="vidrio">No ads</li><li class="vidrio">In English, Spanish and French</li></ul>
 </section>
 
 <section id="descargar" data-cielo="3">
   <div class="ancho">
-    <h2 class="sube">Who’s setting the table tonight?</h2>
-    <p class="lead sube">Download Vale! and make every helping hand count.</p>
+    <h2 class="sube">Whose turn is it for some time off?</h2>
+    <p class="lead sube">A simple app, free and with no sign-up. Start in no time.</p>
     <div class="tiendas sube">
       <!-- DESCARGA DIRECTA, solo hasta que la app esté en Google Play. El archivo es conoce/vale-android.apk: con cada versión nueva, sustituirlo sin cambiarle el nombre. -->
       <a class="tienda lleno" id="apk" href="../vale-android.apk" download="vale.apk"><svg class="tz" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500v11M7.500 10.500l4.500 4.500 4.500-4.500M4.500 17.500v1.500a1.500 1.500 0 0 0 1.500 1.500h12a1.500 1.500 0 0 0 1.500-1.500v-1.500"/></svg><span><small>For Android, test version</small>Download now</span></a>
@@ -263,7 +269,7 @@ main{overflow-x:clip}
 </section>
 </main>
 
-<footer><div class="ancho"><a class="logo" href="#inicio" aria-label="Vale!, back to top">Vale!</a><span>Points only work inside the app and have no monetary value.</span><a href="../../privacidad.html#en">Privacy</a><span class="idiomas"><a href="../" hreflang="es" lang="es">Español</a><span>English</span><a href="../fr/" hreflang="fr" lang="fr">Français</a></span><span>© 2026 Vale! Studio</span></div></footer>
+<footer><div class="ancho"><a class="logo" href="#inicio" aria-label="Vale!, back to top">Vale!</a><span>Points only work inside the app and have no monetary value.</span><a href="../../privacidad.html#en">Privacy</a><span class="idiomas"><a href="../" hreflang="es" lang="es">Español</a><span>English</span><a href="../fr/" hreflang="fr" lang="fr">Français</a></span><span>© 2026 Yaeme Studio</span></div></footer>
 
 <script>
 {
@@ -294,9 +300,9 @@ tele:'<path d="M4.5 7.5h15A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.
 };
 $$('svg[data-i]').forEach(s=>{const n=s.dataset.s||26;s.setAttribute('viewBox','0 0 24 24');s.setAttribute('width',n);s.setAttribute('height',n);s.setAttribute('aria-hidden','true');s.classList.add('tz');s.innerHTML=IC[s.dataset.i]});
 
-// Cielos de la app: amanecer, día, ocaso y noche, con los tonos bajos algo más oscuros para que el texto se lea
-const CIELOS=[['22366F','56578F','94688A','BE7C70'],['16418C','2460AE','3272B2','4685B8'],['161B4A','48346F','964866','C36C50'],['070D26','0E1C48','17356E','1D4A76']];
-const CLAROS=[['DCE6FB','EBDDF0','FBD9CF','FFE3BF'],['CBE2FB','DAECFD','E9F4FE','F6FBFF'],['E3DAF6','F6D3E0','FFD3BE','FFE2B0'],['C9D3F5','D9DDF8','E6E3F8','F3E6F0']];
+// Cielos de la app: amanecer (portada), ocaso (pareja), día (familia) y noche (piso), con los tonos bajos algo más oscuros para que el texto se lea
+const CIELOS=[['22366F','56578F','94688A','BE7C70'],['161B4A','48346F','964866','C36C50'],['16418C','2460AE','3272B2','4685B8'],['070D26','0E1C48','17356E','1D4A76']];
+const CLAROS=[['DCE6FB','EBDDF0','FBD9CF','FFE3BF'],['E3DAF6','F6D3E0','FFD3BE','FFE2B0'],['CBE2FB','DAECFD','E9F4FE','F6FBFF'],['C9D3F5','D9DDF8','E6E3F8','F3E6F0']];
 const raiz=document.documentElement,claro=()=>raiz.dataset.modo==='claro',tonos=()=>claro()?CLAROS:CIELOS;
 const hx=v=>[0,2,4].map(i=>parseInt(v.slice(i,i+2),16)),capas=$$('#cielo i');
 const pintaCielos=()=>tonos().forEach((C,n)=>{C=C.map(hx);const fz=claro()?.45:1;const W=160,H=200,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),d=g.createImageData(W,H);
@@ -349,15 +355,15 @@ b.onclick=()=>document.startViewTransition&&!quieto.matches?document.startViewTr
 {const T=[['Walk the dog','perro',2],['Do homework','libro',3],['Tidy the bedroom','limpiar',2],['Help in the kitchen','cocina',3]];let n=0;const b=$('#sor');
 b.onclick=()=>{const [t,i,p]=T[n++%4];b.classList.remove('ya');void b.offsetWidth;b.classList.add('ya');b.innerHTML=`<svg class="tz" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg><span>${t}</span><small>Worth ${p*2} points today instead of ${p}</small>`}}
 
-// Medidor: 0 arriba, a la izquierda en verde si Ana gana y a la derecha en rojo si pierde
-{let v=0;const sg=n=>n>0?'+'+n:n<0?'−'+-n:'0',G='#45F0A0',P='#FF8590';
+// Medidor: 0 arriba, a la izquierda en verde si le toca a Ana y a la derecha en ámbar si le toca a Daniel
+{let v=0,ha=0,hl=0;const G='#45F0A0',P='#F5C542';
 $('#marcas').innerHTML=[...Array(20).keys()].filter(i=>i%10).map(i=>`<path d="M130 ${i%5?18:16}V${i%5?26:28}" transform="rotate(${i*18} 130 130)"/>`).join('');
 const pon=()=>{const a=Math.min(10,Math.abs(v))*17.2,c=v>0?G:v<0?P:'#C3D0E8';for(const e of [$('#arco'),$('#halo')]){e.style.strokeDashoffset=360-a;e.style.stroke=v?c:'transparent'}
   $('#espejo').setAttribute('transform',v>0?'translate(260 0) scale(-1 1)':'');$('#punto').style.transform=`rotate(${v>0?-a:a}deg)`;$('#nucleo').style.fill=c;
-  $('#num').textContent=sg(v);$('#sa').textContent=sg(v);$('#sl').textContent=sg(-v);$('#sa').style.color=v>0?'var(--gana)':v<0?'var(--pierde)':'';$('#sl').style.color=v<0?'var(--gana)':v>0?'var(--pierde)':'';
-  $('#dice').textContent=!v?'You’re in balance':v<0?'Now it’s Daniel’s turn for a plan':'Now it’s Ana’s turn for a plan';
+  $('#num').textContent=Math.abs(v);$('#sa').textContent=ha+' h';$('#sl').textContent=hl+' h';$('#sa').style.color=v>0?'var(--gana)':'';$('#sl').style.color=v<0?'var(--gana)':'';
+  $('#dice').textContent=!v?'You’re in balance':v<0?'It’s Daniel’s turn for some time off':'It’s Ana’s turn for some time off';
   $$('[data-m5]').forEach(b=>{const n=v+ +b.dataset.m5;b.disabled=Math.abs(n)>10;b.style.opacity=b.disabled?.45:1})};
-$$('[data-m5]').forEach(b=>b.onclick=()=>{v+=+b.dataset.m5;pon()});pon()}
+$$('[data-m5]').forEach(b=>b.onclick=()=>{const n=+b.dataset.m5;v+=n;n<0?ha+=2:hl+=2;pon()});pon()}
 
 // Validación entre todos
 {const B=$$('.votos button');B.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');const n=B.filter(x=>x.getAttribute('aria-pressed')==='true').length;
