@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vale! Prueba de vibraciones</title><meta name="robots" content="noindex"><link rel="icon" href="../fig.svg"><link rel="stylesheet" href="../fonts/fuentes.css">
+<style>
+*{box-sizing:border-box}html{background:#0F2350}body{margin:0;min-height:100dvh;color:#fff;font:400 17px/1.5 Inter,system-ui,sans-serif;background:linear-gradient(#0F2350,#2A4F92);-webkit-user-select:none;user-select:none}
+main{max-width:460px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px}h2{font-size:20px;margin:0 0 4px}p{margin:0 0 16px;color:#DCE6F8}
+section{margin-top:20px;padding:20px;border-radius:24px;background:rgba(8,20,50,.45)}
+button{min-height:52px;width:100%;border:0;border-radius:999px;background:#F5C542;color:#1a1a1a;font:600 17px Inter,system-ui,sans-serif;touch-action:manipulation}button:active{filter:brightness(.9)}
+.tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tipos button{background:rgba(255,255,255,.16);color:#fff}
+.w{position:relative;width:min(280px,72vw);aspect-ratio:1;margin:18px auto 20px;touch-action:none}.w svg{display:block;width:100%;height:100%;border-radius:50%}
+.w::before{content:"";position:absolute;z-index:2;top:-10px;left:50%;margin-left:-11px;border:11px solid transparent;border-top:18px solid #fff;border-bottom:0;pointer-events:none}
+.giro svg{transition:transform 4s cubic-bezier(.17,.8,.2,1)}#av{margin:0}
+</style></head><body><main>
+<h1>Prueba de vibraciones</h1><p id="av"></p>
+<section><h2>Botones</h2><p>Pulsa varias veces. Es el toque que llevan los botones de Vale!.</p><button id="b">Pulsa aquí</button></section>
+<section><h2>Ruleta con el dedo</h2><p>Arrástrala en círculo. Debe dar un toque por cada casilla, como la rueda de las alarmas.</p><div class="w" id="w"></div></section>
+<section id="solo" hidden><h2>Giro y tipos de vibración</h2><p>Así vibra la ruleta de Vale! al girar sola, y así cada aviso.</p><div class="w giro" id="g"></div><button id="gb">¡Girar!</button><div class="tipos" id="t" style="margin-top:14px"></div></section>
+</main><script src="../vibra.js"></script><script type="module">
+import {hapticDrag} from './ios-haptics.js';
+const $=s=>document.getElementById(s),N=8,S=360/N,C=['#F5C542','#17336E','#4DA3FF','#224687'],V=['+5','−2','+1','−5','+3','−1','+10','−3'];
+const pt=a=>{a=(a-90)*Math.PI/180;return `${(150+150*Math.cos(a)).toFixed(1)} ${(150+150*Math.sin(a)).toFixed(1)}`};
+const svg=`<svg viewBox="0 0 300 300" aria-hidden="true">${V.map((v,i)=>`<path d="M150 150L${pt(i*S)}A150 150 0 0 1 ${pt((i+1)*S)}Z" fill="${C[i%4]}"/><text transform="rotate(${(i+.5)*S} 150 150)" x="150" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="${i%2?'#fff':'#1a1a1a'}">${v}</text>`).join('')}<circle cx="150" cy="150" r="24" fill="#fff"/></svg>`;
+$('w').innerHTML=svg;$('g').innerHTML=svg;
+const m=vib.modo;
+$('av').textContent=m==='ios'?'En iPhone, comprueba que está activado Ajustes › Sonidos y vibraciones › Vibración del sistema.':m?'Comprueba que el móvil no tiene la vibración desactivada.':'Este dispositivo no permite vibrar desde una página web.';
+$('solo').hidden=!m||m==='ios';
+const drag=m==='ios'?hapticDrag($('w')):{trigger(){vib.da('paso')}};
+let rot=0,ult=null,cas=0;const ang=e=>{const r=$('w').getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+const w=$('w');
+w.addEventListener('pointerdown',e=>{ult=ang(e);if(m!=='ios')w.setPointerCapture(e.pointerId)});
+addEventListener('pointermove',e=>{if(ult==null)return;const a=ang(e);let d=a-ult;if(d>180)d-=360;if(d<-180)d+=360;ult=a;rot+=d;w.querySelector('svg').style.transform=`rotate(${rot}deg)`;const c=Math.floor(rot/S);if(c!==cas){cas=c;drag.trigger()}});
+for(const k of ['pointerup','pointercancel'])addEventListener(k,()=>{ult=null});
+let g=S/2;$('gb').onclick=()=>{const a=g+1800+Math.floor(Math.random()*N)*S;$('g').querySelector('svg').style.transform=`rotate(${a}deg)`;$('gb').disabled=true;vib.gira(g,a,S,4000);g=a;setTimeout(()=>$('gb').disabled=false,4200)};
+for(const [k,n] of [['firme','Botón principal'],['si','¡Vale! aceptado'],['no','Rechazado'],['fiesta','Ganas puntos']]){const b=document.createElement('button');b.textContent=n;b.onclick=()=>setTimeout(()=>vib.da(k),0);$('t').append(b)}
+</script></body></html>
