@@ -44,7 +44,7 @@ input,select{border:0;outline-offset:0}select{-webkit-appearance:none;appearance
 .lbl{font-size:14px;font-weight:600;color:var(--mute);margin:28px 0 10px;letter-spacing:-.005em}
 .muted{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.obox{background:var(--hoja)}#boot p{padding:10px 18px;border-radius:20px;background:var(--vid)}.turn span{color:var(--ink)}.pane :is(.danger:not(.sure),.addrow button),.pane>.chips .chip:not([aria-pressed=true]){background:var(--vid);box-shadow:var(--luz)}.pane .ico{background:var(--vid);box-shadow:var(--luz)}.odots i:not(.on){background:color-mix(in srgb,var(--ink) 20%,transparent)}</style>
+.obox{background:var(--hoja)}#boot p{padding:10px 18px;border-radius:20px;background:var(--vid)}.turn span{color:var(--ink)}.pane :is(.danger:not(.sure),.addrow button),:is(.pane,.spg)>.chips .chip:not([aria-pressed=true]){background:var(--vid);box-shadow:var(--luz)}.pane .ico{background:var(--vid);box-shadow:var(--luz)}.odots i:not(.on){background:color-mix(in srgb,var(--ink) 20%,transparent)}</style>
 </head>
 <body>
 <div id="fondo" aria-hidden="true"></div>
@@ -118,7 +118,7 @@ header h1{flex:1;display:flex}
 ;--luz:inset 0 2px 5px light-dark(rgb(255 255 255 / .75),rgb(255 255 255 / .1)),inset 0 -8px 18px light-dark(rgb(255 255 255 / .28),rgb(255 255 255 / .03));--sh:var(--luz),0 10px 30px light-dark(color-mix(in srgb,var(--ink) 9%,transparent),rgb(0 0 0 / .2));--brillo:inset 0 2px 6px rgb(255 255 255 / .34),inset 0 -10px 18px rgb(255 255 255 / .1),0 8px 22px color-mix(in srgb,var(--acc) 26%,transparent)}
 #fondo{position:fixed;inset:0;height:100lvh;z-index:-1;pointer-events:none;background:var(--img,none) center/cover}
 @media (prefers-reduced-transparency:reduce){:root{--vid:var(--card);--hoja:var(--bg)}.pane,.cbox,.bar>div{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
-:is(.hb,.card,.pal,.perf,.adj,.push,.sc,.tbox,.tnow,.thead,.bcard,.otile,.tile,.bitem,.rk,.trow,.hist,.plist,.alist):not(:empty){box-shadow:var(--sh)}
+:is(.hb,.card,.pal,.perf,.adj,.push,.sc,.tbox,.tnow,.thead,.bcard,.otile,.tile,.bitem,.rk,.trow,.hist,.plist,.alist,.slist):not(:empty){box-shadow:var(--sh)}
 .wheel{border-radius:50%;box-shadow:var(--sh)}
 
 .push{margin-top:10px;width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--vid);border-radius:var(--r1);padding:12px 16px;min-height:60px;font-weight:600}
@@ -239,6 +239,17 @@ header h1{flex:1;display:flex}
 .two button[aria-pressed=true]{background:var(--vid);box-shadow:var(--sh);color:var(--acc)}
 .danger{width:100%;min-height:50px;border-radius:999px;background:var(--campo);font-weight:600;font-size:15px;color:var(--ink)}
 .danger.sure{background:#B3261E;color:#fff;}
+/* Ajustes: lista de apartados y, dentro de cada uno, su página */
+#setPane{min-height:min(92vh,860px);overflow-x:hidden}
+.slist{display:grid;border-radius:var(--r1);background:var(--vid);padding:6px 0;overflow:hidden}
+.srow{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:8px 16px 8px 14px;background:none;border-radius:0;text-align:left;text-decoration:none;color:inherit;font-weight:600;font-size:16px;line-height:1.3}
+.srow>span{flex:1}.srow small{display:block;font-weight:400;font-size:13.5px;color:var(--mute);margin-top:1px}.srow.una small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow>svg.tz{flex:none;width:40px;height:40px;padding:8px;border-radius:13px;background:var(--tono)}.srow>svg.che{width:18px;height:18px;padding:0;background:none;color:var(--mute)}
+.swt{flex:none;width:52px;height:32px;border-radius:99px;background:var(--campo);position:relative;transition:background-color .18s}.swt::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .18s}
+[aria-checked=true]>.swt{background:var(--acc);box-shadow:var(--neon)}[aria-checked=true]>.swt::after{transform:translateX(20px)}
+.srow[aria-pressed]::after{content:"";width:24px;height:24px;flex:none}.srow[aria-pressed=true]::after{content:"✓";border-radius:50%;background:var(--acc);color:var(--on);font:700 14px/24px var(--fb);text-align:center}
+.scod{font-family:var(--fh);font-weight:700;font-size:22px;letter-spacing:.02em;overflow-wrap:anywhere;margin:0 0 14px;padding:16px 18px;border-radius:var(--r1);background:var(--vid);box-shadow:var(--sh)}.scod small{display:block;font:400 13.5px/1.4 var(--fb);letter-spacing:0;color:var(--mute)}
+.pane>.spg>.lbl:first-child{margin-top:4px}.spg>.danger+.muted,.spg>.go+.muted{margin:8px 4px 18px}.spg>.muted:first-child{margin-top:0}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 .cele{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:24px;background:light-dark(color-mix(in srgb,var(--ink) 20%,transparent),rgb(0 0 0 / .45))}
 .cele[hidden]{display:none}
@@ -346,6 +357,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const X='<svg class="tz" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 // Iconos propios de Vale!: línea fina (color del texto) y un guiño (.g) en el color de la paleta
 const ICONS={
+puntos:'<path d="M7.1 18.5a8.3 8.3 0 1 1 9.8 0"/><path class="g" d="M12 8.6v6.8M8.6 12h6.8"/>',
+invita:'<path d="M10 4.2a3.6 3.6 0 1 1-.01 0M3.5 20c0-4.3 2.3-6.5 6.5-6.5 1.6 0 2.9.3 3.9.9"/><path class="g" d="M18 14.5v6M15 17.5h6"/>',
+aspecto:'<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.6 0 2-1 1.6-2.1-.5-1.5.2-2.7 1.9-2.7h2.2c1.9 0 2.8-1.2 2.8-3.4 0-5-3.8-8.8-8.5-8.8z"/><path class="g" d="M8 11.5v.01M10.5 7.8v.01M15 8.2v.01"/>',
+avisos:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path class="g" d="M10 20.7a2.3 2.3 0 0 0 4 0"/>',
+idioma:'<path d="M12 3.5a8.5 8.5 0 1 1-.01 0M3.5 12h17"/><path class="g" d="M12 3.5c-4.6 5-4.6 12 0 17M12 3.5c4.6 5 4.6 12 0 17"/>',
+ayuda:'<path d="M5 4.5h14A1.5 1.5 0 0 1 20.5 6v9.5A1.5 1.5 0 0 1 19 17h-5.2L12 20.5 10.2 17H5a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 5 4.5z"/><path class="g" d="M10 8.9a2 2 0 1 1 2.9 1.7c-.6.3-.9.7-.9 1.3M12 14v.01"/>',
+avanzado:'<path d="M12 3.2l7.5 4.3v9L12 20.8l-7.5-4.3v-9z"/><path class="g" d="M12 9.3a2.7 2.7 0 1 1-.01 0"/>',
+candado:'<path d="M6 10.5h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM8 10.5V8a4 4 0 0 1 8 0v2.5"/><path class="g" d="M12 14.3v2.4"/>',
 familia:'<path d="M7 4.1a2.7 2.7 0 1 1-.01 0M17 4.1a2.7 2.7 0 1 1-.01 0M2.5 19.5c0-4.5 1.7-7 4.5-7 1 0 1.8.3 2.5.8M21.5 19.5c0-4.5-1.7-7-4.5-7-1 0-1.8.3-2.5.8"/><path class="g" d="M12 12.399999999999999a1.8 1.8 0 1 1-.01 0M8.6 20.7c.2-1.9 1.5-2.9 3.4-2.9s3.2 1 3.4 2.9"/>',
 monte:'<path d="M2.5 19.5l6.5-11 4 6.5 2.5-3.8 6 8.3z"/><path class="g" d="M17.5 4a2.3 2.3 0 1 1-.01 0"/>',
 correr:'<path d="M3 8v9a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 17c0-2.3-1.5-3.2-4-3.8-2.3-.6-3.7-2.2-4.7-5.7L9.8 9.2A4.5 4.5 0 0 1 3 8z"/><path class="g" d="M11.2 12.3l2.2-1.1M13.2 14.8l1.9-1.5"/>',
@@ -619,7 +638,7 @@ function giroAuto(){
   DeviceOrientationEvent.requestPermission().then(r=>listo(r==='granted'),()=>listo(false));
 }
 const pideGiro=()=>giroToque&&!med.on&&!quieto.matches&&ls.get('giro','')!=='no';
-function giroHTML(){return !GIRO||quieto.matches?'':`<h3 class="lbl">Movimiento</h3><button class="danger" data-a="giroT" aria-pressed="${med.on}">${med.on?'No mover al inclinar el móvil':'Mover al inclinar el móvil'}</button>`}
+function giroHTML(){return !GIRO||quieto.matches?'':`<h3 class="lbl">Movimiento</h3><div class="slist"><button class="srow" data-a="giroT" role="switch" aria-checked="${med.on}"><span>Mover al inclinar el móvil<small>El medidor y el fondo siguen el movimiento.</small></span><i class="swt"></i></button></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a=giro],[data-a=giroT]');
   if(b){if(b.dataset.a==='giroT'&&med.on){ls.set('giro','no');giroOff();renderSet()}else giroPide().then(()=>{if(ui.set)renderSet()});return}
   });
@@ -730,22 +749,38 @@ function lookHTML(){return `<h3 class="lbl">Paleta de colores</h3>
   <div class="pals">${palList().map(p=>`<button class="pal" data-a="pal" data-id="${p.id}" aria-pressed="${palEf()===p.id}">${p.n}<div class="sw">${p.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div></button>`).join('')}</div>
   <h3 class="lbl">Tipografía</h3>
   <div class="pals">${FONTS.map(f=>`<button class="pal fnt" data-a="font" data-id="${f.id}" aria-pressed="${font===f.id}"><span style="font-family:${f.f.replace(/"/g,'&quot;')},sans-serif;font-size:26px;font-weight:600;display:block;line-height:1.1">Vale 42</span>${f.n}</button>`).join('')}</div>
-  <p class="muted" id="aspP">La paleta y la tipografía son de cada uno: personaliza tu Vale! sin cambiar el de los demás.</p>`}
-function avisosHTML(){return `${{on:`<p style="margin:0 0 10px">Avisos activados en este móvil.</p><button class="danger" data-a="pushOff">Desactivar avisos</button>`,off:`<button class="go" data-a="pushOn" style="margin-top:0">Activar avisos</button><p class="muted">${APP?'Te avisamos cuando te manden un vale. El aviso puede tardar unos minutos.':sinRul()?'Te avisamos cuando te manden un vale.':'Te avisamos cuando te manden un vale y cuando tu ruleta del día esté lista.'}</p>`,denied:`<p class="muted" style="margin:0">Los avisos están bloqueados. Actívalos en Ajustes del móvil › Notificaciones › Vale!.</p>`,install:`<p class="muted" style="margin:0">En iPhone los avisos solo funcionan si añades Vale! a la pantalla de inicio (Compartir › Añadir a pantalla de inicio) y la abres desde el icono.</p>`,no:`<p class="muted" style="margin:0">Este navegador no admite avisos.</p>`}[pushState()]}`}
-function langHTML(){return `<h3 class="lbl">Idioma</h3>
-  <div class="pals">${[['auto','Automático'],['es','Español'],['en','English'],['fr','Français']].map(([k,n])=>`<button class="pal" data-a="lang" data-id="${k}" aria-pressed="${(ls.get('lang','auto'))===k}">${n}</button>`).join('')}</div>`}
+  <p class="muted" id="aspP">Solo cambia en tu móvil. Los demás conservan el suyo.</p>`}
+const avisoTxt=()=>APP?'Te avisamos cuando te manden un vale. El aviso puede tardar unos minutos.':sinRul()?'Te avisamos cuando te manden un vale.':'Te avisamos cuando te manden un vale y cuando tu ruleta del día esté lista.';
+function avisosHTML(){const s=pushState();if(s==='on'||s==='off')return `<div class="slist"><button class="srow" data-a="${s==='on'?'pushOff':'pushOn'}" role="switch" aria-checked="${s==='on'}"><span>Avisos en este móvil<small>${avisoTxt()}</small></span><i class="swt"></i></button></div>`;
+  return `<p class="muted">${{denied:'Los avisos están bloqueados. Actívalos en Ajustes del móvil › Notificaciones › Vale!.',install:'En iPhone los avisos solo funcionan si añades Vale! a la pantalla de inicio (Compartir › Añadir a pantalla de inicio) y la abres desde el icono.',no:'Este navegador no admite avisos.'}[s]}</p>`}
+const LANGS=[['auto','Automático'],['es','Español'],['en','English'],['fr','Français']];
+function langHTML(){return `<div class="slist">${LANGS.map(([k,n])=>`<button class="srow" data-a="lang" data-id="${k}" aria-pressed="${ls.get('lang','auto')===k}"><span>${n}${k==='auto'?'<small>El mismo idioma que tu móvil.</small>':''}</span></button>`).join('')}</div>`}
 const TIPS=['No compartas el código de la sala con nadie de fuera.','Usa un apodo, no tu nombre completo.','Si algo te molesta o no lo entiendes, cuéntaselo a una persona adulta.'];
 const tipsHTML=()=>`<ul class="tips">${TIPS.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+// ===== Ajustes: menú por apartados =====
+// ui.setP es la página abierta (null = el menú). Primero lo que cambia para toda la sala y después lo que solo cambia en este móvil.
+const CHE='<svg class="tz che" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const setRow=(p,i,t,d)=>`<button class="srow una" data-a="setP" data-id="${p}">${icon(i,40)}<span>${t}${d?`<small>${d}</small>`:''}</span>${CHE}</button>`;
+const setCard=(t,rows)=>`<h3 class="lbl">${t}</h3><div class="slist">${rows.filter(Boolean).join('')}</div>`;
+const setTop=t=>`<div class="top">${t?`<button class="ico" data-a="setP" data-id="" aria-label="Volver a Ajustes"><svg class="tz" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>`:''}<h2 id="setT">${t||'Ajustes'}</h2><button class="ico" data-a="closeSet" aria-label="Cerrar">${X}</button></div>`;
+const setPoli=()=>POLITICA?`<div class="slist"><a class="srow" href="privacidad.html"><span>Política de privacidad</span>${CHE}</a></div>`:'';
+const hayAvisos=()=>sb&&sala&&me!=null;
+const setMovil=()=>setCard('Solo en tu móvil',[
+  setRow('look','aspecto','Aspecto',`${[...PALS].find(p=>p.id===palEf())?.n||''} · ${FONTS.find(f=>f.id===font)?.n||''}`),
+  hayAvisos()&&setRow('avis','avisos','Avisos',{on:'Activados',off:'Desactivados',denied:'Bloqueados en este móvil',install:'Añade Vale! a tu pantalla de inicio',no:'No disponibles aquí'}[pushState()]),
+  setRow('lang','idioma','Idioma',LANGS.find(l=>l[0]===ls.get('lang','auto'))?.[1])]);
+const SETP={look:['Aspecto',()=>lookHTML()],avis:['Avisos',()=>avisosHTML()],lang:['Idioma',()=>langHTML()]};
+const SETKID={...SETP,tips:['Usar Vale! con seguridad',()=>tipsHTML()]};
+// Al repintar (un toque o datos nuevos de la sala) el foco sigue en el mismo botón
+function pintaSet(P,menu){const p=P[ui.setP],f=document.activeElement?.closest?.('#setPane [data-a]')?.dataset;if(!p)ui.setP=null;$('#setPane').innerHTML=setTop(p&&p[0])+`<div class="spg">${p?p[1]():menu()}</div>`;
+  if(f)$$('#setPane [data-a]').find(b=>b.dataset.a===f.a&&b.dataset.id===f.id&&b.dataset.k===f.k)?.focus({preventScroll:true})}
+function setIr(p){
+  const de=ui.setP;ui.setP=p||null;ui.quita=null;ui.wipe=ui.wipeRoom=false;renderSet();
+  const g=$('#setPane');g.scrollTop=0;(ui.setP?$('#setPane .top .ico'):$(`#setPane [data-a=setP][data-id="${de}"]`))?.focus({preventScroll:true});
+  if(!quieto.matches)$('#setPane .spg').animate?.([{transform:`translateX(${ui.setP?28:-28}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'cubic-bezier(.2,.8,.2,1)'})}
 function renderSetKid(){
-  $('#setPane').innerHTML=`<div class="top"><h2 id="setT">Ajustes</h2><button class="ico" data-a="closeSet" aria-label="Cerrar">${X}</button></div>
-  ${lookHTML()}
-  ${sb&&sala&&me!=null?`<h3 class="lbl">Avisos</h3>${avisosHTML()}`:''}
-  ${langHTML()}
-  <h3 class="lbl">Para usar Vale! con seguridad</h3>${tipsHTML()}
-  <h3 class="lbl">Personas adultas</h3>
-  ${cfg.pin?`<button class="go" data-a="adultZone" style="margin-top:0">Ajustes para adultos</button><p class="muted">Hace falta el PIN de adulto de la sala.</p>`:''}
-  <p class="muted"><a href="privacidad.html" style="color:inherit">Política de privacidad</a></p>`;
-}
+  pintaSet(SETKID,()=>setMovil()+setCard('Más',[setRow('tips','ayuda','Usar Vale! con seguridad','Tres consejos'),
+    cfg.pin&&`<button class="srow una" data-a="adultZone">${icon('candado',40)}<span>Ajustes para adultos<small>Hace falta el PIN de adulto de la sala.</small></span>${CHE}</button>`])+`<div style="height:12px"></div>`+setPoli())}
 
 // PIN de adulto: en la sala solo se guarda un resumen con sal, no el PIN
 async function pinHash(pin,sal){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(pin),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(sal),iterations:150000},k,256);return btoa(String.fromCharCode(...new Uint8Array(b)))}
@@ -793,11 +828,12 @@ function askEdad(){
       if(!$('#gateSheet').hidden)renderGate();if(!ls.get('onb',false))onbOpen();renderData();show()}})}});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=Number(b.dataset.id);
+  if(a==='setP')setIr(b.dataset.id);
   if(a==='pinX')pinClose();
   if(a==='edadX')askEdad();
   if(a==='kidT'){if(esNino(i)){kidOff(i);saveCfg();renderSet()}else kidOn(i)}
   if(a==='pinNew')pinOpen({t:'Cambiar el PIN de adulto',nuevo:true,go:'Guardar el PIN',ok(){saveCfg()}});
-  if(a==='adultZone')pinOpen({t:'Ajustes para adultos',pide:true,go:'Entrar',ok(){ui.adult=Date.now()+3e5;ui.set=true}});
+  if(a==='adultZone')pinOpen({t:'Ajustes para adultos',pide:true,go:'Entrar',ok(){ui.adult=Date.now()+3e5;ui.set=true;ui.setP=null}});
   if(a==='kidRetry')pull();
 });
 
@@ -811,39 +847,47 @@ function partHTML(){
   return `<h3 class="lbl">Participantes</h3>
   <div class="plist">${todos().map(i=>`<div class="prow"><input class="inp" id="nm_${i}" value="${esc(name(i))}" aria-label="Nombre de la persona ${i+1}" maxlength="20">${fam&&!esNino(i)?`<button class="chip nino" data-a="rol" data-id="${i}" aria-pressed="${esVal(i)}">${esVal(i)?'✓ Valida':'Valida'}</button>`:''}${fuera(i)?`<button class="chip nino" data-a="lejos" data-id="${i}" aria-pressed="${cfg.lejos.includes(i)}">${cfg.lejos.includes(i)?'✓ De viaje':'De viaje'}</button>`:''}${(pf()?fam&&!esVal(i):sb&&sala)&&(i!==me||esNino(i))?`<button class="chip nino" data-a="kidT" data-id="${i}" aria-pressed="${esNino(i)}">${esNino(i)?'✓ Menor':'Menor'}</button>`:''}${puedeQuitar(i)?`<button class="del" data-a="delP" data-id="${i}" ${ui.quita===i?'style="width:auto;color:#B3261E;font-weight:700"':''} aria-label="Quitar a ${esc(name(i))}">${ui.quita===i?'¿Quitar?':X}</button>`:''}</div>`).join('')}</div>
   ${N()<8&&pf()!=='pareja'?`<div class="addrow"><button data-a="addP" style="flex:1">${fam?'+ Añadir hijo o hija':'+ Añadir participante'}</button></div>`:''}
-  <p class="muted">${pf()==='pareja'?'Los puntos que gasta una persona los gana la otra. La ruleta del día también mueve la balanza.':fam?'Quien valida no suma puntos ni sale en el ranking. Los demás compiten entre sí.':pf()==='piso'?'Validan todos menos quien pide el vale. A las 48 horas sin respuesta cuenta como un sí. Marca «De viaje» a quien no esté y no habrá que esperarle.':'Todos compiten a la vez. Cualquier otro participante puede validar un vale.'}</p>
+  <p class="muted">${pf()==='pareja'?'Toca un nombre para cambiarlo.':fam?'Quien valida no suma puntos ni sale en el ranking. Los demás compiten entre sí.':pf()==='piso'?'Validan todos menos quien pide el vale. A las 48 horas sin respuesta cuenta como un sí. Marca «De viaje» a quien no esté y no habrá que esperarle.':'Todos compiten a la vez. Cualquier otro participante puede validar un vale.'}</p>
   ${pf()&&pf()!=='pareja'&&cfg.baja.length?`<p class="muted">Ya no participan:</p><div class="chips">${cfg.baja.map(i=>`<button class="chip" data-a="vuelve" data-id="${i}">+ ${esc(name(i))}</button>`).join('')}</div>`:''}
   ${fam||(!pf()&&sb&&sala)?`<p class="muted">Marca «Menor» en los niños y niñas. En su móvil no habrá ruleta ni textos libres, y los ajustes de la sala pedirán un PIN de adulto.</p>${cfg.pin?`<button class="danger" data-a="pinNew">Cambiar el PIN de adulto</button>`:''}`:''}`}
+const probar=()=>!pf()||local;
+Object.assign(SETP,{
+part:['Perfil y participantes',()=>`<h3 class="lbl">Perfil de la sala</h3>
+  ${pf()?`<div class="perf">${icon(PERF[pf()].i)}<span>${PERF[pf()].n}<small>${PERF[pf()].d}</small></span></div><button class="danger" data-a="perfOpen" style="margin-top:10px">Cambiar de perfil</button>`:`<button class="go" data-a="perfOpen" style="margin-top:0">Elegir perfil</button><p class="muted">Pareja, familia o piso compartido. Cada uno tiene sus reglas.</p>`}
+  ${partHTML()}`],
+punt:['Puntuación',()=>`<p class="muted">${pf()==='pareja'?'Los puntos que gasta una persona los gana la otra. La ruleta del día también mueve la balanza.':'Decidid cuánto vale cada cosa. El cambio se aplica a los próximos vales.'}</p>
+  ${pf()==='pareja'?actList('gasta','Vuestros ratos y lo que cuestan'):actList('gana','Para ganar puntos')+(sinGasto()?'':actList('gasta','Para gastar puntos'))}
+  ${pf()==='familia'&&cfg.val.length>1?'<p class="muted">Marca «Los dos» en lo que tengáis que validar ambos. En lo demás basta con uno.</p>':''}`],
+inv:['Invitar',()=>`<p class="scod"><small>Código de vuestra sala</small><span>${esc(sala)}</span></p>
+  <button class="go" data-a="copyInv" style="margin-top:0">Invitar a esta sala</button><p class="muted">Para alguien que juega con vosotros.</p>
+  <button class="danger" data-a="copyApp">Recomendar Vale!</button><p class="muted">Para que otras personas creen su propia sala. No entran en la vuestra.</p>`],
+help:['Ayuda y privacidad',()=>`<h3 class="lbl">Qué es Vale!</h3>
+  <p style="margin:0 0 12px">Un juego de puntos para repartir mejor las cosas de casa y el tiempo libre. En pareja, en familia o en un piso compartido.</p>
+  <button class="danger" data-a="onbOpen">Ver otra vez la introducción</button>
+  <h3 class="lbl">Privacidad</h3>${setPoli()}
+  <p class="muted">${local?'Modo local: los datos se guardan solo en este móvil.':'Los datos se comparten con quien esté en la sala.'}</p>`],
+adv:['Ajustes avanzados',()=>`${probar()?`<h3 class="lbl">Probar como</h3>
+  <div class="two">${todos().map(i=>`<button data-a="me" data-id="${i}" aria-pressed="${me===i}">${esc(name(i))}</button>`).join('')}</div>
+  <p class="muted">En pruebas puedes cambiar de persona para pedir un vale y aprobarlo tú.</p>`:''}
+  ${sb&&sala?`<h3 class="lbl">Este móvil</h3><button class="danger" data-a="leave">Salir de esta sala</button><p class="muted">No se borra nada. Para volver necesitas el código de la sala.</p>`:''}
+  <h3 class="lbl">Borrar datos de todos</h3>
+  <button class="danger${ui.wipe?' sure':''}" data-a="wipe">${ui.wipe?'Toca otra vez para borrar todos los vales':'Borrar todos los vales'}</button><p class="muted">Los puntos vuelven a cero. Los nombres y las actividades se quedan.</p>
+  ${sb&&sala?`<button class="danger${ui.wipeRoom?' sure':''}" data-a="wipeRoom">${ui.wipeRoom?'Toca otra vez para borrar la sala para todos':'Borrar la sala y todos sus datos'}</button><p class="muted">Se borran los nombres, los vales y los avisos de todos. No se puede deshacer.</p>`:''}`]});
 function renderSet(){
   if(locked())return renderSetKid();
-  $('#setPane').innerHTML=`<div class="top"><h2 id="setT">Ajustes</h2><button class="ico" data-a="closeSet" aria-label="Cerrar">${X}</button></div>
-  <h3 class="lbl" style="margin-top:0">Perfil de la sala</h3>
-  ${pf()?`<div class="perf">${icon(PERF[pf()].i)}<span>${PERF[pf()].n}<small>${PERF[pf()].d}</small></span></div><button class="danger" data-a="perfOpen" style="margin-top:10px">Cambiar de perfil</button>`:`<button class="go" data-a="perfOpen" style="margin-top:0">Elegir perfil</button><p class="muted">Pareja, familia o piso compartido. Cada uno tiene sus reglas.</p>`}
-  ${partHTML()}
-  ${pf()==='pareja'?actList('gasta','Vuestros ratos y lo que cuestan'):actList('gana','Ganas puntos con… (echar una mano)')+(sinGasto()?'':actList('gasta','Gastas puntos en… (ocio)'))}
-  ${pf()==='familia'&&cfg.val.length>1?'<p class="muted">Marca «Los dos» en lo que tengáis que validar ambos. En lo demás basta con uno.</p>':''}
-  ${lookHTML()}
-  <h3 class="lbl">Sala</h3>
-  ${sb&&sala?`<p style="margin:0 0 10px">Código: <b>${esc(sala)}</b></p><button class="go" data-a="copyInv" style="margin-top:0">Invitar a esta sala</button><p class="muted">Para alguien que juega con vosotros.</p><button class="danger" data-a="copyApp">Invitar a otra persona a crear su sala</button><p class="muted">Empieza de cero, con su propia sala. No entra en la vuestra.</p><button class="danger" data-a="leave" style="margin-top:10px">Salir de esta sala</button>`:`<p class="muted" style="margin:0">Estás en modo local. <button class="danger" data-a="gReset" style="margin-top:10px">Crear una sala o unirme a una</button></p>`}
-  <h3 class="lbl">Avisos</h3>
-  ${avisosHTML()}${giroHTML()}
-  ${pf()&&!local?'':`<h3 class="lbl">Probar como</h3>
-  <div class="two">${todos().map(i=>`<button data-a="me" data-id="${i}" aria-pressed="${me===i}">${esc(name(i))}</button>`).join('')}</div>
-  <p class="muted">En pruebas puedes cambiar de persona para pedir un vale y aprobarlo tú.</p>`}
-  ${langHTML()}
-  <h3 class="lbl">Qué es Vale!</h3>
-  <p style="margin:0 0 10px">Un juego de puntos para repartir mejor las cosas de casa y el tiempo libre. En pareja, en familia o en un piso compartido.</p>
-  <button class="danger" data-a="onbOpen">Ver otra vez la introducción</button>
-  <h3 class="lbl">Datos de prueba</h3>
-  <button class="danger${ui.wipe?' sure':''}" data-a="wipe">${ui.wipe?'Toca otra vez para borrar todos los vales':'Borrar todos los vales'}</button>
-  ${sb&&sala?`<h3 class="lbl">Privacidad</h3>${POLITICA?`<p class="muted" style="margin-top:0"><a href="privacidad.html" style="color:inherit">Política de privacidad</a></p>`:''}<button class="danger${ui.wipeRoom?' sure':''}" data-a="wipeRoom">${ui.wipeRoom?'Toca otra vez para borrar la sala para todos':'Borrar la sala y todos sus datos'}</button><p class="muted">Se borran los nombres, los vales y los avisos de todos. No se puede deshacer.</p>`:POLITICA?`<p class="muted"><a href="privacidad.html" style="color:inherit">Política de privacidad</a></p>`:''}
-  <p class="muted">${local?'Modo local: los datos se guardan solo en este móvil.':'Los datos se comparten con quien esté en la sala.'}</p>`;
-}
+  if(ui.setP==='inv'&&!(sb&&sala))ui.setP=null;
+  const n=k=>cfg[k].length,L=todos().map(name).map(esc).join(', ');
+  pintaSet(SETP,()=>setCard('Para toda la sala',[
+    setRow('part',pf()?PERF[pf()].i:'amigos','Perfil y participantes',(pf()?PERF[pf()].n:'Sin perfil')+' · '+L),
+    setRow('punt','puntos','Puntuación',pf()==='pareja'?`Lo que cuestan ${n('gasta')} ratos`:sinGasto()?`${n('gana')} tareas para ganar`:`${n('gana')} para ganar · ${n('gasta')} para gastar`),
+    sb&&sala?setRow('inv','invita','Invitar','Comparte el código de la sala'):`<button class="srow una" data-a="gReset">${icon('invita',40)}<span>Crear una sala o unirme a una<small>Ahora los datos están solo en este móvil</small></span>${CHE}</button>`])
+  +setMovil()
+  +setCard('Más',[setRow('help','ayuda','Ayuda y privacidad','Cómo funciona y qué guardamos'),setRow('adv','avanzado','Ajustes avanzados',sb&&sala?'Salir de la sala y borrar datos':'Borrar datos')]))}
 
 function renderWho(){
   if(asKid()&&!local){
     $('#whoPane').innerHTML=cfg.kids.length?`<div class="top"><h2 id="whoT">¿Quién eres?</h2></div><p class="muted" style="margin-top:0">Elige tu nombre. Después, una persona adulta tiene que poner su PIN.</p><div class="two" style="margin-top:14px">${cfg.kids.filter(i=>i<N()).map(i=>`<button data-a="me" data-id="${i}" style="min-height:64px;font-size:18px">${esc(name(i))}</button>`).join('')}</div>`
-    :`<div class="top"><h2 id="whoT">Pide ayuda a una persona adulta</h2></div><p style="margin-top:0">En su móvil tiene que abrir Ajustes › Participantes y marcar «Menor» junto a tu nombre.</p><button class="go" data-a="kidRetry">Ya está</button>`;
+    :`<div class="top"><h2 id="whoT">Pide ayuda a una persona adulta</h2></div><p style="margin-top:0">En su móvil tiene que abrir Ajustes › Perfil y participantes y marcar «Menor» junto a tu nombre.</p><button class="go" data-a="kidRetry">Ya está</button>`;
     $('#whoPane').insertAdjacentHTML('beforeend','<button class="danger" data-a="leave" style="margin-top:12px">Usar otro código</button>');return}
   $('#whoPane').innerHTML=`<div class="top"><h2 id="whoT">¿Quién eres?</h2></div><p class="muted" style="margin-top:0">Así sabremos quién pide el vale y quién lo valida.</p><div class="two" style="margin-top:14px">${todos().map(i=>`<button data-a="me" data-id="${i}" style="min-height:64px;font-size:18px">${esc(name(i))}</button>`).join('')}</div>`;
 }
@@ -999,7 +1043,7 @@ function spin(){
 }
 function renderRulN(){const b=$('#rulN');if(!b)return;const n=pf()==='familia'?(me!=null&&!esVal(me)&&cfg.gana.length&&!sorHecho(me)?1:0):sinRul()?0:rulLeftN();b.hidden=!n;b.textContent=n;
   const h=$('#rulHome'),u=rulToday();h.classList.toggle('lista',n>0);h.querySelector('small').textContent=u?`Hoy: ${u.pts>0?'+':u.pts<0?'−':''}${Math.abs(u.pts)}`:'Tu tirada está lista'}
-function openAdd(mode){if(me==null)return;if(!ids().length){ui.set=true;show();return}if(pf()==='pareja')mode='gasta';ui={...ui,add:true,mas:false,mode,sel:null,pts:0,note:'',other:'',with:[]};show()}
+function openAdd(mode){if(me==null)return;if(!ids().length){ui.set=true;ui.setP='part';show();return}if(pf()==='pareja')mode='gasta';ui={...ui,add:true,mas:false,mode,sel:null,pts:0,note:'',other:'',with:[]};show()}
 
 function setMe(i){const first=me==null;me=i;ls.set('yo',me);show();renderData();if(ui.set)renderSet();if(first)applyHash();pushSync();pushUI();if(first)celeCheck(vales)}
 document.addEventListener('click',async e=>{
@@ -1076,8 +1120,8 @@ $('#openGasta').onclick=()=>openAdd('gasta');
 $('#rulHome').onclick=$('#openRul').onclick=()=>{if(me==null||sinDia())return;ui.rulOpen=true;ui.rul={rot:0,spin:false,res:null};show()};
 $('#goHome').onclick=()=>{ui.add=false;ui.rulOpen=false;ui.bagOpen=false;ui.set=false;ui.histOpen=false;ui.rankOpen=false;show();scrollTo({top:0,behavior:'smooth'})};
 $('#openBag').onclick=()=>{if(me==null)return;ui.bagOpen=true;show()};
-$('#openSet').onclick=()=>{ui.set=true;ui.adult=0;show()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(ui.add||ui.set||ui.bagOpen||ui.histOpen||ui.rankOpen||(ui.rulOpen&&!ui.rul.spin))){ui.add=false;ui.set=false;ui.rulOpen=false;ui.bagOpen=false;ui.histOpen=false;ui.rankOpen=false;show()}});
+$('#openSet').onclick=()=>{ui.set=true;ui.setP=null;ui.adult=0;show();$('#setPane').scrollTop=0};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.set&&ui.setP&&$('#pinSheet').hidden){setIr();return}if(e.key==='Escape'&&(ui.add||ui.set||ui.bagOpen||ui.histOpen||ui.rankOpen||(ui.rulOpen&&!ui.rul.spin))){ui.add=false;ui.set=false;ui.rulOpen=false;ui.bagOpen=false;ui.histOpen=false;ui.rankOpen=false;show()}});
 
 // ===== Avisos push =====
 const FN=()=>(conf().url||'').replace(/\/$/,'')+'/functions/v1/notify';
@@ -1114,10 +1158,11 @@ function loadLocal(){local=true;sb=null;vales=ls.get('vales',[]);const c=ls.get(
 window.valeAvisos=ok=>{flash(ok?'Avisos activados en este móvil.':'Sin permiso para avisos. Puedes activarlo en los ajustes del móvil.');pushUI()};
 window.valeAtras=()=>{ // botón Atrás: cierra lo que esté abierto y dice si había algo
   if(!$('#pinSheet').hidden){if(pinJob?.fijo)return false;pinClose();return true}
-  if(!$('#perfSheet').hidden){perfClose();return true}
+  if(!$('#perfSheet').hidden){perfX();return true}
   if(!$('#cele').hidden){$('#cele').hidden=true;return true}
   if(!$('#onb').hidden)return false;
   if(ui.rul.spin)return true;
+  if(ui.set&&ui.setP){setIr();return true}
   if(ui.add||ui.set||ui.rulOpen||ui.bagOpen||ui.histOpen||ui.rankOpen){Object.assign(ui,{add:false,set:false,adult:0,rulOpen:false,bagOpen:false,histOpen:false,rankOpen:false});show();return true}
   return false};
 function appSync(){const cod=ls.get('sala',null);if(!APP||(cod&&!loaded))return;const c=conf();APP.estado(JSON.stringify({url:c.url,key:c.key,sala:cod||'',me:me==null?-1:me,lang:window.valeLang?window.valeLang():'es',vistos:pendLists().forMe.map(v=>v.id+v.st)}))}
@@ -1165,7 +1210,8 @@ function perfGente(p){
 function perfPone(p){
   const L=perfGente(p),g=cfg.per[p],y=me??L[0];
   ui.pc={p,two:p==='pareja'&&g?L.filter(i=>!g.baja.includes(i)).slice(0,2):[y,...L.filter(i=>i!==y)].slice(0,2),val:(g?.val?.length?g.val:cfg.val.length?cfg.val:[y]).filter(i=>L.includes(i))}}
-function perfOpen(){ui.set=false;perfPone(pf());show();renderPerf()}
+function perfX(){ui.set=ui.pv;perfClose()} // cerrar sin cambiar: vuelve a Ajustes si se abrió desde ahí
+function perfOpen(){ui.pv=ui.set;ui.set=false;perfPone(pf());show();renderPerf()}
 function perfClose(){ui.pc=null;$('#perfSheet').hidden=true;show()}
 function renderPerf(){
   const c=ui.pc,L=perfGente(c.p),g=c.p!==pf()&&cfg.per[c.p],chips=(sel,a)=>`<div class="chips">${L.map(i=>`<button class="chip" data-a="${a}" data-id="${i}" aria-pressed="${sel.includes(i)}">${esc(name(i))}</button>`).join('')}</div>`;
@@ -1192,7 +1238,7 @@ function perfGo(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=Number(b.dataset.id),c=ui.pc,tg=L=>L.includes(i)?L.filter(x=>x!==i):[...L,i];
   if(a==='perfOpen'){if(!locked())perfOpen();return}
   if(!c)return;
-  if(a==='perfX')perfClose();
+  if(a==='perfX')perfX();
   if(a==='perfSel'){perfPone(b.dataset.id);renderPerf()}
   if(a==='perfTwo'){c.two=tg(c.two).slice(-2);renderPerf()}
   if(a==='perfVal'){c.val=tg(c.val);renderPerf()}
@@ -1236,7 +1282,7 @@ async function pull(){
   if(me!=null&&(me>=N()||cfg.baja.includes(me)))fueraYo();vuelveYo();
   vales=(a.data.vales||[]).filter(Boolean);celeCheck(vales);
   flash('Sala '+sala+' · datos compartidos y al día.');
-  renderData();if(ui.set&&!$('#setPane').contains(document.activeElement))renderSet();if(me==null)renderWho();if(ui.add&&!$('#addPane').contains(document.activeElement))renderAdd();
+  renderData();if(ui.set&&!document.activeElement?.matches('#setPane input'))renderSet();if(me==null)renderWho();if(ui.add&&!$('#addPane').contains(document.activeElement))renderAdd();
   return true;
 }
 function listen(){
@@ -1313,7 +1359,7 @@ function pintaEstacion(){const e=estacion();if(!e)return;const R=Math.random,n=(
 function applyTema(){const t=temaHoy();document.documentElement.dataset.tema=t||'';document.querySelectorAll('.tdeco').forEach(e=>e.remove());pintaEstacion();renderTema();}const TICO={navidad:'<svg class="tz tdib" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.800L7.300 11h2.200l-4.200 6.500h13.400L14.500 11h2.200zM12 17.500v3.300"/><path class="g" d="M12 2a0.9 0.9 0 1 1-.01 0M12 10v.01M9.8 14.4v.01M14 14v.01"/></svg>',finano:'<svg class="tz tdib" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6L6 19.500h12zM4.300 19.500h15.400"/><path class="g" d="M12 2.7a1.6 1.6 0 1 1-.01 0M9.700 11.500l4.300 2.700M8 15.300l5.600 3.600M18 6v.01M20.300 9v.01M5.800 5.500v.01M4 8.800v.01"/></svg>',verano:'<svg class="tz tdib" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.4a4.6 4.6 0 1 1-.01 0M12 2.3v1.9M12 19.8v1.9M2.3 12h1.9M19.8 12h1.9M5.1 5.1l1.4 1.4M17.5 17.5l1.4 1.4M5.1 18.9l1.4-1.4M17.5 6.5l1.4-1.4"/><path class="g" d="M10.2 12.7a2.3 2.3 0 0 0 3.6 0"/></svg>'};const retoHoy=()=>pf()==='pareja'?null:temaHoy()||(conVotos()?'reto':null);
 Object.assign(TTX.es,{reto:'Reto de la semana',preto:'En juego: la estrella '+EMJ.star});Object.assign(TTX.en,{reto:'Challenge of the week',preto:'Up for grabs: the star '+EMJ.star});Object.assign(TTX.fr,{reto:'Défi de la semaine',preto:'En jeu : l’étoile '+EMJ.star});
 TICO.reto=EMJ.star;
-function renderTema(){let b=$('#temaBox');const t=retoHoy();if(!t){if(b)b.remove();return}if(!b){$('#rank').insertAdjacentHTML('beforebegin','<div id="temaBox"></div>');b=$('#temaBox')}const X=TTX[tLang()]||TTX.es,S=stats(),top=Math.max(0,...S.map(s=>s.w)),lead0=S.filter(s=>s.w===top&&top>0),tied=lead0.length>1,lead=tied?[...lead0].sort((a,b)=>reachT(a.i)-reachT(b.i)).slice(0,1):lead0;const nm=lead.map(s=>{let n=name(s.i);const m=/^Persona ([0-9]+)$/.exec(n);if(m&&tLang()!=='es')n=(tLang()==='en'?'Person ':'Personne ')+m[1];return esc(n)}).join(X.y);const dow=(new Date().getDay()+6)%7,left=6-dow;b.className='tbox tb2 '+t;b.innerHTML=`<div class="trow2"><div class="tico" aria-hidden="true">${TICO[t]}</div><div class="ttx"><b>${X[t]}</b><span>${!lead.length?X['p'+t]:(tied?X.tie:X.lead).replace('{n}',nm).replace('{w}',top)}</span></div><small class="tleft">${left?X.left.replace('{d}',left+1):X.last}</small></div><div class="tweek" role="img" aria-label="${dow+1}/7">${[0,1,2,3,4,5,6].map(k=>`<i${k<=dow?' class="on"':''}></i>`).join('')}</div><button class="tq" data-a="temaInfo">${(QTX[tLang()]||QTX.es).q}<svg class="tz" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M9 5.500l6.500 6.500L9 18.500"/></svg></button>`;}const QTX={es:{q:'¿Qué puedo ganar?',how:'Cómo se gana',howT:'Cada vale de «Ganar» que se valida entre el lunes y el domingo suma para el reto. Lo que gastas no te resta.',prize:'El premio',pnavidad:'La estrella '+EMJ.star+' para quien más puntos sume en la semana.',pfinano:'La corona de Año Nuevo '+EMJ.crown+' para quien más puntos sume en la semana.',pverano:'El helado de oro '+EMJ.ice+' para quien más puntos sume en la semana.',deal:'Pactad entre todos qué trae: elegir la peli del finde, la cena del domingo o librarse de una tarea.',tie:'Si hay empate',tieT:'Gana quien llegó antes a esa puntuación: cuenta la hora en que se validó su último vale.',when:'Cuándo',wnavidad:'Del 20 de diciembre al 6 de enero. Cada lunes empieza un reto nuevo desde cero.',wfinano:'Del 29 de diciembre al 1 de enero. Cuentan los puntos de esta semana.',wverano:'En julio y agosto. Cada lunes empieza un reto nuevo desde cero.',now:'Ahora mismo',ok:'¡Entendido!',close:'Cerrar'},en:{q:'What can I win?',how:'How to win',howT:'Every “Earn” voucher approved between Monday and Sunday counts for the challenge. What you spend doesn’t count against you.',prize:'The prize',pnavidad:'The star '+EMJ.star+' for whoever earns the most points this week.',pfinano:'The New Year crown '+EMJ.crown+' for whoever earns the most points this week.',pverano:'The golden ice cream '+EMJ.ice+' for whoever earns the most points this week.',deal:'Agree together on what it brings: picking the weekend film, Sunday dinner or skipping a chore.',tie:'If there’s a tie',tieT:'Whoever reached that score first wins: what counts is when their last voucher was approved.',when:'When',wnavidad:'From 20 December to 6 January. A new challenge starts from zero every Monday.',wfinano:'From 29 December to 1 January. This week’s points count.',wverano:'In July and August. A new challenge starts from zero every Monday.',now:'Right now',ok:'Got it!',close:'Close'},fr:{q:'Qu’est-ce que je peux gagner ?',how:'Comment gagner',howT:'Chaque bon « Gagner » validé entre lundi et dimanche compte pour le défi. Ce que tu dépenses ne te retire rien.',prize:'Le prix',pnavidad:'L’étoile '+EMJ.star+' pour celui qui gagne le plus de points de la semaine.',pfinano:'La couronne du Nouvel An '+EMJ.crown+' pour celui qui gagne le plus de points de la semaine.',pverano:'La glace d’or '+EMJ.ice+' pour celui qui gagne le plus de points de la semaine.',deal:'Décidez ensemble ce qu’il apporte : choisir le film du week-end, le dîner du dimanche ou échapper à une corvée.',tie:'En cas d’égalité',tieT:'Celui qui a atteint ce score en premier gagne : on regarde l’heure de validation de son dernier bon.',when:'Quand',wnavidad:'Du 20 décembre au 6 janvier. Chaque lundi, un nouveau défi repart de zéro.',wfinano:'Du 29 décembre au 1er janvier. Les points de cette semaine comptent.',wverano:'En juillet et août. Chaque lundi, un nouveau défi repart de zéro.',now:'En ce moment',ok:'Compris !',close:'Fermer'}};const QI={p:'<svg class="tz" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11.5h14v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM4 7.5h16a.5 .5 0 0 1 .5 .5v3.5h-17V8a.5 .5 0 0 1 .5-.5z"/><path class="g" d="M12 20.5V7.5C9 7.5 7 6.2 7.3 4.5S11 2.8 12 7.5C13 2.8 16.4 2.8 16.7 4.5S15 7.5 12 7.5"/></svg>',h:'<svg class="tz" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 5v14M3.5 12h14"/><path class="g" d="M18.5 3v4M16.5 5h4"/></svg>',t:'<svg class="tz" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.2a3.5 3.5 0 1 1-.01 0M2.3 20c0-4.2 2-6.3 5.7-6.3s5.7 2.1 5.7 6.3"/><path class="g" d="M15 4.5a3.5 3.5 0 1 1 0 6.5M17 13.9c3 .4 4.7 2.5 4.7 6.1"/></svg>',w:'<svg class="tz" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 9.5h16M8 3v3.5M16 3v3.5"/><path class="g" d="M9 14.6l2.2 2.2 4-4"/></svg>'};const QPF={es:{howP:'Suma cada tarea validada, el día en que la pediste.',howT:'Suma cada tarea validada, el día en que la pediste, y también la ruleta o el reto sorpresa. Lo que gastas no te resta.',tieT:'Gana quien llegó antes a esa puntuación. Cuenta cuándo pediste el vale, no cuándo te lo validaron.',preto:'La estrella '+EMJ.star+' para quien más puntos sume en la semana.',wreto:'Todo el año. Cada lunes empieza un reto nuevo desde cero.'},en:{howP:'Every approved task counts on the day you asked for it.',howT:'Every approved task counts on the day you asked for it, and so does the wheel or the surprise challenge. What you spend doesn’t count against you.',tieT:'Whoever reached that score first wins. What counts is when you asked for the voucher, not when it was approved.',preto:'The star '+EMJ.star+' for whoever earns the most points this week.',wreto:'All year round. A new challenge starts from zero every Monday.'},fr:{howP:'Chaque tâche validée compte le jour où tu l’as demandée.',howT:'Chaque tâche validée compte le jour où tu l’as demandée, tout comme la roue ou le défi surprise. Ce que tu dépenses ne compte pas contre toi.',tieT:'La première personne arrivée à ce score gagne. C’est l’heure de la demande qui compte, pas celle de la validation.',preto:'L’étoile '+EMJ.star+' pour celui qui gagne le plus de points de la semaine.',wreto:'Toute l’année. Chaque lundi, un nouveau défi repart de zéro.'}};function temaInfo(on){let sh=$('#temaSheet');if(!on){if(sh)sh.hidden=true;return}const t=retoHoy();if(!t)return;if(!sh){document.body.insertAdjacentHTML('beforeend','<div class="sheet" id="temaSheet" hidden><div class="pane tinfo" role="dialog" aria-modal="true" aria-labelledby="temaT" id="temaPane"></div></div>');sh=$('#temaSheet')}const Q0=QTX[tLang()]||QTX.es,Q=pf()?{...Q0,...QPF[tLang()]}:Q0,T=TTX[tLang()]||TTX.es,st=$('#temaBox .ttx span'),lf=$('#temaBox .tleft');const row=(ic,h,p)=>`<div class="trow"><span class="tic" aria-hidden="true">${ic}</span><div><b>${h}</b><p>${p}</p></div></div>`;$('#temaPane').className='pane tinfo '+t;$('#temaPane').innerHTML=`<div class="thead ${t}"><button class="ico tclose" data-a="temaInfoX" aria-label="${Q.close}">${X}</button><div class="tbig">${TICO[t]}</div><h2 id="temaT">${T[t]}</h2><p>${Q['p'+t]}</p></div>`+row(QI.p,Q.prize,Q.deal)+row(QI.h,Q.how,sinGasto()?Q.howP:Q.howT)+row(QI.t,Q.tie,Q.tieT)+row(QI.w,Q.when,Q['w'+t])+(st?`<div class="tnow"><small>${Q.now}</small><b>${st.innerHTML}</b>${lf?`<span>${lf.textContent}</span>`:''}</div>`:'')+`<button class="go" data-a="temaInfoX">${Q.ok}</button>`;sh.hidden=false;$('#temaPane .tclose').focus()}document.addEventListener('click',e=>{if(e.target.closest('[data-a=temaInfo]'))return temaInfo(true);if(e.target.closest('[data-a=temaInfoX]')||e.target.id==='temaSheet')temaInfo(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')temaInfo(false)});const reachT=i=>llegada(i,weekStart());function mejorRacha(i){const ds=[...new Set(vales.filter(v=>v.st==='ok'&&kind(v)==='gana'&&inV(v,i)).map(v=>{const d=new Date(tv(v));d.setHours(12,0,0,0);return d.getTime()}))].sort((a,b)=>a-b);let best=0,run=0,prev=0;for(const t of ds){run=prev&&Math.round((t-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=t}return best}{const _r=renderData;renderData=function(){_r();renderTema();if(loaded&&sala){clearTimeout(copiaT);copiaT=setTimeout(guardaCopia,400)}}}{const _s=renderSet;renderSet=function(){_s();const p=$('#aspP');if(!p)return;const v=ls.get('tema','auto');p.insertAdjacentHTML('afterend',`<h3 class="lbl">Decoración de temporada</h3><div class="pals">${[['auto','Según la fecha'],['off','Sin decoración']].map(([k,n])=>`<button class="pal" data-a="temaSet" data-id="${k}" aria-pressed="${v===k}">${n}</button>`).join('')}</div><p class="muted">El fondo cambia con la estación. En Navidad, Fin de Año y verano hay además una semana especial.</p>`)}}document.addEventListener('click',e=>{const b=e.target.closest('[data-a=temaSet]');if(!b)return;ls.set('tema',b.dataset.id);applyPal();applyTema();renderSet()});function start(){
+function renderTema(){let b=$('#temaBox');const t=retoHoy();if(!t){if(b)b.remove();return}if(!b){$('#rank').insertAdjacentHTML('beforebegin','<div id="temaBox"></div>');b=$('#temaBox')}const X=TTX[tLang()]||TTX.es,S=stats(),top=Math.max(0,...S.map(s=>s.w)),lead0=S.filter(s=>s.w===top&&top>0),tied=lead0.length>1,lead=tied?[...lead0].sort((a,b)=>reachT(a.i)-reachT(b.i)).slice(0,1):lead0;const nm=lead.map(s=>{let n=name(s.i);const m=/^Persona ([0-9]+)$/.exec(n);if(m&&tLang()!=='es')n=(tLang()==='en'?'Person ':'Personne ')+m[1];return esc(n)}).join(X.y);const dow=(new Date().getDay()+6)%7,left=6-dow;b.className='tbox tb2 '+t;b.innerHTML=`<div class="trow2"><div class="tico" aria-hidden="true">${TICO[t]}</div><div class="ttx"><b>${X[t]}</b><span>${!lead.length?X['p'+t]:(tied?X.tie:X.lead).replace('{n}',nm).replace('{w}',top)}</span></div><small class="tleft">${left?X.left.replace('{d}',left+1):X.last}</small></div><div class="tweek" role="img" aria-label="${dow+1}/7">${[0,1,2,3,4,5,6].map(k=>`<i${k<=dow?' class="on"':''}></i>`).join('')}</div><button class="tq" data-a="temaInfo">${(QTX[tLang()]||QTX.es).q}<svg class="tz" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M9 5.500l6.500 6.500L9 18.500"/></svg></button>`;}const QTX={es:{q:'¿Qué puedo ganar?',how:'Cómo se gana',howT:'Cada vale de «Ganar» que se valida entre el lunes y el domingo suma para el reto. Lo que gastas no te resta.',prize:'El premio',pnavidad:'La estrella '+EMJ.star+' para quien más puntos sume en la semana.',pfinano:'La corona de Año Nuevo '+EMJ.crown+' para quien más puntos sume en la semana.',pverano:'El helado de oro '+EMJ.ice+' para quien más puntos sume en la semana.',deal:'Pactad entre todos qué trae: elegir la peli del finde, la cena del domingo o librarse de una tarea.',tie:'Si hay empate',tieT:'Gana quien llegó antes a esa puntuación: cuenta la hora en que se validó su último vale.',when:'Cuándo',wnavidad:'Del 20 de diciembre al 6 de enero. Cada lunes empieza un reto nuevo desde cero.',wfinano:'Del 29 de diciembre al 1 de enero. Cuentan los puntos de esta semana.',wverano:'En julio y agosto. Cada lunes empieza un reto nuevo desde cero.',now:'Ahora mismo',ok:'¡Entendido!',close:'Cerrar'},en:{q:'What can I win?',how:'How to win',howT:'Every “Earn” voucher approved between Monday and Sunday counts for the challenge. What you spend doesn’t count against you.',prize:'The prize',pnavidad:'The star '+EMJ.star+' for whoever earns the most points this week.',pfinano:'The New Year crown '+EMJ.crown+' for whoever earns the most points this week.',pverano:'The golden ice cream '+EMJ.ice+' for whoever earns the most points this week.',deal:'Agree together on what it brings: picking the weekend film, Sunday dinner or skipping a chore.',tie:'If there’s a tie',tieT:'Whoever reached that score first wins: what counts is when their last voucher was approved.',when:'When',wnavidad:'From 20 December to 6 January. A new challenge starts from zero every Monday.',wfinano:'From 29 December to 1 January. This week’s points count.',wverano:'In July and August. A new challenge starts from zero every Monday.',now:'Right now',ok:'Got it!',close:'Close'},fr:{q:'Qu’est-ce que je peux gagner ?',how:'Comment gagner',howT:'Chaque bon « Gagner » validé entre lundi et dimanche compte pour le défi. Ce que tu dépenses ne te retire rien.',prize:'Le prix',pnavidad:'L’étoile '+EMJ.star+' pour celui qui gagne le plus de points de la semaine.',pfinano:'La couronne du Nouvel An '+EMJ.crown+' pour celui qui gagne le plus de points de la semaine.',pverano:'La glace d’or '+EMJ.ice+' pour celui qui gagne le plus de points de la semaine.',deal:'Décidez ensemble ce qu’il apporte : choisir le film du week-end, le dîner du dimanche ou échapper à une corvée.',tie:'En cas d’égalité',tieT:'Celui qui a atteint ce score en premier gagne : on regarde l’heure de validation de son dernier bon.',when:'Quand',wnavidad:'Du 20 décembre au 6 janvier. Chaque lundi, un nouveau défi repart de zéro.',wfinano:'Du 29 décembre au 1er janvier. Les points de cette semaine comptent.',wverano:'En juillet et août. Chaque lundi, un nouveau défi repart de zéro.',now:'En ce moment',ok:'Compris !',close:'Fermer'}};const QI={p:'<svg class="tz" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11.5h14v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM4 7.5h16a.5 .5 0 0 1 .5 .5v3.5h-17V8a.5 .5 0 0 1 .5-.5z"/><path class="g" d="M12 20.5V7.5C9 7.5 7 6.2 7.3 4.5S11 2.8 12 7.5C13 2.8 16.4 2.8 16.7 4.5S15 7.5 12 7.5"/></svg>',h:'<svg class="tz" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 5v14M3.5 12h14"/><path class="g" d="M18.5 3v4M16.5 5h4"/></svg>',t:'<svg class="tz" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.2a3.5 3.5 0 1 1-.01 0M2.3 20c0-4.2 2-6.3 5.7-6.3s5.7 2.1 5.7 6.3"/><path class="g" d="M15 4.5a3.5 3.5 0 1 1 0 6.5M17 13.9c3 .4 4.7 2.5 4.7 6.1"/></svg>',w:'<svg class="tz" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 9.5h16M8 3v3.5M16 3v3.5"/><path class="g" d="M9 14.6l2.2 2.2 4-4"/></svg>'};const QPF={es:{howP:'Suma cada tarea validada, el día en que la pediste.',howT:'Suma cada tarea validada, el día en que la pediste, y también la ruleta o el reto sorpresa. Lo que gastas no te resta.',tieT:'Gana quien llegó antes a esa puntuación. Cuenta cuándo pediste el vale, no cuándo te lo validaron.',preto:'La estrella '+EMJ.star+' para quien más puntos sume en la semana.',wreto:'Todo el año. Cada lunes empieza un reto nuevo desde cero.'},en:{howP:'Every approved task counts on the day you asked for it.',howT:'Every approved task counts on the day you asked for it, and so does the wheel or the surprise challenge. What you spend doesn’t count against you.',tieT:'Whoever reached that score first wins. What counts is when you asked for the voucher, not when it was approved.',preto:'The star '+EMJ.star+' for whoever earns the most points this week.',wreto:'All year round. A new challenge starts from zero every Monday.'},fr:{howP:'Chaque tâche validée compte le jour où tu l’as demandée.',howT:'Chaque tâche validée compte le jour où tu l’as demandée, tout comme la roue ou le défi surprise. Ce que tu dépenses ne compte pas contre toi.',tieT:'La première personne arrivée à ce score gagne. C’est l’heure de la demande qui compte, pas celle de la validation.',preto:'L’étoile '+EMJ.star+' pour celui qui gagne le plus de points de la semaine.',wreto:'Toute l’année. Chaque lundi, un nouveau défi repart de zéro.'}};function temaInfo(on){let sh=$('#temaSheet');if(!on){if(sh)sh.hidden=true;return}const t=retoHoy();if(!t)return;if(!sh){document.body.insertAdjacentHTML('beforeend','<div class="sheet" id="temaSheet" hidden><div class="pane tinfo" role="dialog" aria-modal="true" aria-labelledby="temaT" id="temaPane"></div></div>');sh=$('#temaSheet')}const Q0=QTX[tLang()]||QTX.es,Q=pf()?{...Q0,...QPF[tLang()]}:Q0,T=TTX[tLang()]||TTX.es,st=$('#temaBox .ttx span'),lf=$('#temaBox .tleft');const row=(ic,h,p)=>`<div class="trow"><span class="tic" aria-hidden="true">${ic}</span><div><b>${h}</b><p>${p}</p></div></div>`;$('#temaPane').className='pane tinfo '+t;$('#temaPane').innerHTML=`<div class="thead ${t}"><button class="ico tclose" data-a="temaInfoX" aria-label="${Q.close}">${X}</button><div class="tbig">${TICO[t]}</div><h2 id="temaT">${T[t]}</h2><p>${Q['p'+t]}</p></div>`+row(QI.p,Q.prize,Q.deal)+row(QI.h,Q.how,sinGasto()?Q.howP:Q.howT)+row(QI.t,Q.tie,Q.tieT)+row(QI.w,Q.when,Q['w'+t])+(st?`<div class="tnow"><small>${Q.now}</small><b>${st.innerHTML}</b>${lf?`<span>${lf.textContent}</span>`:''}</div>`:'')+`<button class="go" data-a="temaInfoX">${Q.ok}</button>`;sh.hidden=false;$('#temaPane .tclose').focus()}document.addEventListener('click',e=>{if(e.target.closest('[data-a=temaInfo]'))return temaInfo(true);if(e.target.closest('[data-a=temaInfoX]')||e.target.id==='temaSheet')temaInfo(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')temaInfo(false)});const reachT=i=>llegada(i,weekStart());function mejorRacha(i){const ds=[...new Set(vales.filter(v=>v.st==='ok'&&kind(v)==='gana'&&inV(v,i)).map(v=>{const d=new Date(tv(v));d.setHours(12,0,0,0);return d.getTime()}))].sort((a,b)=>a-b);let best=0,run=0,prev=0;for(const t of ds){run=prev&&Math.round((t-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=t}return best}{const _r=renderData;renderData=function(){_r();renderTema();if(loaded&&sala){clearTimeout(copiaT);copiaT=setTimeout(guardaCopia,400)}}}{const _s=renderSet;renderSet=function(){_s();const p=$('#aspP');if(!p)return;const v=ls.get('tema','auto');p.insertAdjacentHTML('afterend',giroHTML());p.insertAdjacentHTML('afterend',`<h3 class="lbl">Decoración de temporada</h3><div class="pals">${[['auto','Según la fecha'],['off','Sin decoración']].map(([k,n])=>`<button class="pal" data-a="temaSet" data-id="${k}" aria-pressed="${v===k}">${n}</button>`).join('')}</div><p class="muted">El fondo cambia con la estación. En Navidad, Fin de Año y verano hay además una semana especial.</p>`)}}document.addEventListener('click',e=>{const b=e.target.closest('[data-a=temaSet]');if(!b)return;ls.set('tema',b.dataset.id);applyPal();applyTema();renderSet()});function start(){
   readInvite();if(me==null&&edad()==null)askEdad();else if(!ls.get('onb',false))onbOpen();
   boot(true);abreCopia();applyPal();applyTema();renderData();show();applyHash();
   connect();
