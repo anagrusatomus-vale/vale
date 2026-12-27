@@ -1520,5 +1520,34 @@ const lock=()=>{try{if(small()&&screen.orientation&&screen.orientation.lock)scre
 lock();document.addEventListener('visibilitychange',()=>{if(!document.hidden)lock()});
 }
 </script>
+<style>
+/* Afinado de lectura y tacto (27-dic, revisión con UI UX Pro Max). Va detrás de todos los demás estilos */
+/* 1. Escala de texto 13/14/16/20/24: nada por debajo de 13 */
+.bar button{font-size:13px}.hb small,.push small{font-size:13px}.badge{font-size:12px;min-width:20px;height:20px;line-height:20px}
+.sc .pts,.sc.top .aro .pts,.tag,.lbl:not(h2),.srow small,.alert small,.bitem small,.sc .meta,.ttx,.marc small,.tile .muted,#temaBox .tq{font-size:14px}
+#temaBox .tleft,#status:not(:empty){font-size:13px}.sc .who small{font-size:14px}
+.lbl:not(h2){text-transform:none;letter-spacing:0}
+/* 2. Dedo: 48 px en todo lo que se toca y 8 px entre botones */
+.chip,.arow .chip,.step button,.giro,#diff button,.ico{min-height:48px}.step button,.ico{width:48px}.dur{gap:8px}#temaBox .tq{min-height:44px;padding-right:12px;margin-bottom:-8px}.grid{gap:12px}
+/* 3. Una sola acción encendida por pantalla: el aviso pendiente pasa a cristal neutro y conserva su número en color */
+.alert{background:var(--vid)!important;background-image:var(--reflejo)!important}
+:root[data-bal] #rulHome.lista{background:linear-gradient(180deg,rgb(255 255 255 / .2),transparent 55%,rgb(255 255 255 / .1)),color-mix(in srgb,var(--acc) 88%,transparent)!important;color:var(--on)}
+:root[data-bal] #rulHome.lista :is(small,svg.tz){color:var(--on)!important;opacity:1}:root[data-bal] #rulHome.lista .tz .g{stroke:var(--on)}
+/* 4. Lo elegido se reconoce sin depender del color: marca además del tinte */
+.tile{position:relative}.tile[aria-pressed=true]::after{content:"✓";position:absolute;right:12px;bottom:12px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--on);font:700 14px/24px var(--fb);text-align:center}
+.tile[aria-pressed=true] b{padding-right:30px}.chip[aria-pressed=true]{font-weight:700}.chip[aria-pressed=true]::before{content:"✓ "}.dur .chip[aria-pressed=true]::before{content:none}
+/* 5. Ritmo de 8 y cuadrículas sin huecos */
+.tile:last-child:nth-child(odd){grid-column:1/-1}.homebtns,:root[data-bal] .homebtns{gap:8px;margin-top:16px}.rank{gap:8px}.alert{margin-top:16px}.diff{margin-top:16px}:root[data-bal] #diff{margin-top:16px}
+/* 6. El botón apagado se lee: 4,5:1 */
+.go:disabled{color:var(--ink);opacity:.82}
+.hb{padding-inline:14px;gap:10px}.homebtns .hb:not(#rulHome) small{white-space:nowrap}
+@media (max-width:380px){.sc .meta,.ttx{font-size:13px}.hb{padding-inline:12px;gap:8px}}
+/* 7. Los textos que medían menos de 4,5:1 */
+#temaBox .tq{color:color-mix(in srgb,var(--acc) 62%,#fff)}.sc .pos,.rk .p{color:var(--ink)}.sc .who small{opacity:1}
+html:root:root .chip[aria-pressed=true]{background-color:color-mix(in srgb,var(--acc) 28%,var(--btn))!important;color:#fff!important}
+/* 8. Cristal un punto más denso, para que los textos lleguen a 4,5:1 también al amanecer */
+html:root:root{--reflejo:linear-gradient(rgb(6 14 50 / .2),rgb(6 14 50 / .2)),linear-gradient(180deg,rgb(255 255 255 / .09),rgb(255 255 255 / .03) 46%,rgb(255 255 255 / .065))}:is(#status,.diff):not(:empty,:has(button)){background-image:linear-gradient(rgb(6 14 50 / .2),rgb(6 14 50 / .2))}
+html:root:root .tile[aria-pressed=true]{background-color:color-mix(in srgb,var(--acc) 26%,var(--vid))!important}
+</style>
 </body>
 </html>
