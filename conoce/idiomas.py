@@ -27,7 +27,7 @@ T=[
 ('<option value="./" selected>ES</option><option value="en/">EN</option><option value="fr/">FR</option>','<option value="../">ES</option><option value="./" selected>EN</option><option value="../fr/">FR</option>','<option value="../">ES</option><option value="../en/">EN</option><option value="./" selected>FR</option>'),
 ('<span>Español</span><a href="en/" hreflang="en" lang="en">English</a><a href="fr/" hreflang="fr" lang="fr">Français</a>','<a href="../" hreflang="es" lang="es">Español</a><span>English</span><a href="../fr/" hreflang="fr" lang="fr">Français</a>','<a href="../" hreflang="es" lang="es">Español</a><a href="../en/" hreflang="en" lang="en">English</a><span>Français</span>'),
 # Portada
-('<h1>Tu rato libre cuenta. Y el suyo.</h1>', '<h1>Your free time counts. So does theirs.</h1>', '<h1>Votre temps libre compte. Le sien aussi.</h1>'),
+('<h1>Tu rato libre cuenta. Y el suyo también.</h1>', '<h1>Your free time counts. So does theirs.</h1>', '<h1>Votre temps libre compte. Le sien aussi.</h1>'),
 ('Tú te vas al gimnasio y tu pareja gana los puntos para su próximo plan. Así los dos tenéis vuestro rato.', 'You go to the gym and your partner earns the points for their next plan. That way you both get your time.', 'Vous allez à la salle de sport, votre moitié gagne les points pour sa prochaine sortie. Ainsi, chacun a son moment.'),
 ('</svg>Gratis, sin registro y muy sencilla<', '</svg>Free, simple and no sign-up<', '</svg>Gratuit, simple et sans inscription<'),
 ('>Descargar la app<','>Download the app<','>Télécharger l’app<'),
