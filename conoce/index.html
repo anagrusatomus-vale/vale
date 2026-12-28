@@ -268,7 +268,7 @@ main{overflow-x:clip}
 </section>
 </main>
 
-<footer><div class="ancho"><a class="logo" href="#inicio" aria-label="Vale!, volver arriba">Vale!</a><span>Los puntos solo sirven dentro de la app y no tienen valor económico.</span><a href="../privacidad.html">Privacidad</a><span class="idiomas"><span>Español</span><a href="en/" hreflang="en" lang="en">English</a><a href="fr/" hreflang="fr" lang="fr">Français</a></span><span>© 2026 Yaeme Studio</span></div></footer>
+<footer><div class="ancho"><a class="logo" href="#inicio" aria-label="Vale!, volver arriba">Vale!</a><span>Los puntos solo sirven dentro de la app y no tienen valor económico.</span><a href="../privacidad.html">Privacidad</a><button type="button" data-cookies hidden>Cookies</button><span class="idiomas"><span>Español</span><a href="en/" hreflang="en" lang="en">English</a><a href="fr/" hreflang="fr" lang="fr">Français</a></span><span>© 2026 Yaeme Studio</span></div></footer>
 
 <script>
 {
@@ -375,5 +375,6 @@ $('#sig').onclick=()=>{if(k<3)k++;else{k=0;r=1-r}pon()};B.forEach((b,i)=>b.oncli
   $('#nora').textContent=n===2?13:9;$('#nora').style.color=n===2?'var(--acc)':'';$('#voto').textContent=['Faltan dos síes','Falta un sí','¡Vale! Nora suma 4 puntos'][n]})}
 }
 </script>
+<script src="cookies.js"></script>
 </body>
 </html>

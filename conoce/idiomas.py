@@ -12,6 +12,7 @@ T=[
 ('content="Gratis y sin registro. Para parejas, familias y pisos compartidos."', 'content="Free, no sign-up. For couples, families and shared flats."', 'content="Gratuit et sans inscription. Pour les couples, les familles et les colocs."'),
 ('vale/conoce/img/compartir.jpg','vale/conoce/en/img/compartir.jpg','vale/conoce/fr/img/compartir.jpg'),
 ('href="../fonts/','href="../../fonts/','href="../../fonts/'),
+('src="cookies.js"','src="../cookies.js"','src="../cookies.js"'),
 ('href="../privacidad.html">Privacidad<','href="../../privacidad.html#en">Privacy<','href="../../privacidad.html#fr">Confidentialité<'),
 ('aria-label="Vale!, inicio"','aria-label="Vale!, home"','aria-label="Vale!, accueil"'),
 ('aria-label="Perfiles"','aria-label="Profiles"','aria-label="Profils"'),
