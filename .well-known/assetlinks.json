@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.valestudio.vale",
+    "sha256_cert_fingerprints": ["51:32:A2:50:2E:04:AE:DC:E1:25:4F:36:70:14:74:85:AA:9C:FE:72:F7:9B:2E:52:38:66:41:87:C6:11:21:39"]
+  }
+}]
