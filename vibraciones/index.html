@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vale! Prueba de vibraciones</title><meta name="robots" content="noindex"><link rel="icon" href="../fig.svg"><link rel="stylesheet" href="../fonts/fuentes.css">
+<title>Vale! Prueba de vibraciones</title><meta name="robots" content="noindex"><link rel="icon" href="../app/fig.svg"><link rel="stylesheet" href="../app/fonts/fuentes.css">
 <style>
 *{box-sizing:border-box}html{background:#0F2350}body{margin:0;min-height:100dvh;color:#fff;font:400 17px/1.5 Inter,system-ui,sans-serif;background:linear-gradient(#0F2350,#2A4F92);-webkit-user-select:none;user-select:none}
 main{max-width:460px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
@@ -15,7 +15,7 @@ button{min-height:52px;width:100%;border:0;border-radius:999px;background:#F5C54
 <section><h2>Botones</h2><p>Pulsa varias veces. Es el toque que llevan los botones de Vale!.</p><button id="b">Pulsa aquí</button></section>
 <section><h2>Ruleta con el dedo</h2><p>Arrástrala en círculo. Debe dar un toque por cada casilla, como la rueda de las alarmas.</p><div class="w" id="w"></div></section>
 <section id="solo" hidden><h2>Giro y tipos de vibración</h2><p>Así vibra la ruleta de Vale! al girar sola, y así cada aviso.</p><div class="w giro" id="g"></div><button id="gb">¡Girar!</button><div class="tipos" id="t" style="margin-top:14px"></div></section>
-</main><script src="../vibra.js"></script><script type="module">
+</main><script src="../app/vibra.js"></script><script type="module">
 import {hapticDrag} from './ios-haptics.js';
 const $=s=>document.getElementById(s),N=8,S=360/N,C=['#F5C542','#17336E','#4DA3FF','#224687'],V=['+5','−2','+1','−5','+3','−1','+10','−3'];
 const pt=a=>{a=(a-90)*Math.PI/180;return `${(150+150*Math.cos(a)).toFixed(1)} ${(150+150*Math.sin(a)).toFixed(1)}`};

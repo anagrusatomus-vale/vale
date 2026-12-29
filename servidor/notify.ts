@@ -19,7 +19,7 @@ let DICT: Record<string, [string, string]> | null = null;
 async function dict() {
   if (DICT) return DICT;
   try {
-    const t = await (await fetch("https://vale.yaemestudio.com/i18n.js")).text();
+    const t = await (await fetch("https://vale.yaemestudio.com/app/i18n.js")).text();
     DICT = JSON.parse(t.match(/const DICT=(\{.*?\});\n/s)![1]);
   } catch (_) { DICT = {}; }
   return DICT!;

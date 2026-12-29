@@ -10,7 +10,7 @@ def cambia(t, a, b, n=1):
     assert t.count(a) == n, (t.count(a), a)
     return t.replace(a, b)
 
-s = (R / 'index.html').read_text()
+s = (R / 'app/index.html').read_text()
 s = cambia(s, "localStorage.getItem('vale.'+k)", "localStorage.getItem('valedemo.'+k)")
 s = cambia(s, "localStorage.setItem('vale.'+k", "localStorage.setItem('valedemo.'+k")
 s = cambia(s, "<title>Vale!</title>", '<title>Vale! Prueba</title>\n<meta name="robots" content="noindex">')
@@ -26,14 +26,14 @@ s = cambia(s, "  sala=ls.get('sala',null);\n", "  sala=ls.get('sala',null);if(sa
 s = cambia(s, '<h1><span class="logo">Vale!</span></h1>', '<h1><span class="logo">Vale!</span></h1><span style="flex:none;padding:6px 12px;border-radius:999px;background:var(--pop);color:#1a1a1a;font-size:13px;font-weight:700">Prueba</span>')
 (D / 'index.html').write_text(s)
 
-t = (R / 'i18n.js').read_text()
+t = (R / 'app/i18n.js').read_text()
 t = cambia(t, "'vale.lang'", "'valedemo.lang'", 2)
 t = cambia(t, 'const DICT={', 'const DICT={"Prueba": ["Test", "Test"], "La versión de prueba no envía avisos.": ["The test version doesn\'t send notifications.", "La version de test n’envoie pas de notifications."], "Ese código no es de la versión de prueba. Crea aquí una sala nueva.": ["That code isn\'t from the test version. Create a new room here.", "Ce code ne vient pas de la version de test. Crée une nouvelle salle ici."], ')
 (D / 'i18n.js').write_text(t)
 
-m = (R / 'manifest.json').read_text()
+m = (R / 'app/manifest.json').read_text()
 (D / 'manifest.json').write_text(m.replace('"Vale!"', '"Vale! Prueba"'))
-for f in ('fig.svg', 'privacidad.html'):
-    shutil.copy(R / f, D / f)
+shutil.copy(R / 'app/fig.svg', D / 'fig.svg')
+shutil.copy(R / 'privacidad.html', D / 'privacidad.html')
 for d in ('fonts', 'lib'):
-    shutil.copytree(R / d, D / d, dirs_exist_ok=True)
+    shutil.copytree(R / 'app' / d, D / d, dirs_exist_ok=True)

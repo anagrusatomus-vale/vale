@@ -1,9 +1,9 @@
-// Aviso de cookies y Google Analytics de la página de presentación de Vale! (solo la carpeta conoce/; la app y la demo no lo llevan).
+// Aviso de cookies y Google Analytics de la página de presentación de Vale! (index.html, en/ y fr/; la app y la demo no lo llevan).
 // Para ponerlo en marcha, escribir aquí el código de medición (G-XXXXXXXXXX). Vacío: ni aviso ni medición.
 // Para ver el aviso sin código, sin guardar ni cargar nada: añadir ?cookies=ver a la dirección.
 {
 const ID='';
-const CLAVE='conoce.cookies',RUTA='/conoce/',MESES=24;
+const CLAVE='conoce.cookies',RUTA='/',MESES=24;
 const prueba=!ID&&new URLSearchParams(location.search).get('cookies')==='ver';
 const T={
 es:{t:'¿Nos dejas contar tu visita?',p:'Con tu permiso, Google Analytics usa cookies para saber cuánta gente entra y qué mira. No es para publicidad. Si dices que no, la web funciona igual.',
@@ -37,7 +37,7 @@ const lee=()=>{if(prueba)return memo;try{const e=JSON.parse(localStorage.getItem
 const guarda=v=>{memo=v;if(!prueba)try{localStorage.setItem(CLAVE,JSON.stringify({si:v==='si',t:Date.now()}))}catch(e){}};
 
 // Analytics se descarga solo después de aceptar. Sin señales de publicidad.
-// cookie_domain 'none': las cookies se quedan en esta dirección. Con el valor normal irían a .yaemestudio.com y llegarían a la app (vale.yaemestudio.com), que usan niños
+// cookie_domain 'none': las cookies se quedan en esta dirección. Con el valor normal irían a .yaemestudio.com. La landing está en la raíz, así que el navegador también las envía al pedir /app/, pero la app ni carga Analytics ni las lee
 let puesto=false;
 const mide=()=>{if(!ID||puesto)return;puesto=true;
  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
