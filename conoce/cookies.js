@@ -36,13 +36,14 @@ let memo=null;
 const lee=()=>{if(prueba)return memo;try{const e=JSON.parse(localStorage.getItem(CLAVE)),f=new Date();f.setMonth(f.getMonth()-MESES);return e&&e.t>+f?(e.si?'si':'no'):null}catch(e){return memo}};
 const guarda=v=>{memo=v;if(!prueba)try{localStorage.setItem(CLAVE,JSON.stringify({si:v==='si',t:Date.now()}))}catch(e){}};
 
-// Analytics se descarga solo después de aceptar. Sin señales de publicidad; las cookies no salen de esta web
+// Analytics se descarga solo después de aceptar. Sin señales de publicidad.
+// cookie_domain 'none': las cookies se quedan en esta dirección. Con el valor normal irían a .yaemestudio.com y llegarían a la app (vale.yaemestudio.com), que usan niños
 let puesto=false;
 const mide=()=>{if(!ID||puesto)return;puesto=true;
  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
  gtag('js',new Date());
- gtag('config',ID,{cookie_path:RUTA,cookie_expires:395*86400,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+ gtag('config',ID,{cookie_domain:'none',cookie_path:RUTA,cookie_expires:395*86400,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false});
  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(s)};
 const borra=()=>document.cookie.split('; ').map(c=>c.split('=')[0]).filter(n=>/^_ga(_|$)/.test(n)).forEach(n=>{
  const h=location.hostname;for(const d of['','; domain='+h,'; domain=.'+h])document.cookie=n+'=; max-age=0; path='+RUTA+d});
