@@ -2,7 +2,7 @@
 // Para ponerlo en marcha, escribir aquí el código de medición (G-XXXXXXXXXX). Vacío: ni aviso ni medición.
 // Para ver el aviso sin código, sin guardar ni cargar nada: añadir ?cookies=ver a la dirección.
 {
-const ID='';
+const ID='G-SWVVJQ3JET';
 const CLAVE='conoce.cookies',RUTA='/',MESES=24;
 const prueba=!ID&&new URLSearchParams(location.search).get('cookies')==='ver';
 const T={
