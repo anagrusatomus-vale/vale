@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Vale!</title>
+<script>
+// Mudanza a vale.yaemestudio.com (dic-2026): la primera vez, sin sala guardada, recoge lo que este navegador tenía en la dirección antigua
+// (página /mudanza/ del repo anagrusatomus-vale.github.io). El icono nuevo entra con ?icono y no la necesita.
+(()=>{const L=location;if(L.hostname!=='vale.yaemestudio.com'||!/^\/(index\.html)?$/.test(L.pathname))return;
+if(L.protocol==='http:'){L.replace(L.href.replace('http:','https:'));return}
+try{const S=localStorage,K='vale.mudado',m=S.getItem(K);
+ if(L.hash.startsWith('#mudanza=')){let h='';
+  if(m==='"ida"'){S.setItem(K,'"si"');const p=JSON.parse(decodeURIComponent(L.hash.slice(9)));if(/^#\w*$/.test(p.h))h=p.h;
+   if(!S.getItem('vale.sala'))for(const k in p.d)if(/^vale\.\w+$/.test(k)&&typeof p.d[k]==='string')S.setItem(k,p.d[k])}
+  history.replaceState(null,'',L.pathname+L.search+h);return}
+ const icono=new URLSearchParams(L.search).has('icono');
+ if(m||icono||S.getItem('vale.sala')||window.ValeApp||!navigator.onLine)return;
+ S.setItem(K,'"ida"');if(S.getItem(K)==='"ida"')L.replace('https://anagrusatomus-vale.github.io/mudanza/#'+encodeURIComponent(JSON.stringify([L.search,L.hash])));
+}catch(e){}})();
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vale!">
@@ -1150,7 +1165,7 @@ async function pushOn(){
     const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(publicKey)});
     const {error}=await sb.rpc('aviso_guardar',{p_sala:sala,p_endpoint:sub.endpoint,p_who:me,p_sub:{...sub.toJSON(),lang:window.valeLang?window.valeLang():'es'}});
     if(error)throw error;
-    ls.set('pushOn',true);flash('Avisos activados en este móvil.');
+    ls.set('pushOn',true);const viejo=ls.get('avisoViejo',null);if(viejo){ls.set('avisoViejo',null);if(viejo!==sub.endpoint)sb.rpc('aviso_borrar',{p_endpoint:viejo}).then(()=>{},()=>{})}flash('Avisos activados en este móvil.');
   }catch(e){flash('No se pudieron activar los avisos: '+(e.message||e))}
   pushUI();
 }
