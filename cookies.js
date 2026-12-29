@@ -6,7 +6,7 @@ const ID='G-SWVVJQ3JET';
 const CLAVE='conoce.cookies',RUTA='/',MESES=24;
 const prueba=!ID&&new URLSearchParams(location.search).get('cookies')==='ver';
 const T={
-es:{t:'¿Nos dejas contar tu visita?',p:'Con tu permiso, Google Analytics usa cookies para saber cuánta gente entra y qué mira. No es para publicidad. Si dices que no, la web funciona igual.',
+es:{t:'Usamos cookies',p:'Usamos cookies de análisis, propias y de terceros, para saber cómo se usa la web y mejorarla. Puedes aceptarlas o rechazarlas, y cambiar tu elección cuando quieras.',
  no:'Rechazar',si:'Aceptar',mas:'Más información',cerrar:'Cerrar',ya:{si:'Ahora mismo: aceptadas.',no:'Ahora mismo: rechazadas.'},
  d:['<b>Quién.</b> Yaeme Studio, con Google Ireland como proveedor. Contacto: <a href="mailto:hola@yaemestudio.com">hola@yaemestudio.com</a>.',
  '<b>Qué cookies.</b> _ga y _ga_ seguida de un código. Distinguen una visita de otra y duran 13 meses. Solo se crean si aceptas.',
@@ -14,7 +14,7 @@ es:{t:'¿Nos dejas contar tu visita?',p:'Con tu permiso, Google Analytics usa co
  '<b>Qué guarda tu navegador sin preguntar.</b> Si prefieres el modo claro u oscuro y tu respuesta a este aviso, durante 24 meses.',
  '<b>Tus derechos.</b> Puedes cambiar de opinión cuando quieras en «Cookies», al pie de la página. Para acceder a tus datos o borrarlos, escríbenos. También puedes reclamar ante la autoridad de protección de datos de tu país.',
  '<b>La app Vale! no usa Google Analytics.</b>']},
-en:{t:'May we count your visit?',p:'With your permission, Google Analytics uses cookies to tell us how many people visit and what they look at. It’s not for advertising. If you say no, the site works just the same.',
+en:{t:'We use cookies',p:'We use our own and third-party analytics cookies to see how the site is used and improve it. You can accept or reject them, and change your choice at any time.',
  no:'Reject',si:'Accept',mas:'More information',cerrar:'Close',ya:{si:'Right now: accepted.',no:'Right now: rejected.'},
  d:['<b>Who.</b> Yaeme Studio, with Google Ireland as provider. Contact: <a href="mailto:hola@yaemestudio.com">hola@yaemestudio.com</a>.',
  '<b>Which cookies.</b> _ga, and _ga_ followed by a code. They tell one visit from another and last 13 months. They’re only created if you accept.',
@@ -22,7 +22,7 @@ en:{t:'May we count your visit?',p:'With your permission, Google Analytics uses 
  '<b>What your browser stores without asking.</b> Whether you prefer light or dark mode and your answer to this notice, for 24 months.',
  '<b>Your rights.</b> You can change your mind at any time under “Cookies”, at the bottom of the page. To access or delete your data, write to us. You can also complain to your country’s data protection authority.',
  '<b>The Vale! app does not use Google Analytics.</b>']},
-fr:{t:'Pouvons-nous compter votre visite ?',p:'Avec votre accord, Google Analytics utilise des cookies pour savoir combien de personnes viennent et ce qu’elles regardent. Rien à voir avec la publicité. Si vous refusez, le site fonctionne pareil.',
+fr:{t:'Nous utilisons des cookies',p:'Nous utilisons des cookies d’analyse, les nôtres et ceux de tiers, pour savoir comment le site est utilisé et l’améliorer. Vous pouvez les accepter ou les refuser, et changer d’avis à tout moment.',
  no:'Refuser',si:'Accepter',mas:'En savoir plus',cerrar:'Fermer',ya:{si:'En ce moment : acceptés.',no:'En ce moment : refusés.'},
  d:['<b>Qui.</b> Yaeme Studio, avec Google Ireland comme prestataire. Contact : <a href="mailto:hola@yaemestudio.com">hola@yaemestudio.com</a>.',
  '<b>Quels cookies.</b> _ga, et _ga_ suivi d’un code. Ils distinguent une visite d’une autre et durent 13 mois. Ils ne sont créés que si vous acceptez.',
@@ -42,11 +42,14 @@ let puesto=false;
 const mide=()=>{if(!ID||puesto)return;puesto=true;
  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ // Con 'set' y antes de 'js': el programa de Google no hace caso de estos ajustes si van en 'config' (comprobado el 29-dic-2026)
+ gtag('set',{cookie_domain:'none',cookie_path:RUTA,cookie_expires:395*86400,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false});
  gtag('js',new Date());
- gtag('config',ID,{cookie_domain:'none',cookie_path:RUTA,cookie_expires:395*86400,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+ gtag('config',ID);
  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(s)};
 const borra=()=>document.cookie.split('; ').map(c=>c.split('=')[0]).filter(n=>/^_ga(_|$)/.test(n)).forEach(n=>{
- const h=location.hostname;for(const d of['','; domain='+h,'; domain=.'+h])document.cookie=n+'=; max-age=0; path='+RUTA+d});
+ const h=location.hostname;for(const d of['','; domain='+h,'; domain=.yaemestudio.com'])document.cookie=n+'=; max-age=0; path='+RUTA+d});
+const borraAntiguas=()=>document.cookie.split('; ').map(c=>c.split('=')[0]).filter(n=>/^_ga(_|$)/.test(n)).forEach(n=>{document.cookie=n+'=; max-age=0; path=/; domain=.yaemestudio.com'});
 
 if(ID||prueba){
 const css=document.createElement('style');css.textContent=`
@@ -78,6 +81,9 @@ document.querySelectorAll('[data-cookies]').forEach(b=>{b.hidden=false;b.onclick
 document.querySelectorAll('[data-con-medida]').forEach(e=>e.hidden=false);
 document.querySelectorAll('[data-sin-medida]').forEach(e=>e.hidden=true);
 new MutationObserver(()=>{if(caja)pinta()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-const v=lee();if(v==='si')mide();else if(!v)pinta();
+const v=lee();
+// Quita las cookies que el primer rato del 29-dic-2026 quedaron en .yaemestudio.com
+if(ID)borraAntiguas();
+if(v==='si')mide();else if(!v)pinta();
 }
 }
