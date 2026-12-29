@@ -3,7 +3,7 @@
 // Para ver el aviso sin código, sin guardar ni cargar nada: añadir ?cookies=ver a la dirección.
 {
 const ID='';
-const CLAVE='conoce.cookies',RUTA='/vale/conoce/',MESES=24;
+const CLAVE='conoce.cookies',RUTA='/conoce/',MESES=24;
 const prueba=!ID&&new URLSearchParams(location.search).get('cookies')==='ver';
 const T={
 es:{t:'¿Nos dejas contar tu visita?',p:'Con tu permiso, Google Analytics usa cookies para saber cuánta gente entra y qué mira. No es para publicidad. Si dices que no, la web funciona igual.',

@@ -19,7 +19,7 @@ let DICT: Record<string, [string, string]> | null = null;
 async function dict() {
   if (DICT) return DICT;
   try {
-    const t = await (await fetch("https://anagrusatomus-vale.github.io/vale/i18n.js")).text();
+    const t = await (await fetch("https://vale.yaemestudio.com/i18n.js")).text();
     DICT = JSON.parse(t.match(/const DICT=(\{.*?\});\n/s)![1]);
   } catch (_) { DICT = {}; }
   return DICT!;
@@ -65,7 +65,7 @@ Deno.serve(async (req) => {
       const t = v.t === "pareja" ? "pareja" : v.t === "gasta" ? "gasta" : "gana";
       return { title: T.title, body: T[t].replace("{w}", w).replace("{p}", String(v.pts)).replace("{a}", tr(d, v.act, l)) };
     };
-    webpush.setVapidDetails("https://anagrusatomus-vale.github.io/vale/", k.public, k.private);
+    webpush.setVapidDetails("https://vale.yaemestudio.com/", k.public, k.private);
     const { data: subs } = await sb.from("push_subs").select("endpoint,sub,who").eq("sala", rec.sala).neq("who", v.who);
     let sent = 0;
     for (const x of (subs || []).filter((x) => valida(c, v, x.who))) {

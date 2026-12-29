@@ -52,7 +52,7 @@ Deno.serve(async () => {
     if (dup) return new Response(JSON.stringify({ skip: "ya enviado hoy" }), { headers: H });
     const { data: k } = await sb.from("push_keys").select("public,private").eq("id", 1).maybeSingle();
     if (!k) return new Response(JSON.stringify({ skip: "sin claves" }), { headers: H });
-    webpush.setVapidDetails("https://anagrusatomus-vale.github.io/vale/", k.public, k.private);
+    webpush.setVapidDetails("https://vale.yaemestudio.com/", k.public, k.private);
 
     const { data: salas } = await sb.from("salas").select("sala,config");
     const C = new Map((salas || []).map((s) => [s.sala, s.config || {}]));

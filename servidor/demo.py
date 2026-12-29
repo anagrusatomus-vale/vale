@@ -1,4 +1,4 @@
-"""Genera la versión de prueba (/vale/demo/) a partir de index.html.
+"""Genera la versión de prueba (/demo/) a partir de index.html.
 Uso: python3 servidor/demo.py CARPETA_DESTINO
 Comparte dominio con la app publicada, así que separa todo lo que se guarda en el móvil,
 no registra service worker ni avisos y solo entra en salas creadas en la prueba (código «demo…»)."""

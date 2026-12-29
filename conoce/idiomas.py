@@ -10,7 +10,7 @@ T=[
 ('Cuando una persona se toma un rato, la otra gana los puntos para el suyo. Gratis y sin registro. También para familias y pisos compartidos.', 'When one of you takes some time off, the other earns the points for theirs. Free, no sign-up. Also for families and shared flats.', 'Quand l’un prend du temps pour soi, l’autre gagne les points pour en prendre à son tour. Gratuit et sans inscription. Aussi pour les familles et les colocs.'),
 ('content="Vale! Tiempo libre para los dos"', 'content="Vale! Free time for both of you"', 'content="Vale! Du temps libre pour chacun"'),
 ('content="Gratis y sin registro. Para parejas, familias y pisos compartidos."', 'content="Free, no sign-up. For couples, families and shared flats."', 'content="Gratuit et sans inscription. Pour les couples, les familles et les colocs."'),
-('vale/conoce/img/compartir.jpg','vale/conoce/en/img/compartir.jpg','vale/conoce/fr/img/compartir.jpg'),
+('com/conoce/img/compartir.jpg','com/conoce/en/img/compartir.jpg','com/conoce/fr/img/compartir.jpg'),
 ('href="../fonts/','href="../../fonts/','href="../../fonts/'),
 ('src="cookies.js"','src="../cookies.js"','src="../cookies.js"'),
 ('href="../privacidad.html">Privacidad<','href="../../privacidad.html#en">Privacy<','href="../../privacidad.html#fr">Confidentialité<'),
