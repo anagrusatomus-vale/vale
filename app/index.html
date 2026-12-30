@@ -20,6 +20,11 @@ try{const S=localStorage,K='vale.mudado',m=S.getItem(K);
  S.setItem(K,'"ida"');if(S.getItem(K)==='"ida"')L.replace('https://anagrusatomus-vale.github.io/mudanza/#'+encodeURIComponent(JSON.stringify([L.search,L.hash])));
 }catch(e){}})();
 </script>
+<script>
+// App de Android a pantalla completa: las barras del sistema van encima y la app dice cuánto ocupan. En la web no hace nada
+window.valeBordes=(t,r,b,l)=>{const s=document.documentElement.style;s.setProperty('--sa-t',t+'px');s.setProperty('--sa-r',r+'px');s.setProperty('--sa-b',b+'px');s.setProperty('--sa-l',l+'px')};
+try{if(window.ValeApp&&ValeApp.bordes)valeBordes(...ValeApp.bordes().split(','))}catch(e){}
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vale!">
@@ -56,14 +61,14 @@ button:active{transform:scale(.975)}
 :is(button,a,select,summary,[tabindex]):focus-visible{background:var(--ink)!important;color:var(--bg)!important}:is(button,a):focus-visible :not(.sw i,.badge,.badge2){color:inherit!important}
 input:focus-visible{background:color-mix(in srgb,var(--acc) 26%,var(--card))!important}
 input,select{border:0;outline-offset:0}select{-webkit-appearance:none;appearance:none}.fecha select{background:linear-gradient(to bottom right,var(--ink) 50%,transparent 50%) right 14px center/7px 7px no-repeat,linear-gradient(to bottom left,var(--ink) 50%,transparent 50%) right 21px center/7px 7px no-repeat,var(--campo)}::placeholder{color:var(--mute);opacity:1}
-.wrap{max-width:480px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px 120px}
+.wrap{max-width:480px;margin:0 auto;padding:calc(20px + var(--sa-t,env(safe-area-inset-top))) 16px calc(120px + var(--sa-b,0px))}
 .lbl{font-size:14px;font-weight:600;color:var(--mute);margin:28px 0 10px;letter-spacing:-.005em}
 .muted{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .obox{background:var(--hoja)}#boot p{padding:10px 18px;border-radius:20px;background:var(--vid)}.turn span{color:var(--ink)}.pane :is(.danger:not(.sure),.addrow button),:is(.pane,.spg)>.chips .chip:not([aria-pressed=true]){background:var(--vid);box-shadow:var(--luz)}.pane .ico{background:var(--vid);box-shadow:var(--luz)}.odots i:not(.on){background:color-mix(in srgb,var(--ink) 20%,transparent)}</style>
 </head>
 <body>
-<div id="fondo" aria-hidden="true"></div>
+<div id="fondo" aria-hidden="true"></div><div id="velo" aria-hidden="true"></div>
 <div id="boot" role="status"><svg viewBox="0 0 108 78" role="img" aria-label="Cargando"><defs><g id="vBoot"><polygon points="11.2,3.8 32.2,3.8 33.8,48.6 54.2,3.8 75.2,3.8 38.8,72.2 18.8,72.2"/><polygon points="84.2,3.8 103.2,3.8 86.1,51.7 72.1,51.7"/><circle cx="75.2" cy="65.4" r="7.6"/></g></defs><use href="#vBoot" x="4" y="4" fill="var(--ink)"/><use href="#vBoot" x="2" y="2" fill="var(--pop)"/><use href="#vBoot" fill="var(--acc)"/></svg><p id="bootMsg" hidden>No hemos podido cargar vuestra sala. Revisa la conexión.</p><button class="go" id="bootRe" data-a="bootRe" hidden>Reintentar</button></div>
 <style>
 header{display:flex;align-items:center;gap:10px;min-height:48px}
@@ -102,7 +107,7 @@ header h1{flex:1;display:flex}
 .plist,.alist{display:grid;border-radius:var(--r1);background:var(--vid);padding:6px 0}
 .prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px 10px}.prow .inp{flex:1 1 calc(100% - 52px)}.prow:not(:has(.del)) .inp{flex-basis:100%}.prow .del{order:1;background:none;width:44px;color:var(--mute)}.prow .chip{order:2}
 .onb{position:fixed;inset:0;z-index:7;background:var(--img,none) center/cover var(--cielo,var(--bg));display:flex;justify-content:center}
-.obox{width:min(480px,100%);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+.obox{width:min(480px,100%);display:flex;flex-direction:column;padding:calc(12px + var(--sa-t,env(safe-area-inset-top))) 20px calc(20px + var(--sa-b,env(safe-area-inset-bottom)))}
 .oskip{align-self:flex-end;background:none;color:var(--mute);font-weight:700;padding:0 8px}
 .otrack{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;scroll-behavior:smooth}
 .otrack::-webkit-scrollbar{display:none}
@@ -133,6 +138,8 @@ header h1{flex:1;display:flex}
 :root{--r1:24px;--r2:16px;--mute:color-mix(in srgb,var(--ink) 78%,transparent)!important;--vid:light-dark(rgb(255 255 255 / .74),color-mix(in srgb,var(--bg) 52%,rgb(255 255 255 / .1)));--hoja:light-dark(rgb(255 255 255 / .62),color-mix(in srgb,var(--bg) 68%,transparent));--campo:light-dark(color-mix(in srgb,var(--acc) 13%,rgb(255 255 255 / .3)),rgb(255 255 255 / .1))!important;--tono:light-dark(color-mix(in srgb,var(--acc) 13%,rgb(255 255 255 / .4)),color-mix(in srgb,var(--acc) 17%,transparent))
 ;--luz:inset 0 2px 5px light-dark(rgb(255 255 255 / .75),rgb(255 255 255 / .1)),inset 0 -8px 18px light-dark(rgb(255 255 255 / .28),rgb(255 255 255 / .03));--sh:var(--luz),0 10px 30px light-dark(color-mix(in srgb,var(--ink) 9%,transparent),rgb(0 0 0 / .2));--brillo:inset 0 2px 6px rgb(255 255 255 / .34),inset 0 -10px 18px rgb(255 255 255 / .1),0 8px 22px color-mix(in srgb,var(--acc) 26%,transparent)}
 #fondo{position:fixed;inset:0;height:100lvh;z-index:-1;pointer-events:none;background:var(--img,none) center/cover}
+/* Al bajar, lo que pasa por detrás de la hora se funde con el cielo. Solo en la app de Android */
+#velo{position:fixed;inset:0 0 auto;height:calc(var(--sa-t,0px)*1.6);z-index:3;pointer-events:none;background:linear-gradient(var(--cielo,transparent) 50%,transparent);opacity:0;transition:opacity .2s}.baja #velo{opacity:.92}
 @media (prefers-reduced-transparency:reduce){:root{--vid:var(--card);--hoja:var(--bg)}.pane,.cbox,.bar>div{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 :is(.hb,.card,.pal,.perf,.adj,.push,.sc,.tbox,.tnow,.thead,.bcard,.otile,.tile,.bitem,.rk,.trow,.hist,.plist,.alist,.slist):not(:empty){box-shadow:var(--sh)}
 .wheel{border-radius:50%;box-shadow:var(--sh)}
@@ -177,7 +184,7 @@ header h1{flex:1;display:flex}
 </main>
 
 <style>
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:0 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:0 14px calc(10px + var(--sa-b,env(safe-area-inset-bottom)));display:flex;justify-content:center;pointer-events:none}
 .bar>div{pointer-events:auto;width:min(440px,100%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center;padding:6px;border-radius:32px;background:light-dark(rgb(255 255 255 / .5),color-mix(in srgb,var(--bg) 45%,transparent));-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:var(--luz),0 12px 36px rgb(0 0 0 / .14)}
 .bar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;min-height:54px;border-radius:26px;background:none;color:var(--mute)}
 .bar button svg{color:inherit;width:24px;height:24px}
@@ -187,7 +194,7 @@ header h1{flex:1;display:flex}
 .bar .home svg{color:inherit;width:48px;height:35px}
 .avail{margin:-8px 0 16px;font-size:15px;color:var(--mute)}.avail b{color:var(--ink)}
 .res svg{color:var(--acc)}
-.foot{position:sticky;bottom:0;z-index:1;margin:10px -16px 0;padding:22px 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px}
+.foot{position:sticky;bottom:0;z-index:1;margin:10px -16px 0;padding:22px 16px calc(16px + var(--sa-b,env(safe-area-inset-bottom)));display:grid;gap:8px}
 .foot::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);background:light-dark(color-mix(in srgb,var(--cielo,var(--bg)) 22%,rgb(255 255 255 / .92)),color-mix(in srgb,var(--bg) 90%,transparent));-webkit-mask:linear-gradient(transparent,#000 26px);mask:linear-gradient(transparent,#000 26px)}
 .foot .go{margin-top:0}
 .foot .sec{min-height:48px;background:none;font-weight:700;color:var(--mute)}.pane>.sec{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:14px;padding:0 18px;border-radius:999px;background:var(--vid);box-shadow:var(--luz);font-weight:600;font-size:15px;color:var(--ink)}
@@ -218,7 +225,7 @@ header h1{flex:1;display:flex}
 .boot :is(#addSheet,#setSheet,#whoSheet,#rulSheet,#bagSheet,#histSheet,#rankSheet,#perfSheet){display:none}
 @keyframes late{50%{transform:scale(1.07)}}
 @media (prefers-reduced-motion:reduce){#boot svg{animation:none}}
-.pane{background:var(--hoja);-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:var(--luz),0 -10px 40px rgb(0 0 0 / .14);width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:30px 30px 0 0;padding:20px 16px calc(24px + env(safe-area-inset-bottom));animation:sube .28s cubic-bezier(.2,.8,.2,1)}@keyframes sube{from{transform:translateY(28px);opacity:.4}}
+.pane{background:var(--hoja);-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:var(--luz),0 -10px 40px rgb(0 0 0 / .14);width:100%;max-width:480px;max-height:min(92vh,calc(100dvh - var(--sa-t,env(safe-area-inset-top)) - 12px));overflow:auto;border-radius:30px 30px 0 0;padding:20px 16px calc(24px + var(--sa-b,env(safe-area-inset-bottom)));animation:sube .28s cubic-bezier(.2,.8,.2,1)}@keyframes sube{from{transform:translateY(28px);opacity:.4}}
 .pane.hasfoot{padding-bottom:0}
 .pane .top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .pane h2{font-size:24px;flex:1;padding-left:2px}
@@ -316,12 +323,12 @@ header h1{flex:1;display:flex}
 :root[data-bal] .homebtns [data-a=openHist] svg{width:22px;height:22px;color:inherit}:root[data-bal] .homebtns [data-a=openHist] small{display:none}
 @media not ((orientation:landscape) and (min-width:560px)){
 /* La balanza ocupa el alto libre: no queda hueco sobre el menú */
-:root[data-bal] main.wrap{min-height:100vh;min-height:100dvh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+:root[data-bal] main.wrap{min-height:100vh;min-height:100dvh;padding-bottom:calc(92px + var(--sa-b,env(safe-area-inset-bottom)))}
 :root[data-bal] main.wrap>*{flex:none}
 :root[data-bal] #rank{flex:1 0 auto;grid-template-rows:minmax(0,1fr)}
 :root[data-bal] #status{margin:10px auto 0}
 }
-@media (orientation:landscape) and (min-width:560px){.bcard{height:clamp(300px,calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),600px)}}
+@media (orientation:landscape) and (min-width:560px){.bcard{height:clamp(300px,calc(100dvh - 28px - var(--sa-t,env(safe-area-inset-top)) - var(--sa-b,env(safe-area-inset-bottom))),600px)}}
 .sorc{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:270px;border-radius:28px;background:var(--tono);padding:20px;text-align:center;color:var(--ink)}.sorc.on{background:var(--vid);box-shadow:var(--sh)}
 .sorc svg{color:var(--acc)}.sorc b{font-size:20px}.sorp{font-family:var(--fh);font-weight:800;font-size:64px;line-height:1;color:var(--acc)}
 .perfs{display:grid;gap:10px}
@@ -543,6 +550,7 @@ function pintaFondo(){try{const C=cieloAhora(),k=C.flat().map(v=>v.toFixed(2)).j
   const D=document.documentElement.style,t='#'+z.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),R=v=>`rgb(${v.slice(0,3).map(Math.round).join(' ')} / ${v[3].toFixed(3)})`;
   D.setProperty('--img',`url(${c.toDataURL('image/png')})`);D.setProperty('--cielo',t);D.setProperty('--vid',R(C[4]));D.setProperty('--hoja',R(C[5]));
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t;if(APP)APP.barra(getComputedStyle(document.body).backgroundColor)}catch(e){}}
+addEventListener('scroll',()=>document.documentElement.classList.toggle('baja',scrollY>4),{passive:true});
 setInterval(pintaFondo,3e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintaFondo()});
 function drawIcon(){try{const S=180,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),[bg,a,p,ink]=ICOL[palEf()]||ICOL.pinar;g.fillStyle=bg;g.fillRect(0,0,S,S);
   const sc=S*0.72/108,ox=(S-108*sc)/2-4*sc,oy=(S-78*sc)/2-2*sc,V=[[11.2,3.8],[32.2,3.8],[33.8,48.6],[54.2,3.8],[75.2,3.8],[38.8,72.2],[18.8,72.2]],B=[[84.2,3.8],[103.2,3.8],[86.1,51.7],[72.1,51.7]];
@@ -1449,15 +1457,15 @@ main.wrap{position:relative;z-index:1}.tdeco.snow{position:fixed;inset:0;pointer
 <style>
 /* Horizontal: menú a la derecha y tarjetas en dos columnas */
 @media (orientation:landscape) and (min-width:560px){
-:root{--rail:76px;--rr:max(14px,env(safe-area-inset-right),calc(50vw - 580px));--rt:calc(14px + env(safe-area-inset-top))}
-main.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto) 1fr;column-gap:16px;max-width:none;margin:0;padding:var(--rt) calc(var(--rr) + var(--rail) + 16px) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left),calc(50vw - 580px))}
+:root{--rail:76px;--rr:max(14px,var(--sa-r,env(safe-area-inset-right)),calc(50vw - 580px));--rt:calc(14px + var(--sa-t,env(safe-area-inset-top)))}
+main.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto) 1fr;column-gap:16px;max-width:none;margin:0;padding:var(--rt) calc(var(--rr) + var(--rail) + 16px) calc(20px + var(--sa-b,env(safe-area-inset-bottom))) max(16px,var(--sa-l,env(safe-area-inset-left)),calc(50vw - 580px))}
 main.wrap>*{grid-column:1}
 main.wrap>#rank{grid-column:2;grid-row:1/-1;margin-top:0;align-self:start}
 main.wrap>header{padding-top:0;min-height:44px}
 main.wrap>#temaBox.tb2{margin-top:10px}
 main.wrap>.diff{margin-bottom:0}
 #openSet{position:fixed;z-index:4;top:var(--rt);right:calc(var(--rr) + (var(--rail) - 44px)/2)}
-.bar{left:auto;right:var(--rr);bottom:calc(14px + env(safe-area-inset-bottom));padding:0}
+.bar{left:auto;right:var(--rr);bottom:calc(14px + var(--sa-b,env(safe-area-inset-bottom)));padding:0}
 .bar>div{width:var(--rail);grid-template-columns:minmax(0,1fr)}
 }
 @media (orientation:landscape) and (min-width:560px) and (max-width:760px){
@@ -1476,13 +1484,13 @@ main.wrap>.diff{margin-top:8px;font-size:13px;line-height:1.25}
 .bar button,.bar .home{min-height:min(56px,calc((100dvh - 96px)/5))}
 .bar button{font-size:12px;line-height:1.2}
 .bar .home svg{width:44px;height:32px}
-.sheet{padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+.sheet{padding:0 max(12px,var(--sa-r,env(safe-area-inset-right))) 0 max(12px,var(--sa-l,env(safe-area-inset-left)))}
 .pane{max-width:760px;max-height:calc(100dvh - 10px);padding-top:14px}
 .pane .top{margin-bottom:10px}.pane h2{font-size:24px}
 .pane .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pane .pals{grid-template-columns:repeat(4,minmax(0,1fr))}
 .go{min-height:48px;font-size:19px}
-.foot{padding:8px 16px calc(8px + env(safe-area-inset-bottom));gap:4px}.foot .sec{min-height:44px}
+.foot{padding:8px 16px calc(8px + var(--sa-b,env(safe-area-inset-bottom)));gap:4px}.foot .sec{min-height:44px}
 #rankPane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;align-content:start}
 #rankPane>:not(.rk){grid-column:1/-1}
 #rulPane{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:22px;padding-bottom:0}
@@ -1500,7 +1508,7 @@ main.wrap>.diff{margin-top:8px;font-size:13px;line-height:1.25}
 .cbox{width:min(600px,100%);display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:22px;align-content:center;padding:14px 24px}
 .cbox>*{grid-column:2}.cbox>.coin{grid-column:1;grid-row:1/5;align-self:center;margin:0}
 .cbox p{margin-bottom:12px}
-.obox{width:min(820px,100%);padding:calc(6px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.obox{width:min(820px,100%);padding:calc(6px + var(--sa-t,env(safe-area-inset-top))) max(20px,var(--sa-r,env(safe-area-inset-right))) calc(10px + var(--sa-b,env(safe-area-inset-bottom))) max(20px,var(--sa-l,env(safe-area-inset-left)))}
 .oslide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr auto auto 1fr;column-gap:28px;text-align:left}
 .oslide>*{grid-column:2}
 .oslide>.oart{grid-column:1;grid-row:1/-1;height:min(100%,300px);margin:0;align-self:center}
