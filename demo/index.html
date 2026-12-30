@@ -249,7 +249,7 @@ header h1{flex:1;display:flex}
 .swt{flex:none;width:52px;height:32px;border-radius:99px;background:var(--campo);position:relative;transition:background-color .18s}.swt::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .18s}
 [aria-checked=true]>.swt{background:var(--acc);box-shadow:var(--neon)}[aria-checked=true]>.swt::after{transform:translateX(20px)}
 .srow[aria-pressed]::after{content:"";width:24px;height:24px;flex:none}.srow[aria-pressed=true]::after{content:"✓";border-radius:50%;background:var(--acc);color:var(--on);font:700 14px/24px var(--fb);text-align:center}
-.scod{font-family:var(--fh);font-weight:700;font-size:22px;letter-spacing:.02em;overflow-wrap:anywhere;margin:0 0 14px;padding:16px 18px;border-radius:var(--r1);background:var(--vid);box-shadow:var(--sh)}.scod small{display:block;font:400 13.5px/1.4 var(--fb);letter-spacing:0;color:var(--mute)}
+.scod{font-family:var(--fh);font-weight:700;font-size:22px;letter-spacing:.02em;overflow-wrap:anywhere;margin:0 0 14px;padding:16px 18px;border-radius:var(--r1);background:var(--vid);box-shadow:var(--sh)}.scod>span{user-select:all;-webkit-user-select:all}.scob{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.scob>button{margin:0;min-height:50px;font-family:var(--fb);letter-spacing:0}.scod small{display:block;font:400 13.5px/1.4 var(--fb);letter-spacing:0;color:var(--mute)}
 .pane>.spg>.lbl:first-child{margin-top:4px}.spg>.danger+.muted,.spg>.go+.muted{margin:8px 4px 18px}.spg>.muted:first-child{margin-top:0}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 .cele{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:24px;background:light-dark(color-mix(in srgb,var(--ink) 20%,transparent),rgb(0 0 0 / .45))}
@@ -862,9 +862,6 @@ part:['Perfil y participantes',()=>`<h3 class="lbl">Perfil de la sala</h3>
 punt:['Puntuación',()=>`<p class="muted">${pf()==='pareja'?'Los puntos que gasta una persona los gana la otra. La ruleta del día también mueve la balanza.':'Decidid cuánto vale cada cosa. El cambio se aplica a los próximos vales.'}</p>
   ${pf()==='pareja'?actList('gasta','Vuestros ratos y lo que cuestan'):actList('gana','Para ganar puntos')+(sinGasto()?'':actList('gasta','Para gastar puntos'))}
   ${pf()==='familia'&&cfg.val.length>1?'<p class="muted">Marca «Los dos» en lo que tengáis que validar ambos. En lo demás basta con uno.</p>':''}`],
-inv:['Invitar',()=>`<p class="scod"><small>Código de vuestra sala</small><span>${esc(sala)}</span></p>
-  <button class="go" data-a="copyInv" style="margin-top:0">Invitar a esta sala</button><p class="muted">Para alguien que juega con vosotros.</p>
-  <button class="danger" data-a="copyApp">Recomendar Vale!</button><p class="muted">Para que otras personas creen su propia sala. No entran en la vuestra.</p>`],
 help:['Ayuda y privacidad',()=>`<h3 class="lbl">Qué es Vale!</h3>
   <p style="margin:0 0 12px">Un juego de puntos para repartir mejor las cosas de casa y el tiempo libre. En pareja, en familia o en un piso compartido.</p>
   <button class="danger" data-a="onbOpen">Ver otra vez la introducción</button>
@@ -877,16 +874,17 @@ adv:['Ajustes avanzados',()=>`${probar()?`<h3 class="lbl">Probar como</h3>
   <h3 class="lbl">Borrar datos de todos</h3>
   <button class="danger${ui.wipe?' sure':''}" data-a="wipe">${ui.wipe?'Toca otra vez para borrar todos los vales':'Borrar todos los vales'}</button><p class="muted">Los puntos vuelven a cero. Los nombres y las actividades se quedan.</p>
   ${sb&&sala?`<button class="danger${ui.wipeRoom?' sure':''}" data-a="wipeRoom">${ui.wipeRoom?'Toca otra vez para borrar la sala para todos':'Borrar la sala y todos sus datos'}</button><p class="muted">Se borran los nombres, los vales y los avisos de todos. No se puede deshacer.</p>`:''}`]});
+// El código de la sala va arriba del todo, fuera de los grupos: Copiar da el código y Enviar el enlace que abre la sala
+const salaHTML=()=>sb&&sala?`<div class="scod"><small>Código de vuestra sala</small><span translate="no">${esc(sala)}</span><div class="scob"><button class="danger" data-a="copyCod" aria-live="polite">Copiar</button><button class="go" data-a="copyInv" aria-live="polite">Enviar</button></div></div>`:'';
 function renderSet(){
   if(locked())return renderSetKid();
-  if(ui.setP==='inv'&&!(sb&&sala))ui.setP=null;
   const n=k=>cfg[k].length,L=todos().map(name).map(esc).join(', ');
-  pintaSet(SETP,()=>setCard('Para toda la sala',[
+  pintaSet(SETP,()=>salaHTML()+setCard('Para toda la sala',[
     setRow('part',pf()?PERF[pf()].i:'amigos','Perfil y participantes',(pf()?PERF[pf()].n:'Sin perfil')+' · '+L),
     setRow('punt','puntos','Puntuación',pf()==='pareja'?`Lo que cuestan ${n('gasta')} ratos`:sinGasto()?`${n('gana')} tareas para ganar`:`${n('gana')} para ganar · ${n('gasta')} para gastar`),
-    sb&&sala?setRow('inv','invita','Invitar','Comparte el código de la sala'):`<button class="srow una" data-a="gReset">${icon('invita',40)}<span>Crear una sala o unirme a una<small>Ahora los datos están solo en este móvil</small></span>${CHE}</button>`])
+    !(sb&&sala)&&`<button class="srow una" data-a="gReset">${icon('invita',40)}<span>Crear una sala o unirme a una<small>Ahora los datos están solo en este móvil</small></span>${CHE}</button>`])
   +setMovil()
-  +setCard('Más',[setRow('help','ayuda','Ayuda y privacidad','Cómo funciona y qué guardamos'),setRow('adv','avanzado','Ajustes avanzados',sb&&sala?'Salir de la sala y borrar datos':'Borrar datos')]))}
+  +setCard('Más',[setRow('help','ayuda','Ayuda y privacidad','Cómo funciona y qué guardamos'),`<button class="srow una" data-a="copyApp">${icon('invita',40)}<span>Recomendar Vale!<small data-r aria-live="polite">Para que otros creen su propia sala</small></span>${CHE}</button>`,setRow('adv','avanzado','Ajustes avanzados',sb&&sala?'Salir de la sala y borrar datos':'Borrar datos')]))}
 
 function renderWho(){
   if(asKid()&&!local){
@@ -1172,7 +1170,12 @@ window.valeAtras=()=>{ // botón Atrás: cierra lo que esté abierto y dice si h
   if(ui.add||ui.set||ui.rulOpen||ui.bagOpen||ui.histOpen||ui.rankOpen){Object.assign(ui,{add:false,set:false,adult:0,rulOpen:false,bagOpen:false,histOpen:false,rankOpen:false});show();return true}
   return false};
 function appSync(){const cod=ls.get('sala',null);if(!APP||(cod&&!loaded))return;const c=conf();APP.estado(JSON.stringify({url:c.url,key:c.key,sala:cod||'',me:me==null?-1:me,lang:window.valeLang?window.valeLang():'es',vistos:pendLists().forMe.map(v=>v.id+v.st)}))}
-async function comparte(b,u){if(APP){APP.comparte(u);return}try{await navigator.clipboard.writeText(u);b.textContent='¡Enlace copiado!'}catch(err){b.textContent='Cópialo a mano: '+u}}
+async function copia(t){try{await navigator.clipboard.writeText(t);return true}catch(e){
+  const f=document.activeElement,x=document.createElement('textarea');x.value=t;x.readOnly=true;x.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(err){}x.remove();f?.focus({preventScroll:true});return ok}}
+// Abre el menú de compartir del móvil; donde no lo hay, copia el enlace
+async function comparte(b,u){if(APP){APP.comparte(u);return}
+  if(navigator.share)try{await navigator.share({title:'Vale!',url:u});return}catch(e){if(e.name==='AbortError')return}
+  const r=b.querySelector('[data-r]')||b;r.textContent=await copia(u)?'¡Enlace copiado!':'Cópialo a mano: '+u}
 
 let sb=null,sala=null,chan=null;
 // ===== Carga =====
@@ -1314,6 +1317,7 @@ document.addEventListener('click',async e=>{
   if(a==='pushOn'){pushOn();return}
   if(a==='pushOff'){pushOff();return}
   if(a==='copyApp'){const c=conf(),q=new URLSearchParams();if(!SB_URL)q.set('u',c.url);if(!SB_KEY)q.set('k',c.key);const u=location.origin+location.pathname+(q.toString()?'?'+q:'');await comparte(b,u);return}
+  if(a==='copyCod'){b.textContent=await copia(sala)?'¡Copiado!':'No se pudo copiar';return}
   if(a==='copyInv'){await comparte(b,invite());return}
   if(a==='wipeRoom'){if(!ui.wipeRoom){ui.wipeRoom=true;renderSet();return}ui.wipeRoom=false;if(locked())return;const {error}=await sb.rpc('sala_borrar',{p_sala:sala});if(error){flash('No se pudo borrar la sala: '+error.message);renderSet();return}avisaCambio();ls.set('pushOn',false);ls.set('sala',null);ls.set('yo',null);sala=null;me=null;vales=[];if(chan)sb.removeChannel(chan);chan=null;ui.set=false;show();renderData();renderGate('La sala y sus datos se han borrado.');return}
   if(a==='leave'){if(me!=null&&locked())return;noMe();cfg=fixCfg(null);ls.set('sala',null);sala=null;vales=[];if(chan)sb.removeChannel(chan);ui.set=false;show();renderData();renderGate();return}
