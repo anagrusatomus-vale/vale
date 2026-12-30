@@ -105,7 +105,7 @@ header h1{flex:1;display:flex}
 .rk .nm{flex:1;font-weight:600;font-size:16px;line-height:1.35}.rk .nm small{display:block;font-weight:400;opacity:.85;font-size:13px}
 .rk .n{font-family:var(--fh);font-weight:700;font-size:26px;letter-spacing:-.03em}
 .plist,.alist{display:grid;border-radius:var(--r1);background:var(--vid);padding:6px 0}
-.prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px 10px}.prow .inp{flex:1 1 calc(100% - 52px)}.prow:not(:has(.del)) .inp{flex-basis:100%}.prow .del{order:1;background:none;width:44px;color:var(--mute)}.prow .chip{order:2}
+.prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px 10px}.prow .inp{flex:1 1 calc(100% - 52px)}.prow:not(:has(.del)) .inp{flex-basis:100%}.prow .del{order:1;background:none;width:44px;color:var(--mute)}.prow .chip{order:2}.prow.una{flex-wrap:nowrap}.prow.una .inp{flex:1 1 0!important;min-width:0}.prow.una :is(.chip,.yo){flex:none}.prow .yo{order:2;display:inline-flex;align-items:center;min-height:42px;padding:0 6px;color:var(--mute);font-weight:600;font-size:15px}
 .onb{position:fixed;inset:0;z-index:7;background:var(--img,none) center/cover var(--cielo,var(--bg));display:flex;justify-content:center}
 .obox{width:min(480px,100%);display:flex;flex-direction:column;padding:calc(12px + var(--sa-t,env(safe-area-inset-top))) 20px calc(20px + var(--sa-b,env(safe-area-inset-bottom)))}
 .oskip{align-self:flex-end;background:none;color:var(--mute);font-weight:700;padding:0 8px}
@@ -471,7 +471,7 @@ const PLAZO=48*36e5;
 const limite=v=>Math.max(v.at,cfg.desde)+PLAZO; // al volver al perfil piso, el plazo empieza otra vez
 // per: lo que cada perfil dejó guardado al cambiar a otro (sus tramos de tiempo, listas, participantes y ajustes)
 const fixPer=p=>Object.fromEntries(Object.entries(p&&typeof p==='object'?p:{}).filter(([k,x])=>(PERF[k]||k==='antes')&&Array.isArray(x?.t)).map(([k,x])=>[k,structuredClone(x)]));
-const fixCfg=c=>({per:fixPer(c?.per),names:Array.isArray(c?.names)?[...c.names]:[...DEF.names],gana:Array.isArray(c?.gana)?c.gana.map(a=>({...a})):structuredClone(DEF.gana),perfil:PERF[c?.perfil]?c.perfil:null,desde:Number(c?.desde)||0,val:Array.isArray(c?.val)?[...c.val]:[],lejos:Array.isArray(c?.lejos)?[...c.lejos]:[],baja:Array.isArray(c?.baja)?[...c.baja]:[],kids:Array.isArray(c?.kids)?[...c.kids]:[],pin:c?.pin||null,perm:{...c?.perm},gasta:Array.isArray(c?.gasta)?c.gasta.map(a=>({...a})):Array.isArray(c?.acts)?c.acts.map(a=>({...a})):structuredClone(DEF.gasta),pareja:Array.isArray(c?.pareja)?c.pareja.map(a=>({...a})):structuredClone(DEF.pareja)});
+const fixCfg=c=>({per:fixPer(c?.per),names:Array.isArray(c?.names)?[...c.names]:[...DEF.names],gana:Array.isArray(c?.gana)?c.gana.map(a=>({...a})):structuredClone(DEF.gana),perfil:PERF[c?.perfil]?c.perfil:null,desde:Number(c?.desde)||0,val:Array.isArray(c?.val)?[...c.val]:[],lejos:Array.isArray(c?.lejos)?[...c.lejos]:[],baja:Array.isArray(c?.baja)?[...c.baja]:[],kids:Array.isArray(c?.kids)?[...c.kids]:[],pin:c?.pin||null,cambio:c?.cambio?.id?{...c.cambio}:null,perm:{...c?.perm},gasta:Array.isArray(c?.gasta)?c.gasta.map(a=>({...a})):Array.isArray(c?.acts)?c.acts.map(a=>({...a})):structuredClone(DEF.gasta),pareja:Array.isArray(c?.pareja)?c.pareja.map(a=>({...a})):structuredClone(DEF.pareja)});
 let cfg=fixCfg(null),vales=[],db=null,local=false;
 let me=ls.get('yo',null),pal=ls.get('pal','pinar'),font=ls.get('font','moderna');
 const FONTS=[{id:'moderna',n:'Moderna',f:'Sora'},{id:'geometrica',n:'Geométrica',f:'Outfit'},{id:'tecnica',n:'Técnica',f:'"Space Grotesk"'},{id:'editorial',n:'Editorial',f:'"Instrument Serif"'}];
@@ -690,8 +690,8 @@ function renderRankModal(){
 
 function renderPend(){
   const {forMe,mine}=pendLists();
-  $('#mine').innerHTML='';
-  $('#pend').innerHTML=forMe.length?`<button class="alert" data-a="openBagBtn"><span class="badge2">${forMe.length}</span><span>${forMe.length===1?'Tienes un vale pendiente':'Tienes '+forMe.length+' vales pendientes'}<small>${sinGasto()?'Míralo y valídalo':'Ábrelo en la bolsa'}</small></span><svg class="tz" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M9 5.500l6.500 6.500L9 18.500"/></svg></button>`:'';
+  $('#mine').innerHTML='';const cb=cambToca();
+  $('#pend').innerHTML=(cb?`<button class="alert" data-a="cambAbre"><span class="badge2">1</span><span>${esc(name(cb.de))} dice que es ${esc(name(cb.a))}<small>Toca para responder</small></span><svg class="tz" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M9 5.500l6.500 6.500L9 18.500"/></svg></button>`:'')+(forMe.length?`<button class="alert" data-a="openBagBtn"><span class="badge2">${forMe.length}</span><span>${forMe.length===1?'Tienes un vale pendiente':'Tienes '+forMe.length+' vales pendientes'}<small>${sinGasto()?'Míralo y valídalo':'Ábrelo en la bolsa'}</small></span><svg class="tz" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path class="g" d="M9 5.500l6.500 6.500L9 18.500"/></svg></button>`:'');
   if(ui.bagOpen)renderBag();
 }
 function pendLists(){
@@ -857,6 +857,10 @@ function askEdad(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=Number(b.dataset.id);
   if(a==='setP')setIr(b.dataset.id);
   if(a==='pinX')pinClose();
+  if(a==='soyYo'&&!locked()){if(esNino(i))kidEnter(i);else cambPide(i)}
+  if(a==='cambX')cambGuarda(c=>c&&c.k===cambK()&&!c.ok&&!c.no?null:undefined);
+  if(a==='cambAbre')cambAbre();
+  if(a==='cambNo'){const j=pinJob;pinClose();j?.no?.()}
   if(a==='edadX')askEdad();
   if(a==='kidT'){if(esNino(i)){kidOff(i);saveCfg();renderSet()}else kidOn(i)}
   if(a==='pinNew')pinOpen({t:'Cambiar el PIN de adulto',nuevo:true,go:'Guardar el PIN',ok(){saveCfg()}});
@@ -869,10 +873,48 @@ function puedeQuitar(i){
   if(!pf())return i===N()-1&&N()>2&&!vales.some(v=>inV(v,i));
   if(pf()==='pareja')return false;
   return pf()==='familia'?(esVal(i)?cfg.val.length>1:ids().length>1):todos().length>2}
+// ===== «Soy yo»: corregir a quién elegiste al entrar =====
+// La petición viaja en cfg.cambio {id,k,de,a}: k es este móvil, `de` quien dice ser ahora y `a` quien es de verdad.
+// No cambia nada hasta que alguien la acepta desde otro móvil. Entonces quien la pidió pasa a `a` y quien estaba en `a` pasa a `de`.
+// Los puntos y los vales son de cada nombre y no se mueven.
+const cambK=()=>{let k=ls.get('movil',null);if(!k)ls.set('movil',k=uid());return k};
+const cambVivo=()=>{const c=cfg.cambio;return c&&!c.ok&&!c.no&&todos().includes(c.a)&&todos().includes(c.de)?c:null};
+const cambMio=()=>{const c=cambVivo();return c&&c.k===cambK()&&c.de===me?c:null};
+// Responde cualquiera desde otro móvil; en familia, solo quien valida
+const cambToca=()=>{const c=cambVivo();return c&&c.k!==cambK()&&me!=null&&!esNino(me)&&(pf()!=='familia'||esVal(me))?c:null};
+function cambChip(i){
+  if(!(sb&&sala)||me==null)return'';
+  if(i===me)return'<span class="yo">Tú</span>';
+  const c=cambVivo();if(c)return c.a===i&&cambMio()?'<span class="yo">Pendiente</span>':'';
+  return `<button class="chip nino" data-a="soyYo" data-id="${i}" aria-label="Soy ${esc(name(i))}">Soy yo</button>`}
+function cambNota(){const c=cambMio();return c?`<p class="muted">Has pedido ser ${esc(name(c.a))}. Falta que lo acepten.</p><button class="danger" data-a="cambX">Retirar la petición</button>`:''}
+const cambP=(...L)=>L.filter(Boolean).map((t,k)=>`<p${k?' class="muted"':' style="margin-top:0"'}>${t}</p>`).join('');
+// Parte siempre de lo último de la sala, para no pisar lo que haya hecho otro móvil
+async function cambGuarda(f){
+  if(!await pull())return;
+  const v=f(cfg.cambio);if(v===undefined){flash('Esa petición ya no está.');renderData();return}
+  const {error}=await sb.rpc('sala_config',{p_sala:sala,p_config:{...structuredClone(cfg),cambio:v}});
+  if(error){flash('No se pudo guardar: '+error.message);return}
+  cfg.cambio=v;avisaCambio();cambVe();renderData();if(ui.set)renderSet()}
+function cambPide(i){pinOpen({t:`¿Eres ${esc(name(i))}?`,go:'Pedir el cambio',html:cambP(`Ahora estás en la sala como ${esc(name(me))}.`,pf()==='pareja'?'La otra persona tiene que aceptarlo en su móvil. Hasta entonces no cambia nada.':pf()==='familia'?'Lo tiene que aceptar quien valida, en su móvil. Hasta entonces no cambia nada.':'Otra persona de la sala tiene que aceptarlo en su móvil. Hasta entonces no cambia nada.','Los puntos y los vales se quedan con cada nombre.'),
+  ok(){const de=me;cambGuarda(()=>cambVivo()||me!==de||!todos().includes(i)?undefined:{id:uid(),k:cambK(),de,a:i})}})}
+function cambAbre(){const c=cambToca();if(!c)return;const yo=me===c.a&&!esNino(c.de)?c.de:me;
+  const fin=q=>cambGuarda(x=>x?.id===c.id&&cambToca()?{...x,[q]:1}:undefined);
+  pinOpen({t:'¿Lo aceptas?',go:'Aceptar',no:()=>fin('no'),html:cambP(`${esc(name(c.de))} dice que es ${esc(name(c.a))}.`,yo!==me?`Si aceptas, tú pasas a ser ${esc(name(yo))} en este móvil.`:`Si aceptas, tú sigues como ${esc(name(me))}.`,'Los puntos y los vales se quedan con cada nombre.'),
+    extra:'<button type="button" class="danger" data-a="cambNo" style="margin-top:10px">Rechazar</button>',ok(){fin('ok')}})}
+// Aplica en este móvil la respuesta, una sola vez
+function cambVe(){const c=cfg.cambio;if(!c||!(c.ok||c.no)||ls.get('camb',null)===c.id)return;ls.set('camb',c.id);
+  const mio=c.k===cambK()&&me===c.de,va=c.ok?mio?c.a:me===c.a&&!esNino(c.de)?c.de:null:null;
+  const di=(t,h)=>{if(pinJob)flash(t);else pinOpen({t,html:h?cambP(h):'',go:'Entendido',ok(){}})};
+  if(c.no){if(mio)di('No han aceptado el cambio',`Sigues en la sala como ${esc(name(me))}.`);return}
+  if(va==null||!todos().includes(va))return;
+  Object.assign(ui,{add:false,rulOpen:false,with:[],para:null});ui.rul.res=null;
+  setMe(va);di(`Ahora eres ${esc(name(va))}`,'Los puntos y los vales se quedan con cada nombre.')}
 function partHTML(){
   const fam=pf()==='familia',fuera=i=>pf()==='piso'||(esVal(i)&&cfg.val.length>1);
   return `<h3 class="lbl">Participantes</h3>
-  <div class="plist">${todos().map(i=>`<div class="prow"><input class="inp" id="nm_${i}" value="${esc(name(i))}" aria-label="Nombre de la persona ${i+1}" maxlength="20">${fam&&!esNino(i)?`<button class="chip nino" data-a="rol" data-id="${i}" aria-pressed="${esVal(i)}">${esVal(i)?'✓ Valida':'Valida'}</button>`:''}${fuera(i)?`<button class="chip nino" data-a="lejos" data-id="${i}" aria-pressed="${cfg.lejos.includes(i)}">${cfg.lejos.includes(i)?'✓ De viaje':'De viaje'}</button>`:''}${(pf()?fam&&!esVal(i):sb&&sala)&&(i!==me||esNino(i))?`<button class="chip nino" data-a="kidT" data-id="${i}" aria-pressed="${esNino(i)}">${esNino(i)?'✓ Menor':'Menor'}</button>`:''}${puedeQuitar(i)?`<button class="del" data-a="delP" data-id="${i}" ${ui.quita===i?'style="width:auto;color:#B3261E;font-weight:700"':''} aria-label="Quitar a ${esc(name(i))}">${ui.quita===i?'¿Quitar?':X}</button>`:''}</div>`).join('')}</div>
+  <div class="plist">${todos().map(i=>`<div class="prow${pf()==='pareja'?' una':''}"><input class="inp" id="nm_${i}" value="${esc(name(i))}" aria-label="Nombre de la persona ${i+1}" maxlength="20">${fam&&!esNino(i)?`<button class="chip nino" data-a="rol" data-id="${i}" aria-pressed="${esVal(i)}">${esVal(i)?'✓ Valida':'Valida'}</button>`:''}${fuera(i)?`<button class="chip nino" data-a="lejos" data-id="${i}" aria-pressed="${cfg.lejos.includes(i)}">${cfg.lejos.includes(i)?'✓ De viaje':'De viaje'}</button>`:''}${(pf()?fam&&!esVal(i):sb&&sala)&&(i!==me||esNino(i))?`<button class="chip nino" data-a="kidT" data-id="${i}" aria-pressed="${esNino(i)}">${esNino(i)?'✓ Menor':'Menor'}</button>`:''}${cambChip(i)}${puedeQuitar(i)?`<button class="del" data-a="delP" data-id="${i}" ${ui.quita===i?'style="width:auto;color:#B3261E;font-weight:700"':''} aria-label="Quitar a ${esc(name(i))}">${ui.quita===i?'¿Quitar?':X}</button>`:''}</div>`).join('')}</div>
+  ${cambNota()}
   ${N()<8&&pf()!=='pareja'?`<div class="addrow"><button data-a="addP" style="flex:1">${fam?'+ Añadir hijo o hija':'+ Añadir participante'}</button></div>`:''}
   <p class="muted">${pf()==='pareja'?'Toca un nombre para cambiarlo.':fam?'Quien valida no suma puntos ni sale en el ranking. Los demás compiten entre sí.':pf()==='piso'?'Validan todos menos quien pide el vale. A las 48 horas sin respuesta cuenta como un sí. Marca «De viaje» a quien no esté y no habrá que esperarle.':'Todos compiten a la vez. Cualquier otro participante puede validar un vale.'}</p>
   ${pf()&&pf()!=='pareja'&&cfg.baja.length?`<p class="muted">Ya no participan:</p><div class="chips">${cfg.baja.map(i=>`<button class="chip" data-a="vuelve" data-id="${i}">+ ${esc(name(i))}</button>`).join('')}</div>`:''}
@@ -1312,7 +1354,7 @@ async function pull(){
   if(!a.data){ls.set('sala',null);sala=null;renderGate('No existe ninguna sala con ese código.');return false}
   if(a.data.config)cfg=fixCfg(a.data.config);
   if(me!=null&&(me>=N()||cfg.baja.includes(me)))fueraYo();vuelveYo();
-  vales=(a.data.vales||[]).filter(Boolean);celeCheck(vales);
+  vales=(a.data.vales||[]).filter(Boolean);cambVe();celeCheck(vales);
   flash('Sala '+sala+' · datos compartidos y al día.');
   renderData();if(ui.set&&!document.activeElement?.matches('#setPane input'))renderSet();if(me==null)renderWho();if(ui.add&&!$('#addPane').contains(document.activeElement))renderAdd();
   return true;

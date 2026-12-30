@@ -2,7 +2,7 @@
   "name": "Vale! Prueba",
   "short_name": "Vale! Prueba",
   "description": "Puntos entre dos: se ganan echando una mano y se gastan en lo que os gusta.",
-  "start_url": "./",
+  "start_url": "./?icono",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0F2350",
