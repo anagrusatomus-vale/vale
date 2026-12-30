@@ -1,8 +1,17 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "app.valestudio.vale",
-    "sha256_cert_fingerprints": ["51:32:A2:50:2E:04:AE:DC:E1:25:4F:36:70:14:74:85:AA:9C:FE:72:F7:9B:2E:52:38:66:41:87:C6:11:21:39"]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.valestudio.vale",
+      "sha256_cert_fingerprints": [
+        "51:32:A2:50:2E:04:AE:DC:E1:25:4F:36:70:14:74:85:AA:9C:FE:72:F7:9B:2E:52:38:66:41:87:C6:11:21:39",
+        "D1:60:92:31:B2:8C:FB:FF:1F:ED:34:55:C8:81:32:F0:CA:2F:16:89:AE:DB:91:2A:43:C1:74:F8:12:9E:4D:1F",
+        "6F:77:0C:F5:2C:09:CB:A4:8E:33:37:55:28:B9:C3:D2:56:01:0C:02:62:27:68:74:69:65:C5:53:8D:92:14:7C",
+        "FA:14:F8:75:35:00:C6:89:6D:C0:38:32:FE:78:84:18:FA:87:D7:6B:56:BE:42:9C:7D:27:8F:07:DD:3E:2C:3A"
+      ]
+    }
   }
-}]
+]
